@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-25T16:59:26+00:00",
-  "count": 109,
+  "updated_at": "2026-11-29T15:20:07+00:00",
+  "count": 119,
   "repos": {
     "Ansub/tv-detox": {
       "releases": [
@@ -47,6 +47,15 @@
       "score": 3.802,
       "html_url": "https://github.com/BryceYuuu/RUN"
     },
+    "Codelab781/windows-clipboard-sync-manager": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 4.112,
+      "html_url": "https://github.com/Codelab781/windows-clipboard-sync-manager"
+    },
     "D3voz/openjutsu": {
       "releases": [
         "2026-11-01"
@@ -55,6 +64,15 @@
       "last": "2026-11-01",
       "score": 3.899,
       "html_url": "https://github.com/D3voz/openjutsu"
+    },
+    "DeadInternetStudios/100x-engineer-skill": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 4.117,
+      "html_url": "https://github.com/DeadInternetStudios/100x-engineer-skill"
     },
     "DenisSergeevitch/ex-ussr-kinship-research": {
       "releases": [
@@ -191,6 +209,15 @@
       "score": 4.124,
       "html_url": "https://github.com/KKKKhazix/agent-autoloop"
     },
+    "Leaf82770/windows-mica-backdrop-customizer": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.913,
+      "html_url": "https://github.com/Leaf82770/windows-mica-backdrop-customizer"
+    },
     "Leviidev/Henge": {
       "releases": [
         "2026-11-09"
@@ -244,6 +271,15 @@
       "last": "2026-11-17",
       "score": 3.916,
       "html_url": "https://github.com/Noniv/abyssal-garden"
+    },
+    "Quill400/windows-image-viewer": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.91,
+      "html_url": "https://github.com/Quill400/windows-image-viewer"
     },
     "Sandflow-ai/sand3d": {
       "releases": [
@@ -533,6 +569,15 @@
       "score": 3.809,
       "html_url": "https://github.com/enesozturk/dimensional-drawing"
     },
+    "flint63-code/gitdesk-windows": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.908,
+      "html_url": "https://github.com/flint63-code/gitdesk-windows"
+    },
     "fxceless/victory-fork": {
       "releases": [
         "2026-11-25"
@@ -541,6 +586,15 @@
       "last": "2026-11-25",
       "score": 4.123,
       "html_url": "https://github.com/fxceless/victory-fork"
+    },
+    "gary23w/f-ck_data_brokers": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.91,
+      "html_url": "https://github.com/gary23w/f-ck_data_brokers"
     },
     "govijr/terminal-mac": {
       "releases": [
@@ -577,6 +631,15 @@
       "last": "2026-11-01",
       "score": 3.931,
       "html_url": "https://github.com/heydamir/unslop"
+    },
+    "hollow-445/windows-keyboard-manager": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.911,
+      "html_url": "https://github.com/hollow-445/windows-keyboard-manager"
     },
     "humblemuzzu/dumbtv": {
       "releases": [
@@ -722,6 +785,15 @@
       "score": 2.882,
       "html_url": "https://github.com/mihirgupta0900/tv-home"
     },
+    "mist-8659/windows-mouse-keyboard-sharing-kvm": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.91,
+      "html_url": "https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm"
+    },
     "morganlinton/BeautifulRust": {
       "releases": [
         "2026-10-29"
@@ -839,6 +911,15 @@
       "score": 3.684,
       "html_url": "https://github.com/replit/datacat"
     },
+    "riveran0226/windows-explorer-blur-mica": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.91,
+      "html_url": "https://github.com/riveran0226/windows-explorer-blur-mica"
+    },
     "rossark0/rossark-motion-skill": {
       "releases": [
         "2026-10-24"
@@ -937,6 +1018,15 @@
       "last": "2026-10-24",
       "score": 2.984,
       "html_url": "https://github.com/torrentplayer/torrentplayer"
+    },
+    "trustno1-coder/VIctory-NVIDIA": {
+      "releases": [
+        "2026-11-29"
+      ],
+      "times": 1,
+      "last": "2026-11-29",
+      "score": 3.946,
+      "html_url": "https://github.com/trustno1-coder/VIctory-NVIDIA"
     },
     "voyager-so/vork": {
       "releases": [

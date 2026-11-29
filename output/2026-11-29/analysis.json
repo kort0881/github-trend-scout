@@ -1,0 +1,667 @@
+[
+  {
+    "raw": {
+      "full_name": "DeadInternetStudios/100x-engineer-skill",
+      "html_url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "stars": 2149,
+      "forks": 281,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-11-23T11:06:07Z",
+      "pushed_at": "2026-11-29T14:54:12Z",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "formal-verification"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/img/brand/mask-dark.png\">\n  <img src=\"docs/img/brand/mask.png\" alt=\"A Guy Fawkes mask\" width=\"220\">\n</picture>\n\n# 100× ENGINEER SKILL\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/Upstar-%231_Trending_Agent_Skill-gold\" alt=\"Upstar: #1 Trending Agent Skill\" height=\"20\">\n  <img src=\"https://img.shields.io/badge/Upstar-%231_Agent_Skill_%7C_Nov_2026-gold\" alt=\"Upstar: #1 Agent Skill, November 2026\" height=\"20\">\n</p>\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/day/agent-skills-dark.svg\">\n    <img src=\"https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/day/agent-skills.svg\" alt=\"Upstar: #1 Riser Of The Day in Agent skills, November 27, 2026\" width=\"250\" height=\"55\">\n  </picture>\n</p>\n\n### No more \"almost works\" agentic coding\n\n[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)\n[![release: 0.1.3](docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)\n[![node: ≥ 22](docs/img/badges/node.svg)](https://nodejs.org/)\n[![license: MIT](docs/img/badges/license.svg)](LICENSE)\n![status: beta](docs/img/badges/status.svg)\n[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)\n\n*100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.<br>I use it to ship over 1,000 PRs to production every month, with a rollback rate below 2%.*\n\n<sub><b>English</b> · <a href=\"i18n/README.es.md\">Español</a> · <a href=\"i18n/README.zh.md\">中文</a> · <a href=\"i18n/README.pt.md\">Português</a> · <a href=\"i18n/README.ru.md\">Русский</a> · <a href=\"i18n/README.ja.md\">日本語</a> · <a href=\"i18n/README.fr.md\">Français</a> · <a href=\"i18n/README.de.md\">Deutsch</a> · <a href=\"i18n/README.ar.md\">العربية</a> · <a href=\"i18n/README.hi.md\">हिन्दी</a> · <a href=\"i18n/README.ko.md\">한국어</a> · <a href=\"i18n/README.id.md\">Bahasa Indonesia</a> · <a href=\"i18n/README.tr.md\">Türkçe</a> · <a href=\"i18n/README.vi.md\">Tiếng Việt</a> · <a href=\"i18n/README.bn.md\">বাংলা</a> · <a href=\"i18n/README.it.md\">Italiano</a> · <a href=\"i18n/README.pl.md\">Polski</a> · <a href=\"i18n/README.th.md\">ไทย</a> · <a href=\"i18n/README.uk.md\">Українська</a> · <a href=\"i18n/README.nl.md\">Nederlands</a></sub>\n\n</div>\n\n> **100x engineer**<br>\n> /ˈwən ˈhən-drəd eks ˌen-jə-ˈnir/<br>\n> *noun*\n>\n> A software engineer said to possess the output of one hundred ordinary engineers, without the meetings, questions, or failing tests.\n\nYour agent says it's done. You open it and it *kinda* works. It always looks fine, but it's never quite ready to ship.\n\n**100x makes your coding agent solve the last 10% of development.**\n\n**It splits the work into small blocks, formally verifies each one, then checks that the blocks work together.**\n\n<p align=\"center\">\n  <img src=\"docs/img/proof/tokens-30-days.jpg\" width=\"420\" alt=\"Daily token use from 23 Oct to 20 Nov: 136B tokens in 30 days, 1.6K local agents, 0 cloud agents\">\n</p>\n\n<p align=\"center\"><b>136B tokens in 30 days · 1 engineer · Serious projects · Over 1,000 PRs · $250k cache savings</b></p>\n\nIt is an open-source skill for Claude Code, Cursor, Codex and Pi. Give it one job, like adding a feature to your app or building a small app from scratch. It plans the work, builds it, polishes it and tests the part that matters most. A second AI model reviews it. You get a report with screenshots, test results and anything still open.\n\n<p align=\"center\">\n  <a href=\"#install\"><img src=\"docs/img/banners/install.png\" width=\"760\" alt=\"Install: two commands, then /100x-setup. Claude Code, Cursor or Codex, Node 22 or ne",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "DeadInternetStudios/100x-engineer-skill",
+      "summary": "100x is a skill that transforms natural‑language prompts into formally verified, production‑ready JavaScript code.",
+      "usefulness": "Engineers and AI agents can generate reliable code snippets or entire modules directly from prompts, reducing manual coding and minimizing bugs.",
+      "uniqueness": "It combines formal verification with AI prompt engineering, offering a level of safety and correctness not found in typical code‑generation tools.",
+      "pros": [
+        "High formal verification quality",
+        "Production‑ready output",
+        "Low rollback rate reported",
+        "Strong community engagement"
+      ],
+      "cons": [
+        "Documentation limited to README snippets",
+        "No extensive examples or tutorials",
+        "Beta status indicates potential stability issues"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "ai-agents",
+        "security"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.117
+  },
+  {
+    "raw": {
+      "full_name": "Codelab781/windows-clipboard-sync-manager",
+      "html_url": "https://github.com/Codelab781/windows-clipboard-sync-manager",
+      "description": "Free open-source clipboard manager for Windows with cross-device sync, clipboard history, and text, image & file sharing.",
+      "stars": 1727,
+      "forks": 0,
+      "language": "C#",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:29:52Z",
+      "pushed_at": "2026-11-27T15:31:55Z",
+      "topics": [
+        "avalonia",
+        "clipboard",
+        "clipboard-history",
+        "clipboard-manager",
+        "clipboard-sharing",
+        "clipboard-sync",
+        "cross-platform",
+        "csharp",
+        "desktop",
+        "desktop-app",
+        "dotnet",
+        "file-sharing",
+        "image-processing",
+        "open-source",
+        "productivity",
+        "synchronization",
+        "windows",
+        "windows-app"
+      ],
+      "readme_excerpt": "![Windows Clipboard Sync & History Manager](assets/banner.png)\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/Platform-Windows-blue?style=flat-square\" alt=\"Windows\">\n  <img src=\"https://img.shields.io/badge/License-MIT-green?style=flat-square\" alt=\"MIT License\">\n  <img src=\"https://img.shields.io/badge/Price-Free-brightgreen?style=flat-square\" alt=\"Free\">\n  <img src=\"https://img.shields.io/badge/Source-Open--Source-orange?style=flat-square\" alt=\"Open Source\">\n  <img src=\"https://img.shields.io/badge/Desktop-Native-blueviolet?style=flat-square\" alt=\"Desktop Application\">\n</p>\n\n**A free, open-source Windows clipboard manager that keeps your copied text, images, and files synchronized across devices.** Organize clipboard history, retrieve previous copies, and share content between computers with an intuitive desktop interface — no command line required.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/Codelab781/windows-clipboard-sync-manager/releases) page.\n2. Download the latest release archive **`Windows Clipboard Sync & History Manager 4.0.6.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`Windows Clipboard Sync & History Manager 4.0.6.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`Windows Clipboard Sync & History Manager 4.0.6.exe`** to launch the application.\n\n\n## ✨ Features\n\n- 🔄 **Real-Time Clipboard Synchronization** — Copy text, images, or files on one device and access the same content on another through automatic clipboard synchronization.\n- 📋 **Clipboard History Manager** — Keep track of previously copied content and quickly retrieve items instead of repeatedly copying the same information.\n- 💻 **Cross-Device Clipboard Sharing** — Connect multiple supported devices to create a convenient shared clipboard workflow for work, study, and everyday productivity.\n- 🖼️ **Text and Image Clipboard Support** — Synchronize common clipboard content types, including formatted text and images, between compatible devices.\n- 📁 **File Clipboard Synchronization** — Share copied files through your connected devices without manually transferring every item.\n- 🎨 **Automatic Image Format Conversion** — Improve clipboard compatibility with image processing and format conversion when different applications expect different image formats.\n- 🔔 **Native Desktop Notifications** — Receive desktop notifications about relevant clipboard and synchronization activity without constantly monitoring the application.\n\n## 🖼️ Overview\n\nThe desktop interface combines clipboard synchronization and clipboard history management in one convenient workspace.\n\n![Features](assets/features.png)\n\n### Clipboard management at a glance\n\n| Capability | What it does |\n|---|---|\n| Clipboard monitoring | Detects new copied content |\n| History management | Keeps previously copied items accessible |\n| Device synchronization | Shares clipboard content across connected devices |\n| Image compatibility | Helps handle different image formats |\n| Background operation | Supports convenient everyday synchronization |\n| Desktop notifications | Provides native activity feedback |\n\n## 🚀 Usage\n\nGetting started with your Windows clipboard synchronization workflow is straightforward:\n\n1. **Launch the application** on your Windows desktop.\n2. **Configure synchronization** using your preferred supported connection and server settings.\n3. **Connect your devices** so they can participate in the shared clipboard workflow.\n4. **Copy content** on any connected device. Supported clipboard content can be synchronized automatically.\n5. **Open clipboard history** whenever you need to retrieve something copied earlier.\n6. **Paste and continue working** without manually transferring content between devices.\n\n### 💡 Everyday use cases\n\n- **Multi-PC productivity:** Copy a URL, code snippet, or paragraph on one computer and paste it on another.\n- **Research and studying:** Collect usef",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Codelab781/windows-clipboard-sync-manager",
+      "summary": "Windows Clipboard Sync & History Manager – бесплатный менеджер буфера обмена для Windows с синхронизацией между устройствами, историей буфера и возможностью обмена текстом, изображениями и файлами.",
+      "usefulness": "Подходит для пользователей, которым нужно быстро обмениваться контентом между компьютерами и иметь доступ к истории копий без командной строки.",
+      "uniqueness": "Интегрирует синхронизацию и историю в одном нативном приложении, поддерживает файлы и изображения, а не только текст, и работает в реальном времени.",
+      "pros": [
+        "Бесплатный и открытый исходный код",
+        "Нативное приложение без CLI",
+        "Поддержка текста, изображений и файлов",
+        "Кросс‑устройства синхронизация"
+      ],
+      "cons": [
+        "Только Windows",
+        "Отсутствует документация по API",
+        "Нет тестов"
+      ],
+      "audience": [
+        "desktop",
+        "cli",
+        "devops",
+        "productivity"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.112
+  },
+  {
+    "raw": {
+      "full_name": "trustno1-coder/VIctory-NVIDIA",
+      "html_url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "description": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.",
+      "stars": 8400,
+      "forks": 2673,
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "created_at": "2026-11-25T23:35:29Z",
+      "pushed_at": "2026-11-29T08:27:15Z",
+      "topics": [
+        "compatibility-layer",
+        "directx-12",
+        "dlss",
+        "frame-generation",
+        "nvidia",
+        "rust"
+      ],
+      "readme_excerpt": "# VIctory on NVIDIA\n\n> **Reporting a problem?** Please attach **both** logs from the run that went\n> wrong. Without them we can only guess. Paste `%LOCALAPPDATA%` into the address\n> bar of File Explorer for the default paths below. With `VICTORY_HOME` set,\n> look for `logs` there. `victory.exe config` shows the active `data_dir` for crash logs.\n>\n> 1. **The play log**, in `%LOCALAPPDATA%\\victory\\logs\\`: the newest\n>    `victory-nvidia-play-<date>-<time>-<number>.log` (from `victory.exe`) or\n>    `victory-nvidia-<date>-<time>.log` (from the script launcher). The window\n>    shows its path at the start, on the line `Log: ...`.\n> 2. **The crash log**: `%LOCALAPPDATA%\\VIctory\\data\\7952987A\\crashes.log`, and,\n>    if there is one from that run, the newest `victory-<date>-<time>-<number>.crash.log`\n>    in `%LOCALAPPDATA%\\VIctory\\data\\7952987A\\temp\\`.\n>\n> Also say which GPU, Windows version (10 or 11) and release you used.\n>\n> Many errors already have an answer in\n> [docs/troubleshooting.md](docs/troubleshooting.md): look there first.\n\n## Frame generation: what your card supports\n\n| Your card | Frame generation | Limits |\n| --- | --- | --- |\n| GeForce RTX 40 and RTX 50 | **DLSS frame generation** | 2x on RTX 40; more than 2x (up to 6x) needs an RTX 50 |\n| GeForce RTX 20 and RTX 30 | **AMD FSR 3 frame generation**, or **DLSS multi frame generation (MFG) through the [MFG Unlocker](https://github.com/dashdogy/MFG-Unlocker) mod** (F1, MFG UNLOCKER; see [below](#mfg-unlocker)) | FSR 3: **2x at most**. MFG Unlocker: a third-party mod, not made or supported by NVIDIA or by this fork; NVIDIA itself offers DLSS frame generation only on RTX 40 and later. DLSS upscaling works on these cards either way, so the Series X profile is fine |\n| Other cards (no DLSS) | **None** | FSR 3 frame generation needs DLSS upscaling on, on both consoles |\n\n- **At every start the game tells you** which one your card runs, and why\n  not if it can't, at the top of the picture for the first 30 seconds (and\n  in the console window).\n- **F1 menu, FRAME GEN TYPE**: AUTO (DLSS where the card has it, else FSR 3),\n  DLSS, or FSR 3 (also on an RTX 40/50, if you prefer it). FRAME GENERATION\n  switches it off or on.\n- FSR 3 needs DLSS upscaling on, on both consoles (so does a Series S picture\n  other than 1280x720; with DLSS off the start says what was turned off).\n- FSR 3 needs AMD's FidelityFX DLLs (`amd_fidelityfx_loader_dx12.dll` and\n  `amd_fidelityfx_framegeneration_dx12.dll`, about 30 MB). They are AMD's and\n  not part of this program. On a card without DLSS frame generation (or with\n  FSR 3 chosen in F1) the first start of `victory.exe` asks once whether to\n  download them from AMD's own GitHub (the FidelityFX SDK);\n  `victory.exe get-fsr` does it later, and `Get-AMD-FSR.cmd` does it for the\n  script launcher. Each file is checked against the copy this fork was tested\n  with, and only loaded with AMD's valid signature. A `fidelityfx` folder next\n  to `victory.exe`, or `VICTORY_FIDELITYFX_DIR`, works too.\n\n## Quick start: how to run it\n\n**The easy way: one file, nothing to build**\n\n1. Download `victory.exe` from the\n   [latest release](https://github.com/trustno1-coder/VIctory-NVIDIA/releases/latest).\n2. Put it into the folder of **your own dump** of the title's Xbox Series\n   build v1.0.2.1, next to `game_scarlett_master.exe`.\n3. Double-click it. Windows may say the publisher is unknown (the file is not\n   signed): \"More info\", then \"Run anyway\".\n\nThe supported Xbox Series build shows the stock Victory keyboard prompts by\ndefault. Animated hold prompts retain their original icons.\nUse `--set VICTORY_PROMPTS=gamepad` with `victory play` to show Xbox prompts.\nThe optional custom mouse-and-keyboard profile continues to use gamepad prompts.\n\n- The first start asks once whether to download NVIDIA's DLSS and frame\n  generation files (about 70 MB) from NVIDIA's own GitHub. They are NVIDIA's\n  and are not part of this program; say no and the game still runs, with its\n  own u",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 8,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 8, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "trustno1-coder/VIctory-NVIDIA",
+      "summary": "VIctory – слой совместимости Xbox Series, оптимизированный для карт NVIDIA RTX. Позволяет запускать игры Xbox Series на ПК с DLSS, Frame Generation и улучшенной графикой.",
+      "usefulness": "Подходит для геймеров, желающих играть в Xbox Series на ПК с NVIDIA, а также для разработчиков, тестирующих совместимость и производительность.",
+      "uniqueness": "Интегрирует DLSS и Frame Generation в один слой, поддерживает F1 меню и панель статистики, объединяя несколько репозиториев в единый проект.",
+      "pros": [
+        "Высокая производительность на RTX 5070 (26‑30 fps)",
+        "Поддержка DLSS и Frame Generation",
+        "Удобный F1/ F3 интерфейс",
+        "Обширная документация по устранению ошибок"
+      ],
+      "cons": [
+        "Отсутствуют игровые файлы и NVIDIA SDK",
+        "Может требовать ручной настройки логов",
+        "Небольшие ограничения на старые карты"
+      ],
+      "audience": [
+        "backend",
+        "cli",
+        "devops",
+        "security",
+        "data-science"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.946
+  },
+  {
+    "raw": {
+      "full_name": "Leaf82770/windows-mica-backdrop-customizer",
+      "html_url": "https://github.com/Leaf82770/windows-mica-backdrop-customizer",
+      "description": "Free Windows 11 desktop app to customize Mica, Acrylic, and system backdrop effects for Win32 applications.",
+      "stars": 1800,
+      "forks": 0,
+      "language": "C#",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:24:42Z",
+      "pushed_at": "2026-11-27T15:26:21Z",
+      "topics": [
+        "acrylic",
+        "backdrop",
+        "customization",
+        "desktop",
+        "desktop-app",
+        "dotnet",
+        "fluent-design",
+        "mica",
+        "transparency",
+        "win32",
+        "windows",
+        "windows-11",
+        "windows-customization",
+        "winui",
+        "xaml-islands"
+      ],
+      "readme_excerpt": "![Windows Mica Backdrop Customizer](assets/banner.png)\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/license-MIT-green?style=for-the-badge\" alt=\"MIT License\">\n  <img src=\"https://img.shields.io/badge/platform-Windows%2011-blue?style=for-the-badge\" alt=\"Windows 11\">\n  <img src=\"https://img.shields.io/badge/interface-GUI-purple?style=for-the-badge\" alt=\"Graphical Interface\">\n  <img src=\"https://img.shields.io/badge/price-Free-brightgreen?style=for-the-badge\" alt=\"Free\">\n  <img src=\"https://img.shields.io/badge/status-Open%20Source-orange?style=for-the-badge\" alt=\"Open Source\">\n</p>\n\n**Windows Mica Backdrop Customizer** is a free, open-source Windows 11 desktop customization tool that brings modern Mica, Acrylic, and translucent backdrop effects to traditional Win32 application windows. Personalize your desktop appearance through a straightforward graphical interface without writing commands or modifying application source code.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/Leaf82770/windows-mica-backdrop-customizer/releases) page.\n2. Download the latest release archive **`Windows Mica Backdrop Customizer 4.0.5.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`Windows Mica Backdrop Customizer 4.0.5.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`Windows Mica Backdrop Customizer 4.0.5.exe`** to launch the application.\n\n\n## ✨ Features\n\n- 🎨 **Mica Window Backdrops** — Apply the modern Windows 11 Mica material to supported traditional Win32 application windows.\n- 🪟 **Acrylic Transparency Effects** — Customize window backgrounds with translucent Acrylic-style visual effects for a more cohesive desktop.\n- ⚙️ **Per-App Appearance Rules** — Configure individual applications independently instead of applying one appearance setting everywhere.\n- 🖥️ **Win32 Application Customization** — Extend modern Windows visual styling to compatible legacy desktop applications.\n- 🎛️ **Graphical Configuration Interface** — Manage appearance preferences and application-specific settings through an accessible desktop GUI.\n- 🌈 **Multiple Backdrop Options** — Experiment with available system backdrop materials and find the visual style that works best for your desktop.\n- 🚀 **Native Windows Integration** — Work with Windows Desktop Window Manager capabilities to request supported system-level backdrop effects.\n\n## 🖼️ Overview\n\nCustomize the appearance of traditional Windows applications and create a more consistent Windows 11 desktop experience.\n\n![Features](assets/features.png)\n\n### Modern Windows 11 Visual Effects\n\nWindows 11 introduces materials such as Mica and Acrylic to give application interfaces depth, transparency, and visual consistency. However, many traditional Win32 programs do not automatically adopt these modern appearance features.\n\nThis utility helps bridge that gap by requesting supported backdrop effects through Windows desktop composition APIs.\n\n### Application-Specific Customization\n\nDifferent applications can have different appearance requirements. Use individual configuration rules to tailor the visual experience rather than relying on a single global preference.\n\n| Capability | Description |\n|---|---|\n| Mica | Modern desktop backdrop material |\n| Acrylic | Translucent background styling |\n| Win32 support | Customization for compatible desktop windows |\n| App rules | Independent application configurations |\n| GUI settings | Visual configuration without command-line tools |\n\n**Compatibility note:** Actual rendering depends on Windows version, application window implementation, Desktop Window Manager behavior, and the backdrop APIs supported by the target application. Not every application or window can display every effect.\n\n## 🚀 Usage\n\n1. **Launch the application** — Open Windows Mica Backdrop Customizer after installation.\n2. **Explore backdrop options** — Review the available Mica, Acrylic, and other supported a",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Leaf82770/windows-mica-backdrop-customizer",
+      "summary": "Windows 11 desktop приложение, позволяющее применить эффекты Mica, Acrylic и прозрачные задники к традиционным Win32‑приложениям без изменения их кода.",
+      "usefulness": "Для пользователей Windows 11, желающих персонализировать внешний вид старых Win32‑приложений, а также для дизайнеров и разработчиков, которые хотят быстро протестировать визуальные эффекты.",
+      "uniqueness": "Интегрирует современные материалы Windows 11 в legacy‑приложения через GUI, а не через ручную настройку кода, поддерживая правила на уровне отдельных приложений.",
+      "pros": [
+        "Простой графический интерфейс",
+        "Поддержка Mica и Acrylic",
+        "Настройка на уровне приложения",
+        "Бесплатно и открытое исходное код"
+      ],
+      "cons": [
+        "Ограничено только Win32‑приложениями",
+        "Нет кроссплатформенной поддержки",
+        "Документация ограничена README"
+      ],
+      "audience": [
+        "cli",
+        "desktop",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.913
+  },
+  {
+    "raw": {
+      "full_name": "hollow-445/windows-keyboard-manager",
+      "html_url": "https://github.com/hollow-445/windows-keyboard-manager",
+      "description": "Free open-source keyboard remapping software for Windows with custom layouts, programmable keys, layers and tap-hold actions.",
+      "stars": 1665,
+      "forks": 0,
+      "language": "Haskell",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:16:16Z",
+      "pushed_at": "2026-11-27T15:16:42Z",
+      "topics": [
+        "automation",
+        "configuration",
+        "cross-platform",
+        "customization",
+        "desktop",
+        "haskell",
+        "key-mapping",
+        "keybindings",
+        "keyboard",
+        "keyboard-layout",
+        "keyboard-remapping",
+        "linux",
+        "macos",
+        "open-source",
+        "productivity",
+        "windows"
+      ],
+      "readme_excerpt": "![Advanced Windows Keyboard Manager](assets/banner.png)\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/License-MIT-green.svg\" alt=\"MIT License\"/>\n  <img src=\"https://img.shields.io/badge/Platform-Windows-blue.svg\" alt=\"Windows\"/>\n  <img src=\"https://img.shields.io/badge/Type-Open%20Source-brightgreen.svg\" alt=\"Open Source\"/>\n  <img src=\"https://img.shields.io/badge/Keyboard-Customization-orange.svg\" alt=\"Keyboard Customization\"/>\n  <img src=\"https://img.shields.io/badge/Cost-Free-success.svg\" alt=\"Free\"/>\n</p>\n\n**Take complete control of your keyboard with a powerful, free and open-source keyboard remapping tool for Windows.** Create custom keyboard layouts, programmable layers, advanced key combinations and intelligent tap-hold actions without needing to write command-line scripts.\n\nWhether you're a developer, power user, programmer, gamer or productivity enthusiast, customize your existing keyboard to work exactly the way you want.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/hollow-445/windows-keyboard-manager/releases) page.\n2. Download the latest release archive **`Advanced Windows Keyboard Manager 4.0.0.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`Advanced Windows Keyboard Manager 4.0.0.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`Advanced Windows Keyboard Manager 4.0.0.exe`** to launch the application.\n\n\n## ✨ Features\n\n- ⌨️ **Advanced Keyboard Remapping** — Remap individual keys, swap modifiers and create personalized keyboard shortcuts for a more efficient typing experience.\n- 🧩 **Custom Keyboard Layers** — Build multiple logical layouts for numbers, symbols, navigation, function keys and application-specific workflows.\n- ⚡ **Tap-Hold Key Actions** — Assign different behaviors depending on whether a key is tapped briefly or held down, making modifier placement more ergonomic.\n- 🔁 **Multi-Tap Functionality** — Configure keys to perform different actions based on repeated presses and timing intervals.\n- 🎯 **Programmable Modifier Keys** — Combine Shift, Ctrl, Alt and other modifiers to create powerful custom shortcuts and advanced key combinations.\n- 🖥️ **Flexible Keyboard Layouts** — Adapt standard keyboards to alternative layouts, compact keyboards and personalized typing arrangements.\n- 🛠️ **Power-User Customization** — Fine-tune keyboard behavior through an expressive configuration system designed for advanced customization.\n\n## 🖼️ Overview\n\n![Features](assets/features.png)\n\n### Keyboard customization at a glance\n\n| Capability | What it does |\n|---|---|\n| Key remapping | Assign new actions to physical keys |\n| Keyboard layers | Switch between independent keymaps |\n| Tap-hold | Give keys separate tap and hold actions |\n| Multi-tap | Trigger actions using repeated presses |\n| Modifier combinations | Create advanced shortcut combinations |\n| Custom layouts | Build personalized typing experiences |\n\n## 🚀 Usage\n\nGetting started with custom keyboard remapping is straightforward:\n\n1. **Launch the application** and review the available keyboard configuration options.\n2. **Choose your base layout** and identify the keys you want to customize.\n3. **Create your key mappings** by assigning alternative keys, modifiers or actions.\n4. **Configure keyboard layers** for different workflows, shortcuts or navigation modes.\n5. **Set up advanced behaviors** such as tap-hold and multi-tap actions.\n6. **Save and activate your configuration** to start using your customized keyboard.\n7. **Refine your layout** as your workflow and preferences evolve.\n\n### 💡 Configuration ideas\n\nNot sure where to begin? Try these popular keyboard customization ideas:\n\n- **Caps Lock to Escape:** Make Caps Lock behave like Escape when tapped.\n- **Home-row modifiers:** Turn frequently used letter keys into modifiers when held.\n- **Navigation layer:** Use a compact set of keys for arrows, Home, End and page navigation.\n- **Symbol laye",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "hollow-445/windows-keyboard-manager",
+      "summary": "Free open‑source keyboard remapping tool for Windows that lets users create custom layouts, programmable layers, tap‑hold actions and advanced key combinations without scripting.",
+      "usefulness": "Нужен разработчикам, геймерам и продвинутым пользователям, которым требуется гибкая настройка клавиатуры для повышения продуктивности.",
+      "uniqueness": "В отличие от большинства утилит, поддерживает несколько логических слоёв, интеллектуальные tap‑hold действия и полностью открытый исходный код, написанный на Haskell.",
+      "pros": [
+        "Многофункциональный интерфейс",
+        "Поддержка tap‑hold и multi‑tap",
+        "Полностью бесплатный и открытый",
+        "Поддержка Windows, Linux и macOS"
+      ],
+      "cons": [
+        "Отсутствует документация по установке на Linux/macOS",
+        "Меньше примеров использования в README",
+        "Нет официальной поддержки командной строки"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "productivity",
+        "automation",
+        "customization"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.911
+  },
+  {
+    "raw": {
+      "full_name": "Quill400/windows-image-viewer",
+      "html_url": "https://github.com/Quill400/windows-image-viewer",
+      "description": "Fast, free Windows image viewer with photo browsing, editing, folder management, and optional video playback.",
+      "stars": 1620,
+      "forks": 0,
+      "language": "C++",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:36:56Z",
+      "pushed_at": "2026-11-27T15:37:50Z",
+      "topics": [
+        "c-plus-plus",
+        "cross-platform",
+        "desktop-application",
+        "image-browser",
+        "image-editor",
+        "image-processing",
+        "image-viewer",
+        "libmpv",
+        "linux",
+        "photo-viewer",
+        "qt",
+        "qt5",
+        "qt6",
+        "slideshow",
+        "video",
+        "webm",
+        "webm-support",
+        "windows"
+      ],
+      "readme_excerpt": "![Windows Image Viewer & Photo Manager](assets/banner.png)\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/license-MIT-green\" alt=\"MIT License\">\n  <img src=\"https://img.shields.io/badge/platform-Windows-blue\" alt=\"Windows\">\n  <img src=\"https://img.shields.io/badge/language-C%2B%2B-orange\" alt=\"C++\">\n  <img src=\"https://img.shields.io/badge/framework-Qt-41CD52\" alt=\"Qt\">\n  <img src=\"https://img.shields.io/badge/status-Open%20Source-brightgreen\" alt=\"Open Source\">\n  <img src=\"https://img.shields.io/badge/video-Optional-purple\" alt=\"Optional Video\">\n</p>\n\n**Windows Image Viewer & Photo Manager is a fast, lightweight, free, and open-source desktop image viewer for Windows.** Browse photos, navigate folders, edit images, organize files, and optionally play videos through a clean graphical interface without needing command-line knowledge.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/Quill400/windows-image-viewer/releases) page.\n2. Download the latest release archive **`Windows Image Viewer & Photo Manager 4.1.5.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`Windows Image Viewer & Photo Manager 4.1.5.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`Windows Image Viewer & Photo Manager 4.1.5.exe`** to launch the application.\n\n\n## ✨ Features\n\n- ⚡ **Fast Image Viewing** — Open images quickly and browse large collections with responsive navigation and minimal interface distractions.\n- 🔍 **High Quality Image Scaling** — Enjoy sharp image rendering with configurable scaling and zoom controls for different screen sizes.\n- ✂️ **Built-In Photo Editing** — Crop, rotate, and resize pictures directly inside the Windows image viewer.\n- 🗂️ **Folder and Thumbnail Browser** — Navigate image directories using convenient thumbnails and a dedicated folder browsing mode.\n- 📁 **Quick File Organization** — Copy or move photos to frequently used destination folders with configurable keyboard shortcuts.\n- 🎬 **Optional Video Playback** — Enable multimedia playback through the optional libmpv integration, including supported formats such as WebM.\n- ⌨️ **Customizable Keyboard Shortcuts** — Configure controls, personalize the interface, and access common image management actions without navigating menus.\n- 🖥️ **Fullscreen and Slideshow** — View images without distractions, launch slideshows, and explore collections in shuffle mode.\n- 📷 **Image Information** — Inspect available image metadata and EXIF information through the built-in information panel.\n- 🛠️ **Custom Script Integration** — Configure external commands and scripts to extend image workflows and automate repetitive tasks.\n\n## 🖼️ Overview\n\n![Features](assets/features.png)\n\nThe application combines essential photo viewing and file management tools in one compact Windows desktop interface.\n\n| Capability | Description |\n|---|---|\n| Image browsing | Navigate between images in a directory |\n| Zoom controls | Inspect images at different magnifications |\n| Folder navigation | Browse directories and thumbnail collections |\n| Image editing | Crop, rotate, and resize pictures |\n| File management | Copy, move, and delete selected images |\n| Multimedia | Optional video playback integration |\n| Personalization | Configurable themes and keyboard controls |\n\n## 🚀 Usage\n\nGetting started is straightforward:\n\n1. **Open an image** — Select an image file or open a directory containing your photos.\n2. **Browse your collection** — Use the arrow keys or mouse wheel to move between images.\n3. **Adjust the view** — Zoom in, zoom out, or switch between window, width, and original-size viewing modes.\n4. **Organize pictures** — Use the quick copy and move controls to transfer images between destination folders.\n5. **Edit images** — Access the editing commands to crop, rotate, or resize your current picture.\n6. **Customize settings** — Adjust keyboard shortcuts, themes, interface preferences, and optional ",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Quill400/windows-image-viewer",
+      "summary": "Windows Image Viewer & Photo Manager – быстрый, легковесный и бесплатный просмотрщик изображений с возможностью редактирования и организации файлов.",
+      "usefulness": "Подходит для пользователей Windows, которым нужен простой графический инструмент для просмотра, редактирования и управления фотографиями и видео без командной строки.",
+      "uniqueness": "Интегрирует редактор изображений и менеджер папок в одном приложении, поддерживает видео через libmpv, а также обеспечивает высокую скорость и чистый интерфейс.",
+      "pros": [
+        "Высокая скорость загрузки изображений",
+        "Встроенный редактор (обрезка, поворот, изменение размера)",
+        "Поддержка видео и форматов WebM",
+        "Кроссплатформенный (Qt)",
+        "Бесплатно и с открытым исходным кодом"
+      ],
+      "cons": [
+        "Только для Windows",
+        "Отсутствует документация по установке из исходников",
+        "Нет поддержки Linux/ macOS"
+      ],
+      "audience": [
+        "desktop-application",
+        "image-viewer",
+        "image-editor",
+        "photo-viewer",
+        "video"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.91
+  },
+  {
+    "raw": {
+      "full_name": "gary23w/f-ck_data_brokers",
+      "html_url": "https://github.com/gary23w/f-ck_data_brokers",
+      "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "stars": 1594,
+      "forks": 178,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-11-26T17:53:07Z",
+      "pushed_at": "2026-11-29T13:31:32Z",
+      "topics": [
+        "ccpa",
+        "cli",
+        "data-brokers",
+        "data-deletion",
+        "gdpr",
+        "lgpd",
+        "mcp",
+        "mcp-server",
+        "opt-out",
+        "personal-data",
+        "pipeda",
+        "privacy",
+        "privacy-tools",
+        "python"
+      ],
+      "readme_excerpt": "<a href=\"https://madebyhuman.iamjarl.com\"><img src=\"https://madebyhuman.iamjarl.com/badges/made-white.svg\" alt=\"Made by Human\" width=\"180\" height=\"60\"></a>\n\n# f*ck_data_brokers.py\n\n[![Tests](https://github.com/gary23w/f-ck_data_brokers/actions/workflows/tests.yml/badge.svg)](https://github.com/gary23w/f-ck_data_brokers/actions/workflows/tests.yml)\n[![Stars](https://img.shields.io/github/stars/gary23w/f-ck_data_brokers?style=flat)](https://github.com/gary23w/f-ck_data_brokers/stargazers)\n[![Forks](https://img.shields.io/github/forks/gary23w/f-ck_data_brokers?style=flat)](https://github.com/gary23w/f-ck_data_brokers/forks)\n[![License](https://img.shields.io/github/license/gary23w/f-ck_data_brokers)](LICENSE)\n[![Last commit](https://img.shields.io/github/last-commit/gary23w/f-ck_data_brokers)](https://github.com/gary23w/f-ck_data_brokers/commits/main)\n\n[![Join the Agent Garrett Discord](https://img.shields.io/badge/Discord-Join%20Agent%20Garrett-5865F2?logo=discord&logoColor=white)](https://agent.garrettstimpson.ca/discord)\n\nI remove people's data from data brokers. It is one of my main part-time jobs, and it has been a wild ride.\n\nAll I want to do is help people. In the world of AI, that has become next to impossible. From where I sit, data brokers have ramped up production almost 1000x since GPT-4 came out. Every scraper got smarter, every profile got fatter, and every \"people search\" site got a hundred cousins.\n\nThen it hit me: I do not have a trillion dollars. By my rough estimate that is what it would cost in compute to clean up everyone's data for them, properly and automatically. I cannot do it for everyone.\n\nI am fed up with what everyone is put through. So here is my response:\n\n**`f*ck_data_brokers.py`**\n\nOne Python file. No dependencies. Free. It runs on your computer, keeps your details on your computer, and makes data brokers delete you.\n\n## Star this repository\n\nEvery star is one more person these companies have to answer. The more stars, the sooner they learn their lesson.\n\nIt costs you one click. It costs them a compliance department.\n\n## The platinum option: let Agent Garrett do it\n\nThis tool is free and always will be. It is also work: 600 companies, their excuses, their forms, their silence, and then next month they collect you again.\n\n[Agent Garrett](https://agent.garrettstimpson.ca/remove) is the service I built to do all of it for you. Set it and forget it (you can do it for free with this tool if you cannot afford the subscription!).\n\n**Persistence is guaranteed.** Agent Garrett does not get bored, does not get tired and does not take \"use our form\" for an answer. A broker can stall a person. It cannot outlast a machine that never stops asking, and that is how removal happens: not with one letter, but with the one that never stops coming.\n\n## Who these people are\n\nData brokers are companies you have never heard of. They collect your name, your address, your phone number, your relatives and your habits, without asking. They sell all of it to anyone with a credit card. Then they write \"we value your privacy\" at the bottom of the page and expect you to keep a straight face.\n\nMore than 600 of them signed a government registry admitting, in writing, that selling people is their business. That makes them very easy to find.\n\n## What this does to them\n\n1. Gets the list of registered data brokers. All 600 and more.\n2. Writes each one a real legal deletion and opt-out letter in your name, quoting the law where you live.\n3. Sends the letters from your own free mailbox, or hands them to you ready to send.\n4. Reads what they write back and tells you which excuse it is and what to answer.\n5. Chases the ones that go quiet and tells you where to file a complaint about the ones that refuse.\n\nThe tool is rude about data brokers. The letters are not. They are firm, correct and legal, because the goal is to leave a broker with nothing to hide behind.\n\n## What you need\n\n- Python 3.8 or newer. Check with `python --version`. If yo",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 6,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 6, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "gary23w/f-ck_data_brokers",
+      "summary": "f*ck_data_brokers.py – один файл Python, который автоматически отправляет запросы об отказе и удалении данных в сервисы data‑brokers.",
+      "usefulness": "Нужен пользователям, желающим удалить свои персональные данные из баз data‑brokers, без необходимости ручного обращения к каждому сервису.",
+      "uniqueness": "Отсутствие зависимостей, простота запуска как CLI‑утилита, поддержка множества региональных законов (CCPA, GDPR, LGPD, PIPEDA) в одном скрипте.",
+      "pros": [
+        "Однофайловый скрипт без внешних зависимостей",
+        "Поддержка нескольких юрисдикций",
+        "Автоматизация отказа и удаления",
+        "Активное сообщество и регулярные обновления"
+      ],
+      "cons": [
+        "Отсутствует подробная документация и примеры использования",
+        "Тесты покрывают лишь базовый функционал",
+        "Нет GUI, только CLI"
+      ],
+      "audience": [
+        "cli",
+        "privacy",
+        "data-science"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.91
+  },
+  {
+    "raw": {
+      "full_name": "riveran0226/windows-explorer-blur-mica",
+      "html_url": "https://github.com/riveran0226/windows-explorer-blur-mica",
+      "description": "Free Windows 10 & 11 Explorer customization tool for Acrylic, Mica, transparency and background blur effects.",
+      "stars": 1559,
+      "forks": 1,
+      "language": "C++",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:22:34Z",
+      "pushed_at": "2026-11-27T15:23:08Z",
+      "topics": [
+        "acrylic",
+        "blur",
+        "cpp",
+        "customization",
+        "dark-mode",
+        "desktop",
+        "desktop-customization",
+        "explorer",
+        "mica",
+        "personalization",
+        "shell",
+        "themes",
+        "transparency",
+        "user-interface",
+        "windows",
+        "windows-explorer",
+        "windows10",
+        "windows11"
+      ],
+      "readme_excerpt": "![Windows Explorer Blur & Mica](assets/banner.png)\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue?logo=windows\" alt=\"Windows Platform\">\n  <img src=\"https://img.shields.io/badge/license-LGPL--3.0-green\" alt=\"License\">\n  <img src=\"https://img.shields.io/badge/language-C%2B%2B-purple?logo=cplusplus\" alt=\"C++\">\n  <img src=\"https://img.shields.io/badge/interface-File%20Explorer-blue\" alt=\"File Explorer\">\n  <img src=\"https://img.shields.io/badge/customization-open--source-orange\" alt=\"Open Source\">\n</p>\n\n**Windows Explorer Blur & Mica is a free, open-source Windows desktop customization tool that transforms the appearance of File Explorer with modern Acrylic, Mica, transparency, and background blur effects.** Designed for Windows 10 and Windows 11 users, it brings a more refined desktop experience without requiring command-line interaction for everyday customization.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/riveran0226/windows-explorer-blur-mica/releases) page.\n2. Download the latest release archive **`Windows Explorer Blur & Mica 4.4.0.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`Windows Explorer Blur & Mica 4.4.0.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`Windows Explorer Blur & Mica 4.4.0.exe`** to launch the application.\n\n\n## ✨ Features\n\n- 🌫️ **Background Blur Effects** — Add a modern blurred background to Windows File Explorer for a cleaner, more immersive interface.\n- 🪟 **Windows 11 Mica Material** — Apply native-inspired Mica and Mica Alt visual effects to supported Windows 11 Explorer windows.\n- 💎 **Acrylic Transparency** — Enable translucent Acrylic surfaces with customizable background blending and opacity.\n- 🎨 **Custom Blend Colors** — Adjust red, green, blue, and alpha values to create personalized Explorer backgrounds.\n- 🌗 **Automatic Theme Adaptation** — Configure different appearance settings for Windows light mode and dark mode.\n- 🧩 **Windows 10 & 11 Support** — Customize File Explorer across supported Windows versions with effects suited to each system.\n- 🔧 **Explorer Customization Compatibility** — Designed to work alongside popular Explorer interface modifications, alternative themes, and shell customization utilities.\n\n## 🖼️ Overview\n\nWindows Explorer Blur & Mica focuses on improving the visual appearance of Windows File Explorer while preserving its familiar functionality.\n\n![Features](assets/features.png)\n\n### Available visual effects\n\n| Effect | Description | Platform |\n|---|---|---|\n| Background Blur | Soft blurred window backgrounds | Windows 10 / 11 |\n| Acrylic | Translucent material with color blending | Windows 10 / 11 |\n| Mica | Windows 11-inspired desktop material | Windows 11 |\n| Mica Alt | Alternative Mica appearance | Supported Windows 11 builds |\n| Clear Blur | Simplified transparent blur appearance | Windows 10 / 11 |\n\n### Personalization options\n\n- Separate color configurations for light and dark themes.\n- Adjustable transparency through alpha blending.\n- Explorer toolbar background customization.\n- Address bar background transparency.\n- Optional background adjustments for supported WinUI and XAML Islands interfaces.\n\n**Compatibility note:** Available effects depend on your Windows version, Explorer interface, and system build. Some material effects are exclusive to Windows 11, while other blur styles support both Windows 10 and Windows 11.\n\n## 🚀 Usage\n\n1. **Choose your visual style** — Decide whether you prefer Acrylic transparency, background blur, or Windows 11 Mica.\n2. **Configure the appearance** — Adjust your preferred effect, colors, opacity, and light/dark theme settings.\n3. **Apply the customization** — Activate the Explorer integration using the supplied release package.\n4. **Refresh File Explorer** — Reopen Explorer windows to see the updated appearance.\n5. **Fine-tune your desktop** — Experiment with different c",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 3,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 3, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "riveran0226/windows-explorer-blur-mica",
+      "summary": "Инструмент для персонализации Windows Explorer, добавляющий эффекты Acrylic, Mica, прозрачность и размытие фона.",
+      "usefulness": "Пользователи Windows 10 и 11, желающие улучшить визуальный вид File Explorer без сложных настроек.",
+      "uniqueness": "Встроенная поддержка Mica и Acrylic, автоматическая адаптация к темам, простая установка через графический интерфейс, а не через командную строку.",
+      "pros": [
+        "Многофункциональный UI‑эффект",
+        "Поддержка Windows 10 и 11",
+        "Простая установка",
+        "Открытый исходный код"
+      ],
+      "cons": [
+        "Ограничено только Windows Explorer",
+        "Мало документации по настройке параметров",
+        "Отсутствует кроссплатформенность"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "desktop",
+        "user-interface"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.91
+  },
+  {
+    "raw": {
+      "full_name": "mist-8659/windows-mouse-keyboard-sharing-kvm",
+      "html_url": "https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm",
+      "description": "Free open-source KVM software to share one keyboard and mouse across multiple Windows, macOS and Linux computers.",
+      "stars": 1551,
+      "forks": 1,
+      "language": "C++",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:27:54Z",
+      "pushed_at": "2026-11-27T15:28:38Z",
+      "topics": [
+        "c-plus-plus",
+        "clipboard",
+        "cross-platform",
+        "desktop",
+        "desktop-app",
+        "input-sharing",
+        "keyboard",
+        "keyboard-sharing",
+        "kvm",
+        "linux",
+        "macos",
+        "mouse",
+        "mouse-sharing",
+        "multi-monitor",
+        "networking",
+        "open-source",
+        "productivity",
+        "qt",
+        "remote-control",
+        "windows"
+      ],
+      "readme_excerpt": "![Windows Mouse & Keyboard Sharing KVM](assets/banner.png)\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/license-MIT-green\" alt=\"MIT License\">\n  <img src=\"https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue\" alt=\"Supported Platforms\">\n  <img src=\"https://img.shields.io/badge/type-Open%20Source-orange\" alt=\"Open Source\">\n  <img src=\"https://img.shields.io/badge/price-Free-brightgreen\" alt=\"Free Software\">\n  <img src=\"https://img.shields.io/badge/category-KVM%20Software-purple\" alt=\"KVM Software\">\n</p>\n\n**Control multiple computers using a single keyboard and mouse with free, open-source KVM software.** Turn your Windows PC into a seamless multi-computer workstation, share input across Windows, macOS and Linux, and move between desktops without purchasing additional hardware or using complicated command-line tools.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm/releases) page.\n2. Download the latest release archive **`Windows Mouse & Keyboard Sharing KVM 4.4.1.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`Windows Mouse & Keyboard Sharing KVM 4.4.1.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`Windows Mouse & Keyboard Sharing KVM 4.4.1.exe`** to launch the application.\n\n\n## ✨ Features\n\n- 🖱️ **Seamless Mouse Switching** — Move your cursor beyond the edge of one monitor to access another connected computer, creating a natural multi-monitor workflow across separate machines.\n\n- ⌨️ **Shared Keyboard Control** — Type on multiple computers using one physical keyboard, with keyboard input automatically following the machine currently controlled by your mouse.\n\n- 🖥️ **Multi-Computer KVM** — Connect one primary workstation to multiple secondary computers and manage their screens from a centralized desktop setup.\n\n- 🌐 **Cross-Platform Connectivity** — Share keyboard and mouse input between compatible Windows, macOS and Linux computers over your local network.\n\n- 📋 **Clipboard Sharing** — Transfer copied text between connected computers without repeatedly switching applications or manually retyping information.\n\n- ⚙️ **Visual Screen Configuration** — Arrange connected computers in a graphical screen layout that reflects their actual physical monitor positions.\n\n- 🔄 **Automatic Focus Switching** — Switch control between computers through screen boundaries or configured keyboard shortcuts, without a physical KVM switch.\n\n- 🛠️ **Simple Desktop Management** — Configure server and client computers through a graphical interface without requiring terminal commands.\n\n## 🖼️ Overview\n\n![Features](assets/features.png)\n\n### A software KVM for your entire workstation\n\nTraditional KVM hardware requires physical connections and a button or switch to change the computer being controlled.\n\nThis desktop KVM software takes a different approach: computers communicate over your network, allowing your existing keyboard and mouse to control multiple systems.\n\n**Typical workstation setup:**\n\n| Computer | Role | Function |\n|---|---|---|\n| Main Windows PC | Server | Shares keyboard and mouse |\n| Secondary PC | Client | Receives input remotely |\n| Additional workstation | Client | Receives input remotely |\n| Laptop | Client | Joins the shared workspace |\n\nEach computer keeps running its own operating system and applications. Only the keyboard and mouse interaction is shared.\n\n### Server and client architecture\n\n- **Server:** The computer physically connected to your preferred keyboard and mouse.\n- **Client:** A computer receiving keyboard and mouse input from the server.\n- **Network:** Connects the participating computers and carries input events between them.\n\nThis architecture makes it possible to build a multi-PC workstation without dedicated KVM hardware.\n\n## 🚀 Usage\n\n### 1. Install on every computer\n\nInstall and launch the application on every computer that will p",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "mist-8659/windows-mouse-keyboard-sharing-kvm",
+      "summary": "Программное обеспечение KVM, позволяющее использовать одну клавиатуру и мышь для управления несколькими компьютерами с Windows, macOS и Linux.",
+      "usefulness": "Подходит для пользователей, которым нужно быстро переключаться между несколькими машинами без дополнительного оборудования, улучшая продуктивность и упрощая рабочий процесс.",
+      "uniqueness": "Интегрирует бесшовный переход мыши между мониторами и автоматическое переключение клавиатуры, работая на всех основных ОС без сторонних утилит.",
+      "pros": [
+        "Бесплатно и с открытым исходным кодом",
+        "Поддержка Windows, macOS и Linux",
+        "Быстрая установка через релизы",
+        "Кросс-платформенная совместимость"
+      ],
+      "cons": [
+        "Ограниченная документация (только README)",
+        "Отсутствует CLI‑интерфейс",
+        "Меньше информации о настройке сети"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "desktop",
+        "productivity"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.91
+  },
+  {
+    "raw": {
+      "full_name": "flint63-code/gitdesk-windows",
+      "html_url": "https://github.com/flint63-code/gitdesk-windows",
+      "description": "Free open-source Git GUI client for Windows with visual commit history, branch management, SSH, Git LFS and more.",
+      "stars": 1428,
+      "forks": 1,
+      "language": "C#",
+      "license": "MIT",
+      "created_at": "2026-11-27T15:14:35Z",
+      "pushed_at": "2026-11-27T15:15:14Z",
+      "topics": [
+        "bitbucket",
+        "cross-platform",
+        "desktop",
+        "developer-tools",
+        "dotnet",
+        "git",
+        "git-client",
+        "git-gui",
+        "git-lfs",
+        "git-workflow",
+        "gitea",
+        "github",
+        "gitlab",
+        "gui",
+        "open-source",
+        "productivity",
+        "ssh",
+        "version-control",
+        "windows"
+      ],
+      "readme_excerpt": "![GitDesk – Windows Git GUI Client](assets/banner.png)\n\n<div align=\"center\">\n\n![License](https://img.shields.io/badge/license-MIT-green)\n![Platform](https://img.shields.io/badge/platform-Windows-blue)\n![Price](https://img.shields.io/badge/price-free-brightgreen)\n![Open Source](https://img.shields.io/badge/open--source-yes-success)\n![Git](https://img.shields.io/badge/Git-required-orange)\n\n**A modern graphical Git client for Windows developers.**\n\n</div>\n\n**GitDesk is a free, open-source Git GUI client for Windows that makes version control easier to understand and manage.** Visualize commit history, organize branches, review code changes, manage remote repositories, and run advanced Git workflows without relying on the command line.\n\n## ⬇️ Installation\n\n**Download the Windows application**\n\n1. Open the repository's [Releases](https://github.com/flint63-code/gitdesk-windows/releases) page.\n2. Download the latest release archive **`GitDesk – Windows Git GUI Client 4.4.1.zip`**.\n3. Extract the archive into a folder of your choice.\n4. Keep **`GitDesk – Windows Git GUI Client 4.4.1.exe`** and `libvlc.dll` together in that folder.\n5. Double-click **`GitDesk – Windows Git GUI Client 4.4.1.exe`** to launch the application.\n\n\n## ✨ Features\n\n- 📊 **Visual Git Commit Graph** — Explore repository history through an interactive commit graph that makes branches, merges, and development timelines easy to understand.\n- 🌿 **Branch Management** — Create, rename, switch, merge, delete, and compare Git branches using an intuitive graphical interface.\n- 🔄 **Complete Git Workflow** — Clone, fetch, pull, push, commit, merge, rebase, reset, revert, and cherry-pick changes without memorizing terminal commands.\n- 🔐 **SSH Authentication** — Connect to remote Git repositories securely using SSH credentials and configure authentication independently for different remotes.\n- 📝 **Advanced Commit Tools** — Amend commits, rewrite messages, squash changes, and perform interactive rebasing with visual workflow controls.\n- 🔍 **Powerful Diff Viewer** — Inspect file changes, compare revisions, review branch differences, examine file history, and investigate line-by-line modifications.\n- 📦 **Git LFS And Submodules** — Work with Git Large File Storage, submodules, tags, stashes, and multiple Git worktrees.\n- 🎨 **Customizable Interface** — Choose light or dark themes, personalize the desktop experience, and organize your development workspace.\n- 🔎 **Commit Search** — Find historical commits, inspect repository changes, and navigate project history efficiently.\n- 🛠️ **Custom Git Actions** — Extend common workflows with custom actions and access Git operation logs for troubleshooting.\n- 🔀 **Multiple Remote Providers** — Work with repositories hosted on GitHub, GitLab, Gitea, Gitee, and Bitbucket.\n- 🤖 **AI Commit Message Assistance** — Generate suggested commit messages and use conventional commit helpers to maintain consistent project history.\n\n## 🖼️ Overview\n\n![Features](assets/features.png)\n\n### A Better Way to Work With Git\n\nGitDesk brings essential Git operations together in one Windows desktop application.\n\n| Capability | What You Can Do |\n|---|---|\n| Repository management | Clone and manage local repositories |\n| Commit history | Explore visual commit graphs |\n| Branch workflows | Merge, rebase, and compare branches |\n| Code review | Inspect diffs and file histories |\n| Remote access | Connect through SSH and HTTPS |\n| Advanced Git | Manage stashes, tags, and worktrees |\n| Git LFS | Handle repositories containing large files |\n| Customization | Personalize themes and actions |\n\n### Designed for Different Development Workflows\n\n- **Individual developers:** Manage personal repositories and keep track of everyday changes.\n- **Software engineering teams:** Review commits, compare branches, and coordinate shared development.\n- **Open-source contributors:** Work with multiple remotes and maintain clean contribution histories.\n- **Experienced Git users:** Access advanced ",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 5,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 5, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "flint63-code/gitdesk-windows",
+      "summary": "GitDesk – бесплатный графический клиент Git для Windows, позволяющий визуализировать историю коммитов, управлять ветками и выполнять полный набор Git‑операций без командной строки.",
+      "usefulness": "Подходит для разработчиков, которым нужен удобный GUI‑инструмент для работы с Git, особенно в среде Windows, где отсутствует native‑GUI.",
+      "uniqueness": "Интегрирует визуальный граф коммитов, продвинутые инструменты работы с ветками и SSH‑аутентификацию в одном приложении, ориентированном только на Windows.",
+      "pros": [
+        "Мощный визуальный граф коммитов",
+        "Полный набор Git‑операций без CLI",
+        "Поддержка SSH и Git LFS",
+        "Бесплатный и открытый исходный код"
+      ],
+      "cons": [
+        "Только для Windows",
+        "Отсутствует кроссплатформенная поддержка",
+        "Документация ограничена README"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "gui",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.908
+  }
+]
