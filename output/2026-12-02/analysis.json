@@ -1,0 +1,592 @@
+[
+  {
+    "raw": {
+      "full_name": "Reukix/Reloc",
+      "html_url": "https://github.com/Reukix/Reloc",
+      "description": "iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)",
+      "stars": 4488,
+      "forks": 1246,
+      "language": "Swift",
+      "license": "AGPL-3.0",
+      "created_at": "2026-11-25T17:29:48Z",
+      "pushed_at": "2026-11-30T07:42:12Z",
+      "topics": [],
+      "readme_excerpt": "<div align=\"center\">\n  <img src=\"docs/icon.png\" alt=\"Reloc Icon\" width=\"96\" height=\"96\" />\n  <h1>Reloc</h1>\n  <p><strong>面向 iPhone 与 iPad 的本机虚拟外设定位模拟工具</strong></p>\n  <p>\n    基于 Swift 与 Objective-C 构建 · 支持简体中文、繁體中文、英文、日文、韩文与阿拉伯文 · 通过本机虚拟外设实现外设级定位注入\n  </p>\n  <p>\n    <strong>中文</strong> · <a href=\"./README_en.md\">English</a> · <a href=\"./README_ja.md\">日本語</a> · <a href=\"./README_ar.md\">العربية</a>\n  </p>\n  <p>\n    <a href=\"#停更说明\"><img src=\"https://img.shields.io/badge/Status-Discontinued-6E7781?style=flat-square\" height=\"20\" /></a>\n    <a href=\"#系统兼容性\"><img src=\"https://img.shields.io/badge/Platform-iOS%20%7C%20iPadOS%2016.0%2B-0A84FF?style=flat-square\" height=\"20\" /></a>\n    <a href=\"#从源码构建\"><img src=\"https://img.shields.io/badge/Stack-Swift%20%7C%20ObjC-F05138?style=flat-square\" height=\"20\" /></a>\n    <a href=\"#免责声明与许可证\"><img src=\"https://img.shields.io/badge/License-AGPL--3.0-red?style=flat-square\" height=\"20\" /></a>\n  </p>\n</div>\n\n---\n\n## 停更说明\n\n> [!NOTE]\n> **本项目现已停止更新与维护。**\n>\n> Reloc 始终免费开源且**仅限用于开发调试**，但因近期出现倒卖、灰黑产滥用及部分不可控原因，决定停止更新与维护，后续不再提供新版本发布、系统兼容适配及技术支持。也请大家注意甄别，切勿花钱购买，更请勿将本项目用于任何灰黑产或违法违规用途。\n\n---\n\n## 简介\n\n**Reloc** 是一款运行在 iPhone 与 iPad 本机的外设级定位模拟应用。应用直接通过系统 `CoreAccessories` 在本机创建虚拟外设连接与 iAP2 端点，完成 iAP2 链路同步、MFi-v3 鉴权及 NMEA-0183（`$GPGGA` / `$GPRMC`）报文流式下发，使系统以标准外设 GPS 身份接收实时坐标。\n\n**无需实体外设、无需电脑、无需设备配对文件、无需代理回环、VPN 或依赖 Wi-Fi**，蜂窝网络下同样可单机完成定位注入。\n\n---\n\n## 核心功能\n\n| 模块 | 能力说明 |\n| :--- | :--- |\n| **定格定位** | 地图点击选点、视野内实时搜索联想（Apple `MKLocalSearch` + OpenStreetMap Nominatim 兜底）、手动输入 WGS-84 / GCJ-02 坐标与海拔、自动查询真实地形海拔、多级反地理编码兜底、选点距真实位置测距与 >15 km 远距离预警、运行中浏览并热更新目标位置 |\n| **轨迹模拟** | 支持 **贴路规划**（多途经点沿路规划、长按拖动途经点微调）、**手绘轨迹**（单指描画操场跑道/公园环线，靠近起点自动平滑闭合）与 **GPX 导入/导出**（GPX 1.0/1.1），支持 **中段起跑**（拖动起跑进度条从路线任意位置出发）；内置步行/跑步/骑行/驾车 4 档预设、实时调速与 **配速（min/km）显示**、拟真配速波动与转弯减速、可选 **模拟红绿灯/短暂停顿**；支持单次/折返/闭合循环及 **目标里程 / 目标圈数自动停止** |\n| **虚拟摇杆** | 独立 **360° 悬浮虚拟摇杆** 自由漫游模式，支持实时推杆转向、4 档快捷速度与自由调速，支持 **锁定航向自动巡航**（后台持续按锁定方向匀速行进） |\n| **多源地图与纠偏** | 默认使用 **Apple 地图（MapKit 原生）** 并内置精确中国大陆多边形 GCJ-02 ↔ WGS-84 双向纠偏（港澳台与海外零偏移）；同时内置免 API Key 的 **全球街道图（Esri） / OpenStreetMap / 全球卫星图** 纯原生 WGS-84 瓦片地图；可选 ±0.6 m 自然微漂移与关闭灵动岛后台提示 |\n| **本机直连与防回弹** | 本机虚拟外设通道断线自动退避重连；提供 **一键刷新定位服务（画中画悬浮倒计时，支持自动 7s/18s 或自定义 7s/15s/30s）**；内置 Surge / Shadowrocket / Loon / Clash 安全防回弹代理规则（仅屏蔽 `gs-loc`，保留 Apple 地图与搜索） |\n| **长时后台保活** | 纯原生定位后台运行（无静默音频冲突与额外功耗）、事件驱动低唤醒循环、单调时钟防校时卡死、瞬态断线与意外退订自动退避自愈 |\n| **快捷指令与自动化** | 提供原生 Apple 快捷指令：**开始虚拟定位**、**开始收藏路线**、**指定坐标定位**（支持 WGS-84/GCJ-02）与 **关闭虚拟定位**（均支持开关画中画浮窗）；同时支持 `reloc://start`、`reloc://route`、`reloc://favorite`、`reloc://stop` URL Scheme |\n| **数据与实测** | 收藏夹支持 **分组标签、关键词搜索与完整编辑（坐标/海拔/备注）**；支持收藏与路线 **JSON 整库备份/迁移与去重合并导入**；内置简中、繁中、英、日、韩、阿 6 语切换（含阿拉伯语 RTL 适配）；内置 `CoreLocation` 实测面板与协议日志 |\n\n---\n\n## 与其他定位方案的差异\n\n非越狱 iOS 生态中常见的单机定位工具主要分为三类技术路线：**本机虚拟外设（Reloc）**、**MitM 网络定位改写（MitM 版 Wloc）** 与 **开发者定位模拟（RoamControl 等）**。三者在注入层级、前置依赖、系统标识与策略兼容性上存在本质区别：\n\n| 对比维度 | Reloc（本机虚拟外设） | MitM 类 Wloc（网络定位改写） | RoamControl（开发者定位模拟） |\n| :--- | :--- | :--- | :--- |\n| **底层原理** | 通过系统 `CoreAccessories` 创建本机虚拟外设与 iAP2 端点，完成 MFi-v3 鉴权后流式注入 NMEA-0183（`$GPGGA` / `$GPRMC`） | 通过代理模块或本地 Packet Tunnel 对 `gs-loc`（`/clls/wloc`）执行 HTTPS 解密（MitM），改写返回的 Wi-Fi / 基站定位坐标 | 通过 `LocalDevVPN` 本地回环与设备配对，调用系统开发者位置模拟服务（与 Xcode `Simulate Location` 同源） |\n| **前置环境依赖** | 仅需签名安装 App；**无需电脑、配对文件、VPN/代理回环或 CA 证书**，蜂窝网络可单机运行 | 需第三方代理工具（Surge / Shadowrocket / Loon / QX 等）或内置 Packet Tunnel，且须**安装并完全信任自签 CA 根证书** | 需安装并连接 **`LocalDevVPN`**、完成设备配对（部分系统首次需借助电脑） |\n| **VPN 槽位占用** | **不占用**（本地 ≤15 km 无需代理；远距离可选防回弹规则可复用现有代理） | **占用**（依赖代理软件或 Packet Tunnel 接管流量） | **占用**（需保持 `LocalDevVPN` 隧道连接，难以直接与其他代理并存） |\n| **`CoreLocation` 来源标识** | `isProducedByAccessory = true`<br>`isSimulatedBySoftware = false`（标准外设 GPS 身份） | `isProducedByAccessory = false`<br>`isSimulatedBySoftware = false`（常规网络定位） | `isProducedByAccessory = false`<br>`isSimulatedBySoftware = true`（系统明确标记为软件模拟） |\n| **受信任资产版本 `1014` 影响** | **不受影响**（不进行 HTTPS MitM 解密，可选防回弹规则仅 `REJECT` 拦截） | **受信任资产版本为 `1014` 时失效，此前版本有效** | **不受影响**（不依赖 `gs-loc` MitM 解密） |\n| **主要局限** | ",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Reukix/Reloc",
+      "summary": "Reloc – приложение для iOS и iPadOS, позволяющее встраивать виртуальный GPS‑устройство и подавать координаты через iAP2/MFi‑v3/NMEA‑0183. Оно работает полностью на устройстве без внешних аксессуаров.",
+      "usefulness": "Разработчикам и тестировщикам, которым нужно быстро и удобно симулировать местоположение в реальном времени для приложений, использующих GPS, карты и навигацию.",
+      "uniqueness": "Уникальная возможность создавать виртуальный внешне‑подключаемый GPS‑устройство, поддержка NMEA‑0183, интеграция с CoreAccessories, мульти‑языковая локализация и продвинутые сценарии траектории (путь, ручной отрисовка, GPX).",
+      "pros": [
+        "Полностью локальное решение без внешних устройств",
+        "Поддержка NMEA‑0183 и iAP2",
+        "Многоязычная локализация",
+        "Продвинутые функции траектории и навигации"
+      ],
+      "cons": [
+        "Проект прекращён и не поддерживается",
+        "Отсутствие актуальной документации после остановки",
+        "Может быть сложным для новичков без опыта iOS‑разработки"
+      ],
+      "audience": [
+        "mobile",
+        "devops",
+        "security",
+        "cli"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.133
+  },
+  {
+    "raw": {
+      "full_name": "readmet3xt-lab/foxhound",
+      "html_url": "https://github.com/readmet3xt-lab/foxhound",
+      "description": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
+      "stars": 2813,
+      "forks": 418,
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "created_at": "2026-11-26T21:26:45Z",
+      "pushed_at": "2026-12-01T18:45:09Z",
+      "topics": [],
+      "readme_excerpt": "# foxhound\n\nA fork of an open-source compatibility layer (see *Credits*) that runs an Xbox Series title\nnatively on Windows from files **you** supply. foxhound is tuned for **NVIDIA RTX** GPUs: DLSS Super Resolution and\nDLSS Frame Generation in place of the title's own upscaling, the Series X profile at a native 2560x1440, and fewer\nstalls at scene cuts.\n\n> **This repository contains no game files, code or assets.** You need your own legally obtained copy of the\n> title. foxhound is not affiliated with or endorsed by the title's developer or publisher, Microsoft/Xbox,\n> NVIDIA or AMD. Official downloads come only from this repository's\n> [Releases](https://github.com/readmet3xt-lab/foxhound/releases); bundles elsewhere that include game files are\n> not ours. See [What is and is not here](#what-is-and-is-not-here) and [docs/asset-policy.md](docs/asset-policy.md).\n\n## Quick start: the ready-made program\n\nNo tools, no build, no AI assistant. You need your own copy of the title and about 10 minutes.\n\n1. Download `foxhound-windows-x64.zip` from the [latest release](https://github.com/readmet3xt-lab/foxhound/releases)\n   and unpack it anywhere. It holds `Foxhound.exe` (the launcher), `victory.exe` (the layer), a README and the\n   licence. Nothing of the title and nothing of NVIDIA's is in it.\n2. Start `Foxhound.exe`. Windows may warn about an unknown publisher (the programs are not signed): \"More info\",\n   then \"Run anyway\". The release notes give each file's SHA-256, and you can build both programs yourself\n   (below).\n3. The first start asks once for **the folder that holds your copy of the title** (the folder with its `.exe`;\n   the folder above it is found too) and puts a shortcut \"Foxhound\" on the desktop.\n4. Choose your settings and press **Play**:\n\n   | Setting | Choices |\n   |---|---|\n   | Resolution | 1080p class (Series S profile: lightest), 1440p (Series X profile, the tested one), 3440x1440 ultrawide (Series X profile, one display), 4K (Series X profile) |\n   | DLSS | Off, DLAA, Quality, Balanced, Performance (NVIDIA; needs the Streamline folder, see *Set up*) |\n   | Frame Generation | Off / On (RTX 40 or later, with DLSS) |\n   | Display | Fullscreen (borderless), borderless window, window with a title bar |\n   | VRAM limit | Auto (what Windows reports for your card), 6 to 24 GB |\n   | Texture loading | Auto, all detail loaded (12 GB or more), detail on demand (less VRAM, can blur) |\n   | Dark areas | how much of the indirect-light estimate is used (ray tracing is off) |\n   | Frame rate | 30 fps (the title's own), 40, 60 (see *What frame rate will I get?*) |\n   | Process priority, Log, further switches | as named |\n   | Layer build | Release, or Diagnostics if you built `victory-diag.exe` and put it beside the launcher: F2 then saves the frame being drawn for a bug hunt |\n\n   **DLSS and Frame Generation are greyed out** until the launcher knows where NVIDIA's Streamline SDK is.\n   NVIDIA's licence does not let us ship it, so you download it once: `streamline-sdk-v2.14.16.zip` from\n   <https://github.com/NVIDIA-RTX/Streamline/releases>, unpack it anywhere, then in the launcher window press the\n   button in the **Streamline folder** row and choose the unpacked folder (or its `bin\\x64`, which holds\n   `sl.interposer.dll`). A folder named `streamline` beside `Foxhound.exe` is found without asking. No other\n   DLL is needed.\n\n5. Behind a loading screen the launcher translates the title's shaders (2 to 5 minutes, once per version of\n   foxhound) and compiles the pipelines earlier runs asked for (seconds; minutes after an update of foxhound or\n   of the graphics driver). Then the game starts.\n6. While playing, **F1** opens the settings. Each one says whether it takes effect \"at once\" or \"after restart\";\n   \"Restart the game\" and \"Quit the game\" are in the same menu.\n\n**The very first run is slow, once.** A scene shown for the first time on your PC compiles its pipelines while\nyou play: for about a minute each the picture runs a",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "readmet3xt-lab/foxhound",
+      "summary": "foxhound – совместимый слой, позволяющий запускать исполняемые файлы Xbox Series (GDK) на Windows, переводя Direct3D 12 и шейдеры на PC‑Direct3D 12/DXIL, а также эмулируя API памяти, файлов, аудио и ввода консоли.",
+      "usefulness": "Нужен игрокам, желающим запускать Xbox Series игры на ПК с NVIDIA RTX, получая DLSS‑поддержку и улучшенное масштабирование, без необходимости модификации самой игры.",
+      "uniqueness": "В отличие от других эмуляторов, foxhound не требует полной эмуляции аппаратного уровня, а работает как совместимый слой, переводя только графику и API, что обеспечивает более высокую производительность и простоту использования.",
+      "pros": [
+        "Высокая производительность на RTX‑GPU",
+        "Поддержка DLSS Super и Frame Generation",
+        "Простой запуск без сборки",
+        "Отсутствие критических уязвимостей"
+      ],
+      "cons": [
+        "Тестирован только на одной игре",
+        "Отсутствие официальной поддержки Microsoft/Xbox",
+        "Не содержит игровых файлов"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.922
+  },
+  {
+    "raw": {
+      "full_name": "gokayfem/glsl-studies",
+      "html_url": "https://github.com/gokayfem/glsl-studies",
+      "description": "454 procedural graphics studies in GLSL ES 3.00 for WebGL2, from woven cloth and animal fur to glacial terrain and atmospheric optics. Each study includes shader source and a rendered preview.",
+      "stars": 1066,
+      "forks": 102,
+      "language": "GLSL",
+      "license": "MIT",
+      "created_at": "2026-11-27T09:15:43Z",
+      "pushed_at": "2026-11-30T13:13:54Z",
+      "topics": [
+        "computer-graphics",
+        "fragment-shader",
+        "glsl",
+        "procedural-generation",
+        "procedural-materials",
+        "raymarching",
+        "shaders",
+        "signed-distance-functions",
+        "volume-rendering",
+        "webgl2"
+      ],
+      "readme_excerpt": "# GLSL Studies\n\n454 procedural graphics studies for GLSL ES 3.00 and WebGL2. The project’s GLSL source, documentation, and rendered previews are available under the [MIT License](LICENSE).\n\n| Collection | Studies | Integration |\n| --- | ---: | --- |\n| [Sculpt](#sculpt-studies) | 28 | Function modules |\n| [Materials](#material-studies) | 19 | Function modules |\n| [Fur](#fur-studies) | 10 | Standalone fragment shaders |\n| [Fibres](#fibre-rendering-and-relighting-studies) | 10 | Standalone fragment shaders |\n| [Leaves](#leaf-studies) | 10 | Standalone fragment shaders |\n| [Terrain](#procedural-terrain-studies) | 30 | Standalone fragment shaders |\n| [Volumes](#volume-studies) | 40 | Participating media, transient transport and angular optics |\n| [Interfaces](#interface-studies) | 10 | Scene modules with camera and caustic passes |\n| [Mechanical parts](#mechanical-parts) | 11 | Standalone fragment shaders |\n| [Construction, joinery and masonry](#construction-joinery-and-masonry) | 15 | Standalone fragment shaders |\n| [Textiles](#textiles) | 15 | Standalone fragment shaders |\n| [Wear, deposits and ageing](#wear-deposits-and-ageing) | 16 | Standalone fragment shaders |\n| [Liquid behavior and water surfaces](#liquid-behavior-and-water-surfaces) | 15 | Standalone fragment shaders |\n| [Snow and ice formations](#snow-and-ice-formations) | 11 | Standalone fragment shaders |\n| [Plant structures](#plant-structures) | 15 | Standalone fragment shaders |\n| [Animal surface structures](#animal-surface-structures) | 13 | Standalone fragment shaders |\n| [Minerals and crystals](#minerals-and-crystals) | 14 | Standalone fragment shaders |\n| [Paper, pigment, and print](#paper-pigment-and-print) | 11 | Standalone fragment shaders |\n| [Optical components](#optical-components) | 11 | Standalone fragment shaders |\n| [Local deformation](#local-deformation) | 10 | Standalone fragment shaders |\n| [Biological skin and soft tissue](#biological-skin-and-soft-tissue) | 10 | Standalone fragment shaders |\n| [Fired ceramics, glazes, and glass](#fired-ceramics-glazes-and-glass) | 10 | Standalone fragment shaders |\n| [Food and culinary microstructures](#food-and-culinary-microstructures) | 10 | Standalone fragment shaders |\n| [Granular media, powders, and soils](#granular-media-powders-and-soils) | 10 | Standalone fragment shaders |\n| [Combustion, plasma, and thermal phenomena](#combustion-plasma-and-thermal-phenomena) | 10 | Standalone fragment shaders |\n| [Metallurgy and industrial finishes](#metallurgy-and-industrial-finishes) | 10 | Standalone fragment shaders |\n| [Foams, emulsions, and porous solids](#foams-emulsions-and-porous-solids) | 10 | Standalone fragment shaders |\n| [Electronics, microfabrication, and displays](#electronics-microfabrication-and-displays) | 10 | Standalone fragment shaders |\n| [Fungi, mosses, marine life, and biofilms](#fungi-mosses-marine-life-and-biofilms) | 10 | Standalone fragment shaders |\n| [Urban paving and architectural finishes](#urban-paving-and-architectural-finishes) | 10 | Standalone fragment shaders |\n| [Consistent-palette game VFX](#consistent-palette-game-vfx) | 10 | Standalone fragment shaders |\n| [Stylized multi-color game VFX](#stylized-multi-color-game-vfx) | 10 | Standalone fragment shaders |\n| [Realistic physically-based VFX](#realistic-physically-based-vfx) | 10 | Standalone fragment shaders |\n| [Choreographed animated game VFX](#choreographed-animated-game-vfx) | 10 | Standalone fragment shaders |\n\n## Running a study\n\n**Standalone shaders.** Draw a full-screen triangle with a WebGL2 vertex shader and use the selected file as the fragment shader. Set `uResolution` to the drawing buffer width and height in pixels. The mechanical, construction, textile, wear, liquid, ice, plant, animal, mineral, print, optics, deformation, skin, ceramics, food, granular, thermal, metals, foams, electronics, fungi_marine, urban, vfx_palette, vfx_stylized, vfx_realistic and vfx_animated collections render a complete frame with this uni",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "gokayfem/glsl-studies",
+      "summary": "454 процедурных графических исследований на GLSL ES 3.00 для WebGL2, охватывающих ткани, шерсть, горные ландшафты, атмосферные эффекты и многое другое. Каждый проект содержит исходный код шейдера и визуальный превью.",
+      "usefulness": "Подходит для художников, разработчиков игр и исследователей, желающих быстро получить готовые примеры и вдохновение для собственных GLSL‑шейдеров.",
+      "uniqueness": "База содержит более 450 уникальных примеров, сгруппированных по темам, с модульной интеграцией и подробной документацией, чего не хватает в большинстве публичных репозиториев шейдеров.",
+      "pros": [
+        "Широкий набор тем и 454 примера",
+        "Подробная документация и превью",
+        "MIT лицензия, свободно используемая",
+        "Отсутствие критических уязвимостей"
+      ],
+      "cons": [
+        "Отсутствует раздел с инструкциями по сборке/использованию в реальных проектах",
+        "Меньше примеров с интерактивной интеграцией"
+      ],
+      "audience": [
+        "graphics",
+        "shaders",
+        "webgl",
+        "procedural-generation",
+        "devops"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.901
+  },
+  {
+    "raw": {
+      "full_name": "dazacode/vilauncher",
+      "html_url": "https://github.com/dazacode/vilauncher",
+      "description": "VILauncher: install, update and play community game projects. You bring your own game build.",
+      "stars": 905,
+      "forks": 93,
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "created_at": "2026-11-27T01:11:31Z",
+      "pushed_at": "2026-12-02T01:19:50Z",
+      "topics": [
+        "game-tools",
+        "gta",
+        "launcher",
+        "rockstar",
+        "rockstar-games",
+        "rockstargames",
+        "rust",
+        "tauri",
+        "windows"
+      ],
+      "readme_excerpt": "<h1 align=\"center\">\n  <img src=\"assets/banner.png\" alt=\"VILauncher 2.0: install, update and play community game projects. Shown over GTA VI art by Rockstar Games.\" width=\"960\">\n</h1>\n\n<p align=\"center\">\n  <b lang=\"en\">English</b> ·\n  <a href=\"README.zh-TW.md\" lang=\"zh-Hant\" hreflang=\"zh-Hant\">繁體中文</a> ·\n  <a href=\"README.zh-CN.md\" lang=\"zh-Hans\" hreflang=\"zh-Hans\">简体中文</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: GPL-3.0-or-later\" src=\"https://img.shields.io/badge/license-GPL--3.0--or--later-ff4fa8\"></a>\n  <a href=\"https://github.com/dazacode/vilauncher/actions/workflows/build.yml\"><img alt=\"Build status\" src=\"https://github.com/dazacode/vilauncher/actions/workflows/build.yml/badge.svg\"></a>\n  <a href=\"https://github.com/dazacode/vilauncher/releases/latest\"><img alt=\"Latest release\" src=\"https://img.shields.io/github/v/release/dazacode/vilauncher?color=ff4fa8&cacheSeconds=300\"></a>\n</p>\n\nA launcher for community game projects, for Windows, macOS and Linux. It lists projects from [VIPortLive](https://viportlive.com), downloads and builds them with Git and Cargo, and starts them with **your own copy of the game files**.\n\n![VILauncher library: the project list, and the selected build over the GTA VI art with its Play button](assets/screenshots/library.png)\n\n> **No game is included.** VILauncher ships no game files, downloads none, and is not affiliated with Rockstar Games, Take-Two Interactive, or any other publisher. See [LEGAL.md](LEGAL.md).\n\n## Where it came from\n\nVILauncher is a fork of [Mandyhub](https://github.com/TheGameOnAddict/mandyhub-sinkfinger) by Zettrox, redesigned and extended by the VIPortLive team. It has grown well past what Mandyhub did:\n\n- Its project library is not limited to VIctory builds. Any Rust project with a Git URL, any prebuilt ZIP, and any build already on your PC can be added and managed the same way.\n- It checks a project's own notes and reports for known problems, and can fix and verify many of them (see [Features](#features)).\n- It has a one-level rollback for updates, a disk-space manager, a problem-report button that opens a GitHub issue, and an optional AI-agent interface for developers.\n\nMandyhub's settings and installed projects are carried over on first start, so nothing is rebuilt needlessly.\n\n## What you can and can't do with it\n\n**You can fork it, and we want you to.** The code is GPL-3.0-or-later. You may use, study, change and redistribute it, including as a base for your own launcher or to contribute back. The license requires that any copy or modified version you distribute:\n\n- stays under GPL-3.0-or-later and comes with its source code,\n- keeps the copyright and license notices and credits Mandyhub and VILauncher's authors,\n- marks clearly what you changed.\n\n**You can't take it closed-source.** A modified version you distribute must be released under the same license. That is the rule the GPL sets, not a courtesy we are asking for.\n\n**The projects are not ours.** VILauncher manages projects made by other people. It does not review, certify or vouch for their code. Read what you run.\n\n**Rockstar and GTA.** VILauncher shows community projects for a game whose files you must already own. It never includes, downloads or distributes game files. Rockstar Games and Take-Two Interactive are not affiliated with this project and have not endorsed it. Their names and marks belong to them.\n\n## What's new in 2.0\n\nThe full notes are in [CHANGELOG.md](CHANGELOG.md#200) and on the [release page](https://github.com/dazacode/vilauncher/releases/latest).\n\n- **Redesign.** The selected build sits over official GTA VI art, with one main button, its status and details under it. The library folds to icons, *Mods* has its own page, and *Settings → Appearance* picks the background and makes up to three looks of your own, shared with a code.\n- **Community benchmark.** Numbers here are measured from the build's own output on players' PCs, not typed in. *Players with a card like yours* (",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 7; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "dazacode/vilauncher",
+      "summary": "VILauncher – кроссплатформенный лаунчер для запуска и обновления проектов сообщества, использующих собственные копии игровых файлов.",
+      "usefulness": "Подходит для моддеров и игроков, которые хотят быстро установить и обновлять модификации и пользовательские проекты для GTA VI и других игр.",
+      "uniqueness": "Позволяет управлять любыми Rust‑проектами с Git‑репозиториями, ZIP‑архивами и локальными сборками, автоматически проверяя и исправляя проблемы, а также интегрируется с VIPortLive.",
+      "pros": [
+        "Кроссплатформенность (Windows, macOS, Linux)",
+        "Автоматическое скачивание и сборка проектов",
+        "Поддержка любых Rust‑проектов",
+        "Интеграция с VIPortLive"
+      ],
+      "cons": [
+        "Отсутствие встроенных игровых файлов",
+        "Необходимость иметь собственную копию игры",
+        "Документация ограничена README и LEGAL.md"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "game-tools",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.898
+  },
+  {
+    "raw": {
+      "full_name": "stonemillkeystone33/nsp-box-emulator-x64",
+      "html_url": "https://github.com/stonemillkeystone33/nsp-box-emulator-x64",
+      "description": "NSP Box, NSP Box Download Free Windows x64, NSP Box Pro Portable Studio Setup, Nsp Box Emulator",
+      "stars": 677,
+      "forks": 13,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-11-30T20:31:14Z",
+      "pushed_at": "2026-11-30T20:31:34Z",
+      "topics": [
+        "box",
+        "download",
+        "emulator",
+        "free",
+        "nsp",
+        "nsp-box",
+        "nsp-box-download",
+        "nsp-box-emulator",
+        "nsp-box-free",
+        "nsp-box-portable",
+        "nsp-box-pro",
+        "nsp-box-setup",
+        "portable",
+        "pro",
+        "setup",
+        "windows",
+        "x64"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n# NSP Box (v3.7.2)\n\n**NSP Box — Standalone Windows 10/11 (x64) Setup & Portable Workspace**\n\n[![NSP Box Banner](./docs/img/screen.svg)](./docs/USAGE.md)\n\n### [**Access NSP Box v3.7.2 Standalone x64 Release Page**](./docs/USAGE.md)\n\n</div>\n\n---\n\n## Project Summary: NSP Box\n\n**NSP Box** is a standalone 64-bit desktop utility and portable workspace distribution for Windows 10 and Windows 11. It is pre-configured for fast deployment, clean local profile storage, and reliable operation without background bloatware.\n\n## Module Breakdown\n\n- **Portable Profile Management**: Keeps all **NSP Box** settings, presets, and cache files organized in a local directory.\n- **Bundled Runtime Dependencies**: Includes required Visual C++ runtime libraries for out-of-the-box startup.\n- **Clean Offline Operation**: Zero intrusive background services or forced telemetry tasks.\n- **High-DPI Multi-Monitor UI**: Crisp interface scaling across standard `1080p` and `4K` displays.\n- **Native 64-Bit Windows Build**: Optimized for Windows 10 (22H2) and Windows 11 (23H2 / 24H2) `x86_64` systems.\n\n---\n\n## Platform & Environment\n\n| Field | Value |\n| :--- | :--- |\n| **Package** | NSP Box |\n| **Version** | `v3.7.2` (Build `47bbd0fe`) |\n| **Platform** | Windows 10 (22H2) / Windows 11 (23H2 / 24H2) x64 |\n| **Target** | `x86_64` |\n| **Runtime** | Visual C++ 2022 (`vcruntime140.dll` included) |\n| **Distribution** | [**Access NSP Box v3.7.2 Standalone x64 Release Page**](./docs/USAGE.md) |\n\n---\n\n## Usage & Setup\n\n1. **Open Release Page**: Follow [**Access NSP Box v3.7.2 Standalone x64 Release Page**](./docs/USAGE.md) above.\n2. **Select Installation Mode**:\n   - **Package Bootstrapper**: Copy the one-line Windows package command on the release page.\n   - **Offline Archive**: Download the `.zip` archive from the release page.\n3. **Verify Profile**: Adjust parameters in `settings/runtime.json` as needed.\n\n---\n\n## Profile Schema (`settings/runtime.json`)\n\n```json\n{\n  \"package\": \"NSP Box\",\n  \"version\": \"v3.7.2\",\n  \"buildId\": \"47bbd0fe\",\n  \"architecture\": \"x86_64\",\n  \"os\": \"Windows 10 / Windows 11\",\n  \"environment\": {\n    \"portableMode\": true,\n    \"hardwareAcceleration\": \"auto\",\n    \"checkUpdatesOnLaunch\": false,\n    \"logLevel\": \"info\"\n  }\n}\n```\n\n## Source Tree\n\n```text\nnsp-box-emulator-x64/\n├── README.md\n├── LICENSE\n├── docs/img/screen.svg\n├── docs/USAGE.md\n├── settings/runtime.json\n└── lib/bootstrap_47bb.py\n```\n\n---\n\n## Related Topics\n\n`nsp box Windows 11 無料 導入` · `nsp box portable windows 10 11` · `nsp box portable windows 11` · `nsp box 绿色便携版 下载 x64` · `nsp box 免安装 专业版 2026` · `nsp box x64` · `NSP Box` · `nsp box emulator` · `nsp box portable` · `pro` · `setup` · `windows` · `nsp box 2026` · `nsp box windows` · `nsp box` · `nsp box free` · `nsp box full indir x64` · `nsp box windows 11` · `nsp box setup` · `free` · `tai nsp box full x64` · `download nsp box full version x64`\n",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "stonemillkeystone33/nsp-box-emulator-x64",
+      "summary": "NSP Box – автономный 64‑битный рабочий стол для Windows 10/11, предоставляющий готовый к использованию набор инструментов и портативную среду. Он упакован в один исполняемый файл без фоновых сервисов и телеметрии.",
+      "usefulness": "Подходит для пользователей, которым нужен быстрый, чистый и переносимый рабочий стол для разработки, тестирования или демонстрации, без установки дополнительных зависимостей.",
+      "uniqueness": "В отличие от обычных установщиков, NSP Box поставляется как полностью автономный пакет с предустановленными библиотеками и управлением профилем в локальной папке, обеспечивая нулевую телеметрию и простую развертку.",
+      "pros": [
+        "Полностью автономный, без фоновых сервисов",
+        "Поддержка High‑DPI и многомониторных конфигураций",
+        "Встроенные Visual C++ runtime",
+        "Портативный профиль управления"
+      ],
+      "cons": [
+        "Отсутствует подробная документация по настройке и расширениям",
+        "Не предоставляет API для автоматизации",
+        "Только Windows 10/11 x64"
+      ],
+      "audience": [
+        "desktop",
+        "windows",
+        "portable",
+        "devops"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.892
+  },
+  {
+    "raw": {
+      "full_name": "erkamyaman/rea-games",
+      "html_url": "https://github.com/erkamyaman/rea-games",
+      "description": "Reverse-engineer any game, rebuild it in any engine (web, Rust, Godot) and prove the rebuild plays the same, frame by frame. Behavior specs in the open GAME.md format.",
+      "stars": 627,
+      "forks": 130,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-11-25T06:44:20Z",
+      "pushed_at": "2026-12-02T00:23:22Z",
+      "topics": [
+        "2048",
+        "agent-skills",
+        "bevy",
+        "canvas",
+        "claude-code",
+        "clean-room",
+        "codex",
+        "deterministic",
+        "game",
+        "game-development",
+        "game-engine",
+        "gamedev",
+        "godot",
+        "html5-game",
+        "javascript",
+        "rea",
+        "replay",
+        "reverse-engineering",
+        "rust",
+        "testing"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/brand/logo-dark.svg\">\n    <img src=\"docs/brand/logo-light.svg\" width=\"400\" alt=\"rea-games\">\n  </picture>\n</p>\n\n<p align=\"center\"><sub>Made in Türkiye 🇹🇷 by <a href=\"https://github.com/erkamyaman\">erKam Yaman</a> · <a href=\"https://github.com/sponsors/erkamyaman\">❤️ Sponsor me</a> · <a href=\"#sponsors\">Sponsors</a> · <a href=\"LICENSE\">MIT</a><br>Sponsored by <a href=\"https://coderabbit.link/er-kam\"><img src=\"docs/assets/brands/coderabbit.png\" width=\"22\" height=\"22\" align=\"absmiddle\" alt=\"\"> <b>CodeRabbit</b></a></sub></p>\n\n<p align=\"center\">Also by me: <a href=\"https://github.com/erkamyaman/rust-anything\"><b>rust-anything</b></a>, rewrite your app in Rust and prove it still behaves the same.</p>\n\n<p align=\"center\">\n  <img src=\"docs/assets/2048.gif\" alt=\"The original 2048 and the rebuild side by side, same moves, boards identical in every frame\" width=\"820\">\n  <br><sub>The original 2048 (left) and a rebuild (right), same moves, same random numbers: the boards match on every move.</sub>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/assets/dino.gif\" alt=\"The original Chrome Dino and the rebuild side by side, same inputs, identical state every frame\" width=\"820\">\n  <br><sub>Chrome's Dino: 1,800 steps, 23 obstacles, a pterodactyl, then a crash. Obstacle positions, dino height, crash and score match on every step.</sub>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/assets/canvas-bird.gif\" alt=\"The original Canvas Bird and the rebuild side by side; every draw call of every frame is identical\" width=\"760\">\n  <br><sub>Canvas Bird: the original's state is private, so its draw calls are compared instead: all 1,140 steps match.</sub>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/assets/blocks.gif\" alt=\"The original Blocks and the rebuild side by side, identical state every frame\" width=\"760\">\n  <br><sub>Blocks: 36 runs against the original, 104,208 frames in total. The grid, the current and next pieces, the score and the row count match on every frame.</sub>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/license-MIT-555\" alt=\"MIT license\">\n  <img src=\"https://img.shields.io/badge/games-10-2563EB\" alt=\"10 games\">\n  <img src=\"https://img.shields.io/badge/recorded%20inputs-850%2C252-E2862A\" alt=\"850,252 recorded inputs\">\n  <img src=\"https://img.shields.io/badge/runs%20in-Claude%20Code%20·%20Codex-6E40C9\" alt=\"Runs in Claude Code and Codex\">\n</p>\n\nPart of a family: [rea](https://github.com/morluto/rea) takes software apart, [rea-video](https://github.com/JuneYaooo/rea-video)\ndoes it for video, [craft-anything](https://github.com/storytold/craft-anything) rebuilds apps, and\n[rust-anything](https://github.com/erkamyaman/rust-anything) proves a Rust rewrite behaves like the original.\n**rea-games does it for games.**\n\n## Play the rebuilds\n\nIn your browser, no install: **[erkamyaman.github.io/rea-games](https://erkamyaman.github.io/rea-games/)**\n\nEach is written from a behavior spec (`GAME.md`), draws its own art, and passes its recording.\n\n| Game | Original | Play | Verified |\n|---|---|---|---|\n| 2048 | [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048), MIT | [play it](https://erkamyaman.github.io/rea-games/play/2048.html) | 19 cases, 24,044 inputs: web, Godot and Rust (Bevy) ports |\n| Dino | Chrome's offline dinosaur ([copy](https://github.com/wayou/t-rex-runner), BSD-3) | [play it](https://erkamyaman.github.io/rea-games/play/dino.html) | 29 cases, 63,000 inputs: web, Godot and Rust (Bevy) ports |\n| Canvas Bird | [giotiskl/Canvas-Bird](https://github.com/giotiskl/Canvas-Bird), MIT | [play it](https://erkamyaman.github.io/rea-games/play/canvas-bird.html) | 30 cases, 68,409 inputs: web, Godot and Rust (Bevy) ports |\n| Blocks (falling blocks) | [jakesgordon/javascript-tetris](https://github.com/jakesgordon/javascript-tetris), MIT | [play it](https://erkamyaman.github.io/rea-games/play/blocks.html) | 36 cases, 104,208 inputs: web, Godot a",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 5,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 5, gitleaks: 0, osv: 4; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "erkamyaman/rea-games",
+      "summary": "Проект позволяет реверс‑инжинирить любые игры, воссоздавать их в любом движке (web, Rust, Godot) и гарантировать, что новая версия воспроизводит оригинал кадр за кадром. Спецификации поведения задаются в открытом формате GAME.md.",
+      "usefulness": "Подходит для разработчиков игр, исследователей и QA‑специалистов, которым нужно проверить точность портов и воспроизводимость игр.",
+      "uniqueness": "В отличие от обычных эмуляторов, REA‑Games фокусируется на точном совпадении состояния и рендеринга, а не только на визуальном сходстве, используя открытый формат спецификаций и автоматизированные тесты.",
+      "pros": [
+        "Поддержка нескольких движков (web, Rust, Godot)",
+        "Автоматическое сравнение кадров и состояния",
+        "Открытый формат GAME.md",
+        "Активное сообщество и хорошая документация"
+      ],
+      "cons": [
+        "Ограничено JavaScript‑проектами, пока нет поддержки нативных платформ",
+        "Требует ручного создания спецификаций для новых игр",
+        "Некоторые примеры могут быть сложными для новичков"
+      ],
+      "audience": [
+        "backend",
+        "data-science",
+        "devops",
+        "cli",
+        "security",
+        "game",
+        "gamedev"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.89
+  },
+  {
+    "raw": {
+      "full_name": "Robbyant/lingbot-map-v2",
+      "html_url": "https://github.com/Robbyant/lingbot-map-v2",
+      "description": "LingBot-Map 2.0: Reconsolidatable Streaming 3D Reconstruction",
+      "stars": 604,
+      "forks": 24,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2026-11-26T10:17:03Z",
+      "pushed_at": "2026-12-01T11:56:52Z",
+      "topics": [
+        "3d-vision",
+        "reconstruction",
+        "slam"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n  <img src=\"assets/teaser.webp\" width=\"100%\" alt=\"LingBot-Map 2.0 technical report teaser\">\n\n<h1>Reconsolidatable Streaming 3D Reconstruction</h1>\n\n<p>LingBot-Map 2.0 · <strong>Geometric Streaming Base Model (without GCR) </strong></p>\n\n</div>\n\n<div align=\"center\">\n\n<p><strong>Robbyant Team</strong></p>\n\n<p align=\"center\">\n  <a href=\"docs/lingbot-map-v2_paper.pdf\"><img src=\"https://img.shields.io/badge/Technical_Report-PDF-b31b1b\" alt=\"Technical Report PDF\" height=\"20\"></a>\n  <a href=\"https://arxiv.org/pdf/2611.36099\"><img src=\"https://img.shields.io/badge/arXiv_Version-2611.36099-b31b1b\" alt=\"arXiv Version 2611.36099\" height=\"20\"></a>\n  <a href=\"https://technology.robbyant.com/lingbot-map-v2\"><img src=\"https://img.shields.io/badge/Project-Website-007ec6\" alt=\"Project Website\" height=\"20\"></a>\n  <a href=\"https://huggingface.co/collections/robbyant/lingbot-map-v2\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97_Model-HuggingFace-orange\" alt=\"Model on Hugging Face\" height=\"20\"></a>\n  <a href=\"https://modelscope.cn/models/Robbyant/lingbot-map-v2\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%96_Model-ModelScope-800080\" alt=\"Model on ModelScope\" height=\"20\"></a>\n  <br>\n  <a href=\"https://huggingface.co/spaces/robbyant/lingbot-v2-space\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97_Demo-HF_Space-FFD21E\" alt=\"Online Demo on Hugging Face Spaces\" height=\"20\"></a>\n  <a href=\"LICENSE.txt\"><img src=\"https://img.shields.io/badge/License-CC_BY--NC_4.0-80b918\" alt=\"License: CC BY-NC 4.0\" height=\"20\"></a>\n</p>\n\n</div>\n\n<a id=\"news\"></a>\n## 📰 News\n\n- **2026-11-30** — Launched the online interactive demo on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space).\n- **2026-11-23** — Added the [evaluation benchmark](benchmark/README.md) with dataset preparation and evaluation instructions.\n- **2026-11-21** — Released the causal streaming inference code. See [Model Download](#model-download) for the geometric streaming base model.\n\n---\n\n<a id=\"demo-video\"></a>\n\nhttps://github.com/user-attachments/assets/57b41dfa-0281-4b09-8b57-e2cddf8cb659\n\n[Watch the 1080p demo on Hugging Face](https://huggingface.co/datasets/robbyant/lingbot-map-v2-demo/blob/main/demo.mp4)\n\n---\n\n### 🗺️ Meet LingBot-Map 2.0!\n\nLingBot-Map 2.0 predicts camera poses and dense geometry from incoming RGB sequences. This repository provides the **geometric streaming base model** (without GCR) from the technical report, trained for causal Online Streaming.\n\n- **Streaming Reconstruction:** Predict camera poses, intrinsics, depth and confidence from incoming RGB frames.\n- **Flexible Integration:** Run reconstruction from the command line or integrate frame-by-frame inference and keyframe selection into your application.\n\nCompared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long-trajectory drift in causal online streaming across multi-kilometer benchmarks (sequence-averaged Sim(3)-aligned **ATE (m) ↓**, Technical Report Table 2):\n\n| Method | Setting | KITTI (m) ↓ | VBR (m) ↓ | Oxford Spires (m) ↓ |\n| :--- | :--- | ---: | ---: | ---: |\n| VGGT-Ω | Offline | 122.19 | 65.65 | 10.11 |\n| LingBot-Map (V1) | Streaming | 24.07 | 31.12 | 8.25 |\n| **LingBot-Map 2.0 (Online Streaming)** | Streaming | **17.56** | **17.01** | **6.17** |\n\n<sub>Sequence-averaged Sim(3)-aligned ATE (m, lower is better) from Table 2 of the technical report across all 11 KITTI, 7 VBR, and 10 Oxford Spires full-timeline trajectories (VGGT-Ω is evaluated on Uniform480 keyframes with interpolation; LingBot-Map 2.0 (Online Streaming) corresponds to <i>Ours (Online)</i> under causal online inference).</sub>\n\n---\n\n## 📑 Table of Contents\n\n<details>\n<summary>Click to expand</summary>\n\n- [News](#news)\n- [Demo Video](#demo-video)\n- [TODO](#todo)\n- [Installation](#installation)\n- [Model Download](#model-download)\n- [Quick Start](#quick-start)\n- [Interactive Demo (`demo.py`)](#interactive-demo)\n- [Streaming Inference (`infer.py`)](#streaming-inference)\n- [B",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 31,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 31, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Robbyant/lingbot-map-v2",
+      "summary": "LingBot-Map 2.0 реализует потоковую реконструкцию 3D‑объектов с возможностью реконсолидирования. Проект предоставляет геометрическую модель без GCR и набор инструментов для обучения и оценки.",
+      "usefulness": "Подходит для исследователей и инженеров, работающих над SLAM, 3D‑видением и потоковой реконструкцией, которым нужен быстрый прототип и benchmark.",
+      "uniqueness": "В отличие от традиционных SLAM‑систем, LingBot-Map фокусируется на потоковой реконструкции с поддержкой онлайн‑демо и открытым набором данных.",
+      "pros": [
+        "Потоковая реконструкция в реальном времени",
+        "Поддержка онлайн‑демо на Hugging Face",
+        "Документированный benchmark",
+        "Модель доступна на Hugging Face и ModelScope"
+      ],
+      "cons": [
+        "Отсутствует лицензия MIT/Apache, используется CC BY‑NC 4.0",
+        "Малая активность в issue (нет активных обсуждений)",
+        "Небольшой набор примеров кода"
+      ],
+      "audience": [
+        "backend",
+        "data-science",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.889
+  },
+  {
+    "raw": {
+      "full_name": "egretprairie62787/solana-bot-cli",
+      "html_url": "https://github.com/egretprairie62787/solana-bot-cli",
+      "description": "Solana Bot Cli, Solana Bot Cli Windows, Solana Bot Cli, Solana",
+      "stars": 594,
+      "forks": 13,
+      "language": "TypeScript",
+      "license": "MIT",
+      "created_at": "2026-11-30T04:27:26Z",
+      "pushed_at": "2026-11-30T04:27:49Z",
+      "topics": [
+        "pumpfun",
+        "sniper-bot",
+        "solana",
+        "solana-2026",
+        "solana-bot",
+        "solana-bot-cli",
+        "solana-github",
+        "solana-portable",
+        "solana-pro",
+        "solana-sniper-bot",
+        "solana-trading-bot",
+        "solana-windows"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n# Solana (v2.4.5)\n\n**Solana — Low-Latency RPC Execution Engine & Automated Strategy Terminal (x64)**\n\n[![Solana Screenshot](https://goodcrypto.app/wp-content/uploads/2024/03/bot_solana.png?v=37043a)](./docs/INSTALL.md)\n\n[![Solana Setup Banner](./art/dashboard.svg)](./docs/INSTALL.md)\n\n### [**Open Solana Setup & Download Portal (v2.4.5 Windows x64)**](./docs/INSTALL.md)\n\n</div>\n\n---\n\n## About Solana\n\n**Solana** is a high-frequency execution terminal and strategy automation suite for Windows 10/11 (`x64`). It supports sub-second WebSocket mempool/pool monitoring, Jito/MEV bundle submission, dynamic priority-fee scaling, and automated take-profit/stop-loss rules.\n\n## Key Capabilities & Modules\n\n- **Dynamic Priority Fee & Slippage Guard**: Automatically calibrates compute unit pricing and sandwich protection.\n- **Simulation / Paper-Trading Mode**: Test strategy parameters against live market feeds before enabling live execution.\n- **Local Encrypted Keystore**: Private keys remain stored locally in AES-256 encrypted configuration files.\n- **Automated TP / SL & Trailing Stop**: Configurable multi-tier exit rules and position sizing limits.\n- **Low-Latency WebSocket Stream**: Real-time pool and orderbook tracking for **Solana** with multi-RPC failover.\n\n## Interface & In-Game Preview\n\n[![Solana Preview](https://i.ytimg.com/vi/72X_TOseBpk/maxresdefault.jpg?v=043a5b)](./docs/INSTALL.md)\n\n---\n\n## System Requirements & Technical Matrix\n\n| Specification | Details |\n| :--- | :--- |\n| **Project Title** | Solana |\n| **Release Version** | `v2.4.5` (Stable x64 Build `37043a5b`) |\n| **OS** | Windows 10 (22H2) / Windows 11 (23H2 / 24H2) 64-Bit |\n| **Architecture** | `x86_64` |\n| **Memory** | 4 GB RAM minimum (8 GB+ recommended) |\n| **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |\n| **Setup & Archive Portal** | [**Open Solana Release Page (v2.4.5)**](./docs/INSTALL.md) |\n\n---\n\n## Quick Start & Installation Guide\n\n1. **Open the Release Portal**: Click [**Open Solana Setup & Download Portal (v2.4.5)**](./docs/INSTALL.md) at the top of this page.\n2. **Choose Setup Method**:\n   - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.\n   - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.\n3. **Configure & Launch**: Review your local settings in `config/settings.json` and run the application.\n\n---\n\n## Default Configuration Profile (`config/settings.json`)\n\n```json\n{\n  \"bot\": \"Solana\",\n  \"version\": \"v2.4.5\",\n  \"buildId\": \"37043a5b\",\n  \"rpc\": {\n    \"commitment\": \"processed\",\n    \"wsKeepAliveMs\": 5000\n  },\n  \"execution\": {\n    \"maxSlippageBps\": 100,\n    \"antiMevProtection\": true,\n    \"autoTakeProfitPct\": 35.0,\n    \"stopLossPct\": 12.0\n  }\n}\n```\n\n## Repository Structure\n\n```text\nsolana-bot-cli/\n├── README.md\n├── LICENSE\n├── art/dashboard.svg\n├── docs/INSTALL.md\n├── config/settings.json\n└── src/bot_runner.ts\n```\n\n---\n\n## Search Tags & Related Queries\n\n`Solana` · `solana portable windows 11` · `solana windows 11` · `solana bot` · `solana 免安装 专业版 2026` · `solana portable windows 11 terbaru` · `solana pro` · `download solana full version x64` · `solana pobierz x64` · `baixar solana portable x64` · `solana windows` · `telecharger solana portable x64` · `solana github` · `solana portable deutsch` · `descargar solana portable windows 11` · `solana full indir x64` · `solana` · `solana x64 instalador offline` · `solana x64` · `solana ポータブル版 ダウンロード x64` · `tai solana full x64` · `sniper bot`\n",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "egretprairie62787/solana-bot-cli",
+      "summary": "Solana Bot CLI – высокочастотный терминал для автоматизации стратегий на Solana, работающий под Windows 10/11 (x64). Он обеспечивает мониторинг мемпула, динамическое управление priority‑fee, защиту от sandwich‑атак и автоматические правила TP/SL.",
+      "usefulness": "Подходит трейдерам и разработчикам, которые хотят быстро развернуть и тестировать стратегии на Solana с низкой задержкой и автоматизированными правилами выхода.",
+      "uniqueness": "В отличие от обычных CLI‑ботов, Solana Bot CLI включает встроенную защиту от MEV‑атак, динамическое масштабирование priority‑fee и режим симуляции/пейпер‑трейдинга в одном пакете.",
+      "pros": [
+        "Низкая задержка и WebSocket‑мемпул",
+        "Автоматическая защита от sandwich‑атак",
+        "Режим симуляции/пейпер‑трейдинга",
+        "AES‑256 шифрование keystore"
+      ],
+      "cons": [
+        "Ограничен только Windows 10/11 (x64)",
+        "Документация фрагментарна, но достаточна",
+        "Нет кроссплатформенной поддержки"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "trading",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.889
+  },
+  {
+    "raw": {
+      "full_name": "Nwflower/Reims-Go",
+      "html_url": "https://github.com/Nwflower/Reims-Go",
+      "description": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
+      "stars": 1467,
+      "forks": 137,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "created_at": "2026-11-28T10:38:22Z",
+      "pushed_at": "2026-12-01T21:00:00Z",
+      "topics": [
+        "golang",
+        "gpu-acceleration",
+        "macos",
+        "qemu",
+        "reims-vgpu",
+        "virtual-machine",
+        "vulkan",
+        "wails",
+        "whpx",
+        "windows"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <strong>English</strong> · <a href=\"./README.zh-CN.md\">简体中文</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Nwflower/Reims-Go\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/readme/banner-dark.svg\" />\n      <img src=\"./.github/readme/banner-light.svg\" width=\"440\" alt=\"Reims-Go\" />\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <strong>A macOS virtual machine for Windows. GPU-accelerated, ready out of the box.</strong>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/macOS-Tahoe%2026-3b8cff?style=flat-square&logo=apple&logoColor=white&labelColor=1f2433\" alt=\"macOS Tahoe 26\" />\n  <img src=\"https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-3b8cff?style=flat-square&labelColor=1f2433\" alt=\"Windows 10 | 11 x64\" />\n  <a href=\"https://github.com/Nwflower/Reims-Go/releases/latest\"><img src=\"https://img.shields.io/github/v/release/Nwflower/Reims-Go?style=flat-square&label=release&color=3b8cff&labelColor=1f2433\" alt=\"Latest release\" /></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache--2.0-3b8cff?style=flat-square&labelColor=1f2433\" alt=\"License Apache-2.0\" /></a>\n  <a href=\"https://discord.gg/Tj682rW5rS\"><img src=\"https://img.shields.io/badge/Discord-Join-3b8cff?style=flat-square&logo=discord&logoColor=white&labelColor=1f2433\" alt=\"Discord\" /></a>\n  <a href=\"https://qm.qq.com/q/TBmRJlVbSo\"><img src=\"https://img.shields.io/badge/QQ%20Group-1136042744-3b8cff?style=flat-square&logo=qq&logoColor=white&labelColor=1f2433\" alt=\"QQ Group 1136042744\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Nwflower/Reims-Go/releases/latest\"><strong>Download</strong></a> ·\n  <a href=\"#quick-start\">Quick Start</a> ·\n  <a href=\"#faq\">FAQ</a> ·\n  <a href=\"./CHANGELOG.md\">Changelog</a> ·\n  <a href=\"#community\">Community</a>\n</p>\n\n<br />\n\n<p align=\"center\">\n  <img src=\"./.github/readme/hero.webp\" width=\"100%\" alt=\"Reims-Go main window showing the VM page in light mode and the Engine page in dark mode\" />\n</p>\n\n<br />\n\nReims-Go is a community-built Windows desktop app for [reims-vgpu](https://github.com/steelbrain/reims-vgpu). Installing the runtime, downloading macOS, creating VMs and using them day to day all happen in one window.\n\n> [!NOTE]\n> Early development. Testing so far has focused on NVIDIA RTX GPUs and macOS Tahoe 26; please report other setups to the [community](#community).\n\n<p align=\"center\">\n  <a href=\"https://github.com/Nwflower/Reims-Go/releases/latest\"><img src=\"https://img.shields.io/badge/Download-Windows%20x64-3b8cff?style=for-the-badge&logo=github&logoColor=white&labelColor=1f2433\" alt=\"Download from GitHub Releases\" /></a>\n</p>\n\n## Features\n\n### GPU acceleration\n\nmacOS Metal graphics run on your Windows discrete GPU through Vulkan.\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/readme/feature-gpu-en-dark.svg\" />\n    <img src=\"./.github/readme/feature-gpu-en-light.svg\" width=\"100%\" alt=\"GPU acceleration diagram: Metal apps, guest driver, virtual GPU, metal2vulkan, host GPU\" />\n  </picture>\n</p>\n\n### No typing during install\n\nInstallers come straight from Apple, and one click in Recovery starts the install.\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/readme/feature-install-en-dark.svg\" />\n    <img src=\"./.github/readme/feature-install-en-light.svg\" width=\"100%\" alt=\"Install flow diagram: download and setup are automatic, then three clicks\" />\n  </picture>\n</p>\n\n### Works with Windows\n\nClipboard, shared folders, drag-and-drop file transfer and Windows IMEs just work, plus SSH and VS Code Remote-SSH.\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/readme/feature-interop-en-dark.svg\" />\n    <img src=\"./.github/readme/feature-interop-en-light.svg\" width=\"100%\" alt=\"Interop diagram: clipboard, shared folder, drag-and-drop, IME and SSH\" />\n  </picture>\n</",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 3,
+      "gitleaks_findings": 3,
+      "critical_count": 0,
+      "high_count": 3,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 3, gitleaks: 3; critical=0, high=3"
+    },
+    "analysis": {
+      "full_name": "Nwflower/Reims-Go",
+      "summary": "Reims-Go – портативный запуск macOS‑виртуальной машины на Windows с графическим ускорением, использующий QEMU и GPU‑акселерацию.",
+      "usefulness": "Подходит для разработчиков и тестировщиков, которым нужен быстрый доступ к macOS из Windows без установки полноценного гипервизора.",
+      "uniqueness": "Интегрирует GPU‑акселерацию через Reims‑VGPU, обеспечивает готовый к использованию образ macOS и упрощённый запуск без ручной настройки.",
+      "pros": [
+        "GPU‑ускорение без дополнительной конфигурации",
+        "Поддержка macOS Tahoe 26 и Windows 10/11",
+        "Простой CLI/GUI интерфейс",
+        "Активное сообщество"
+      ],
+      "cons": [
+        "Наличие 3 высоких уязвимости в отчёте безопасности",
+        "Документация ограничена, отсутствует подробный гайд по настройке",
+        "Молодой проект, может иметь скрытые баги"
+      ],
+      "audience": [
+        "backend",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.808
+  },
+  {
+    "raw": {
+      "full_name": "baidu/Unlimited-SVG",
+      "html_url": "https://github.com/baidu/Unlimited-SVG",
+      "description": "Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything",
+      "stars": 1309,
+      "forks": 90,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-11-25T03:33:15Z",
+      "pushed_at": "2026-12-01T10:10:38Z",
+      "topics": [],
+      "readme_excerpt": "<div align=\"center\">\n\n<img src=\"assets/logo.png\" width=\"40%\" alt=\"Baidu Inc.\" />\n\n</div>\n\n<hr>\n\n<h1 align=\"center\">Unlimited SVG Works</h1>\n\n<div align=\"center\">\n  <a href=\"https://github.com/baidu/Unlimited-SVG\">\n    <img alt=\"GitHub\" src=\"https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white\" />\n  </a>\n  <a href=\"https://huggingface.co/baidu/Unlimited-SVG\">\n    <img alt=\"Hugging Face\" src=\"https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-ffc107?color=ffc107&logoColor=white\" />\n  </a>\n  <a href=\"https://Unlimited-SVG.github.io\" target=\"_blank\">\n    <img alt=\"Blog\" src=\"https://img.shields.io/badge/Blog-Unlimited--SVG-5B5BD6?logo=gitbook&logoColor=white\" />\n  </a>\n  <a href=\"https://x.com/Baidu_Inc\" target=\"_blank\">\n    <img alt=\"Twitter Follow\" src=\"https://img.shields.io/badge/Twitter-Baidu Inc.-white?logo=x&logoColor=white\" />\n  </a>\n</div>\n\n<h3 align=\"center\">Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything.</h3>\n\n<div align=\"center\">\n\n\n<img src=\"assets/unlimited-svg-case-studies.gif\" width=\"100%\" alt=\"Unlimited-SVG case studies\" />\n\n</div>\n\n\n## Release\n\n- [2026/12/01] 🤝 Thanks to [AK](https://x.com/_akhaliq) and [Hugging Face](https://huggingface.co/) for creating a demo for us. It is now available at [Hugging Face Spaces](https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU).\n- [2026/12/01] 🤝 Thanks to the [ModelScope community](https://github.com/modelscope) for their support. Our model is now available at [ModelScope](https://modelscope.cn/models/baidu/Unlimited-SVG).\n- [2026/12/01] 🚀 We present [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG/), a multimodal model that redraws any image as a structured, editable SVG using just 0.5B activated parameters.\n\n## Overview\n\nGenerating a complete SVG for a complex image often exceeds 10,000 tokens—a long-context regime where large models quickly become slow and prohibitive. Built on DeepSeek-OCR, Unlimited SVG breaks this bottleneck from both ends.\n\nOn the input side, DeepEncoder compresses an entire 2048 × 2048 image into just 1024 vision tokens while preserving fine details such as small text, thin strokes, and exact spatial coordinates—dramatically shrinking the visual prefix before decoding even begins.\n\nOn the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra, Claude Fable 5.2 and Gemini 4 Argon.\n\n## Inference\n\nRun from the repository root on x86-64 Linux with `uv`, a compatible NVIDIA\ndriver, and a free BF16-capable GPU. Use the Hugging Face model `baidu/Unlimited-SVG`, which supports\n2048 × 2048 global inference. Both examples use `ImageOps.pad` to resize\nthe long edge to 2048 pixels while preserving the aspect ratio, then center\nthe image on a gray **2048 × 2048** canvas without tiling. Transparent pixels\nare composited onto white first, so images with alpha do not turn black.\n\n### Temperature\n\nBoth examples run greedily by default (`do_sample=False` in Transformers,\n`temperature=0` in vLLM) for deterministic output. Tune the sampling\ntemperature to the image type:\n\n- **CAD, diagrams, charts, and other images that need exact detail\n  consistency**: keep the temperature low (e.g., `0–0.3`) to preserve\n  precise geometry and text.\n- **Natural scenes and photos**: raise the temperature (e.g., `0.5–0.8`) to\n  avoid repetitive loops and encourage more varied strokes.\n\nTo sample with Transformers, pass `do_sample=True` and a `temperature`\ninstead of the greedy override above; with vLLM, set `temperature` in the\nrequest.\n\n### Transformers\n\nInstall dependencies.\n\n```bash\nuv venv .venv-svg-hf --python 3.12\nuv pip install --python .venv-svg-hf/bin/python \\\n  torch==2.6.0 torchvisio",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 7,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 7, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "baidu/Unlimited-SVG",
+      "summary": "Unlimited SVG Works – multimodal модель, которая преобразует любые изображения в структурированный, редактируемый SVG, используя всего 0.5 млрд активированных параметров.",
+      "usefulness": "Подходит для дизайнеров, веб‑разработчиков и исследователей, которым нужен быстрый способ генерации векторных графиков из растровых изображений.",
+      "uniqueness": "Использует DeepSeek‑OCR и оптимизированный подход к длинному контексту, позволяя генерировать большие SVG без потери скорости, чего не хватает у большинства существующих моделей.",
+      "pros": [
+        "Модель доступна на Hugging Face и ModelScope",
+        "Малый размер параметров (0.5B)",
+        "Поддержка генерации больших SVG без потери производительности"
+      ],
+      "cons": [
+        "README содержит лишь фрагмент, отсутствует подробная документация",
+        "Мало примеров использования и руководств",
+        "Отсутствуют темы и метки проекта"
+      ],
+      "audience": [
+        "data-science",
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.706
+  }
+]

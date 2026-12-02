@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T15:20:07+00:00",
-  "count": 119,
+  "updated_at": "2026-12-02T01:34:13+00:00",
+  "count": 129,
   "repos": {
     "Ansub/tv-detox": {
       "releases": [
@@ -272,6 +272,15 @@
       "score": 3.916,
       "html_url": "https://github.com/Noniv/abyssal-garden"
     },
+    "Nwflower/Reims-Go": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.808,
+      "html_url": "https://github.com/Nwflower/Reims-Go"
+    },
     "Quill400/windows-image-viewer": {
       "releases": [
         "2026-11-29"
@@ -280,6 +289,24 @@
       "last": "2026-11-29",
       "score": 3.91,
       "html_url": "https://github.com/Quill400/windows-image-viewer"
+    },
+    "Reukix/Reloc": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 4.133,
+      "html_url": "https://github.com/Reukix/Reloc"
+    },
+    "Robbyant/lingbot-map-v2": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.889,
+      "html_url": "https://github.com/Robbyant/lingbot-map-v2"
     },
     "Sandflow-ai/sand3d": {
       "releases": [
@@ -434,6 +461,15 @@
       "score": 3.685,
       "html_url": "https://github.com/assetnote/php2shell-scanner"
     },
+    "baidu/Unlimited-SVG": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.706,
+      "html_url": "https://github.com/baidu/Unlimited-SVG"
+    },
     "bookwjitchieni1986/blender-ai-mcp-addon": {
       "releases": [
         "2026-11-21"
@@ -469,6 +505,15 @@
       "last": "2026-10-29",
       "score": 3.892,
       "html_url": "https://github.com/daveebbelaar/bama"
+    },
+    "dazacode/vilauncher": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.898,
+      "html_url": "https://github.com/dazacode/vilauncher"
     },
     "deepseek-ai/chat-demo": {
       "releases": [
@@ -551,6 +596,15 @@
       "score": 3.902,
       "html_url": "https://github.com/egoist/mygo-music"
     },
+    "egretprairie62787/solana-bot-cli": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.889,
+      "html_url": "https://github.com/egretprairie62787/solana-bot-cli"
+    },
     "elvarofficial/teardown": {
       "releases": [
         "2026-11-05"
@@ -568,6 +622,15 @@
       "last": "2026-10-29",
       "score": 3.809,
       "html_url": "https://github.com/enesozturk/dimensional-drawing"
+    },
+    "erkamyaman/rea-games": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.89,
+      "html_url": "https://github.com/erkamyaman/rea-games"
     },
     "flint63-code/gitdesk-windows": {
       "releases": [
@@ -595,6 +658,15 @@
       "last": "2026-11-29",
       "score": 3.91,
       "html_url": "https://github.com/gary23w/f-ck_data_brokers"
+    },
+    "gokayfem/glsl-studies": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.901,
+      "html_url": "https://github.com/gokayfem/glsl-studies"
     },
     "govijr/terminal-mac": {
       "releases": [
@@ -893,6 +965,15 @@
       "score": 3.899,
       "html_url": "https://github.com/qianyiai/kurocat"
     },
+    "readmet3xt-lab/foxhound": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.922,
+      "html_url": "https://github.com/readmet3xt-lab/foxhound"
+    },
     "realskyrin/ns-game-apple-arm-port": {
       "releases": [
         "2026-10-24"
@@ -991,6 +1072,15 @@
       "last": "2026-10-25",
       "score": 3.896,
       "html_url": "https://github.com/stackedlol/ascii-sharks"
+    },
+    "stonemillkeystone33/nsp-box-emulator-x64": {
+      "releases": [
+        "2026-12-02"
+      ],
+      "times": 1,
+      "last": "2026-12-02",
+      "score": 3.892,
+      "html_url": "https://github.com/stonemillkeystone33/nsp-box-emulator-x64"
     },
     "sybil-solutions/inference-optimisation-skill": {
       "releases": [
