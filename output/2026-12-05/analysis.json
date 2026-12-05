@@ -1,0 +1,612 @@
+[
+  {
+    "raw": {
+      "full_name": "luka0x12/Lyra",
+      "html_url": "https://github.com/luka0x12/Lyra",
+      "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+      "stars": 1602,
+      "forks": 172,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2026-12-02T20:52:39Z",
+      "pushed_at": "2026-12-03T20:44:32Z",
+      "topics": [],
+      "readme_excerpt": "# Lyra-326M\n\nA 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens, on a single NVIDIA RTX 3060 Ti (8 GB VRAM), by a 14-year-old in Serbia.\n\nThis repository contains the complete pipeline: data streaming, pretraining, supervised fine-tuning (SFT), and the custom terminal chat interface.\n\n**Model Weights:**\n- Base Model: [luka0x12/Lyra-326M-base](https://huggingface.co/luka0x12/Lyra-326M-base)\n- Instruct Model: [luka0x12/Lyra-326M-Instruct](https://huggingface.co/luka0x12/Lyra-326M-Instruct)\n\n## The Build\n\n- **Pretraining (PTL-1):** 195,312 steps on a mixture of FineWeb-Edu (70%), Cosmopedia v2 (20%), and Python-Edu (10%). Reached a validation loss of 2.32 nats (perplexity 10.19).\n- **SFT (Second Voice):** ~78k examples using length-bucketed batches and assistant-only loss masking. Taught the base model to answer questions, refuse gracefully, and stop rambling.\n- **Hardware:** One RTX 3060 Ti, 32 GB system RAM. Sustained ~10,000 tok/s during pretraining. Total wall-clock time: ~180 hours. Total energy: ~57 kWh.\n\n## Repository Structure\n\n```text\nLyra/\n├── model.py              # Custom GPT architecture (RMSNorm, SwiGLU, QK-norm, residual scaling)\n├── data.py               # Streaming pretraining data builder (crash-safe, zero-copy memmap)\n├── train.py              # Pretraining loop with custom TUI dashboard and VRAM management\n├── sft_data.py           # SFT corpus builder (normalizes schemas, applies loss masks)\n├── instruct.py           # SFT training loop with bucketed batching\n├── chat.py               # Ollama-style terminal chat interface with live context gauges\n├── generate.py           # One-shot text continuation for the base model\n├── pretrain_test.py      # 9-prompt sanity check for the base model\n├── tools/\n│   └── export_release.py # Strips optimizer states, dedupes tied weights, exports safetensors\n├── docs/\n│   ├── architecture.md   # Deep-dive technical writeup and failure ledger\n│   ├── index.html        # Interactive documentation site\n│   ├── style.css\n│   └── main.js\n└── data/\n    └── sft/\n        └── lyra_sft.jsonl # The custom 1,000-example persona/identity dataset\n```\n\n## Running Locally\n\nYou do not need to train this from scratch to use it. Download the instruct weights from Hugging Face and run the chat interface.\n\n```bash\n# Clone the repository\ngit clone https://huggingface.co/luka0x12/Lyra-326M-Instruct\ncd Lyra-326M-Instruct\n\n# Install dependencies\npip install torch sentencepiece safetensors numpy\n\n# Start chatting\npython chat.py\n```\n\n## The Failure Ledger\n\nBuilding a training pipeline from scratch on constrained hardware means hitting every edge case in PyTorch. The `docs/architecture.md` file contains a detailed ledger of the 9 major bugs encountered during this project, including:\n\n1. **The 8x Loss Illusion:** The dashboard displayed a loss of 35.2 because the GPU accumulator summed micro-steps but the readout only divided by optimizer steps. The model was fine; the math in the UI was wrong.\n2. **The Resume Rewind:** `best.pt` only saved when validation improved. Restarting with `--resume` loaded a checkpoint from 20,000 steps ago, silently throwing away 10 hours of compute. Fixed by introducing a separate `last.pt` progress tracker.\n3. **CUDAGraph Collisions:** `torch.compile(mode=\"max-autotune\")` enables CUDA graphs, which require static memory addresses. Combined with gradient accumulation and `set_to_none=True`, the backward pass allocated new gradient tensors inside the captured graph, causing instant OOM crashes.\n4. **The \"Drunk\" Base Model:** At 1.5B tokens, the base model output pure semantic drift (e.g., claiming the capital of France was Luxembourg). This wasn't a bug; it was the expected intermediate state of a model that had learned syntax but not yet bound sparse factual entities.\n\n## License\n\n- **Code:** Apache-2.0. Use it, fork it, build your own.\n- **Weights:** CC-BY-NC-4.0. The SFT mixture includes DailyDialog (CC BY-NC-SA 4.0) and non-commercial subsets of",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 12,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 12, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "luka0x12/Lyra",
+      "summary": "Lyra – 326‑млн‑параметровый decoder‑only Transformer, обученный с нуля на 6.4 B токенов на одной RTX 3060 Ti. В репозитории содержится полный пайплайн: сбор данных, pre‑training, supervised fine‑tuning и интерфейс чата в терминале.",
+      "usefulness": "Подходит для исследователей и энтузиастов, желающих быстро развернуть и дообучить небольшую языковую модель на доступном железе. Также полезен как учебный пример архитектуры и пайплайна обучения.",
+      "uniqueness": "В отличие от большинства открытых моделей, Lyra демонстрирует полную воспроизводимость на недорогом GPU, включает готовый SFT‑поток и терминальный чат‑интерфейс, а также подробную документацию по архитектуре.",
+      "pros": [
+        "Полный пайплайн от данных до inference",
+        "Поддержка SFT и custom chat UI",
+        "Документация по архитектуре",
+        "Доступность на одной RTX 3060 Ti"
+      ],
+      "cons": [
+        "Отсутствуют темы и подробные инструкции по развертыванию",
+        "Малая документация по настройке окружения",
+        "Нет тестов unit‑level"
+      ],
+      "audience": [
+        "ml",
+        "data-science",
+        "devops",
+        "cli",
+        "research"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.91
+  },
+  {
+    "raw": {
+      "full_name": "DEEIX-AI/cpui",
+      "html_url": "https://github.com/DEEIX-AI/cpui",
+      "description": "Native desktop apps in Rust, rendered on the CPU.",
+      "stars": 1184,
+      "forks": 62,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "created_at": "2026-11-28T09:44:59Z",
+      "pushed_at": "2026-12-05T14:55:44Z",
+      "topics": [
+        "cpui",
+        "framework",
+        "gui",
+        "icons",
+        "immediate-mode",
+        "rust",
+        "ui"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/images/logo-dark.svg\">\n    <img src=\"docs/images/logo.svg\" width=\"72\" alt=\"CPUI\">\n  </picture>\n  <h1>CPUI</h1>\n  <p>Native desktop apps in Rust, rendered on the CPU.</p>\n  <p>\n    <a href=\"https://cpui.io\">Website</a> ·\n    <a href=\"https://cpui.io/guides/guide/\">Documentation</a> ·\n    <a href=\"https://cpui.io/components/\">Components</a> ·\n    <a href=\"README.zh-CN.md\">简体中文</a>\n  </p>\n  <p>\n    <a href=\"https://github.com/DEEIX-AI/cpui/actions/workflows/ci.yml\"><img src=\"https://github.com/DEEIX-AI/cpui/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n    <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache--2.0-blue.svg\" alt=\"License\"></a>\n    <a href=\"Cargo.toml\"><img src=\"https://img.shields.io/badge/rust-1.89%2B-orange.svg\" alt=\"Rust 1.89+\"></a>\n  </p>\n</div>\n\nCPUI is a native UI framework for Rust desktop applications. It renders entirely on the CPU, requires no GPU, and an 800×600 window uses only 27 MB of memory.\n\n<p>\n  <img src=\"docs/images/gallery-light.png\" width=\"49%\" alt=\"The widget gallery in the light theme\">\n  <img src=\"docs/images/gallery-dark.png\" width=\"49%\" alt=\"The widget gallery in the dark theme\">\n</p>\n\n> **CPUI 0.1 is the first release series.** Support for each platform is listed under [Platforms](#platforms).\n\n## Features\n\n- **Native.** Applications compile to machine code, with no browser or script runtime. Windows, input methods, the clipboard, file dialogs and accessibility use the operating system's own interfaces.\n- **Lightweight.** An idle 800×600 window uses 27 MB of memory. The `hello` example builds to a 2 MB executable and opens its window within 100 ms on macOS.\n- **Fast.** An idle window draws nothing, and a change redraws only the affected region. A full 800×600 frame takes about 0.1 ms; scrolling a 100,000-row list takes about 0.2 ms per frame. See [Performance](https://cpui.io/guides/performance/).\n- **Immediate mode.** The interface is a function of the application's state. Widgets return their results where they are called, so `if ui.button(\"Save\").clicked()` is a complete click handler, and application data never needs to be synchronized with the interface.\n- **Chained styling.** Layout and appearance are set with chained methods such as `.p(24).gap(12)`. A theme is a set of named colors and sizes, with light and dark variants and five gray scales.\n- **40+ UI widgets**, including sortable tables with multiple selection, trees, virtual lists, searchable selects, date and color pickers, dialogs, sheets, menus and toasts.\n\n## Quick start\n\n```toml\n[dependencies]\ncpui = \"0.1.3\"\n```\n\n```rust\nuse cpui::{App, Options, Ui};\n\n#[derive(Default)]\nstruct Counter {\n    count: u32,\n    name: String,\n}\n\nimpl App for Counter {\n    fn ui(&mut self, ui: &mut Ui<'_>) {\n        ui.column().p(24).gap(12).children(|ui| {\n            ui.heading(format_args!(\"Clicked {} times\", self.count));\n            if ui.button(\"Click\").primary().clicked() {\n                self.count += 1;\n            }\n            ui.text_input(&mut self.name).placeholder(\"Name\");\n            ui.progress((f64::from(self.count) / 10.0).min(1.0)).w(200);\n        });\n    }\n}\n\nfn main() -> Result<(), cpui::Error> {\n    cpui::run(Options::default(), Counter::default())\n}\n```\n\n[Getting started](https://cpui.io/guides/guide/) builds a first application step by step.\n\n## Widgets\n\n| Group | Widgets |\n|---|---|\n| Text and display | Text, Icon, Image, Avatar, Badge, Alert, Kbd, Skeleton, Spinner, Progress, Empty |\n| Inputs and controls | Button, Toggle, Toggle Group, Checkbox, Radio, Switch, Slider, Range Slider, Color Picker, Number Input, Text Input, Textarea, Select, Combobox, Date Picker, Calendar, Tabs, Sidebar Item, Collapsible, Accordion |\n| Forms | Field, Form |\n| Data | List, Table, Tree |\n| Popups and menus | Popover, Dialog, Sheet, Drawer, Alert Dialog, Dropdown Menu, Context Menu, Menu Bar, Toast, Tooltip |\n| Layout | Ro",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 4; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "DEEIX-AI/cpui",
+      "summary": "CPUI – нативный UI‑фреймворк для Rust, который полностью рендерит графику на CPU без GPU.",
+      "usefulness": "Подходит для разработчиков, создающих быстрые, легкие десктопные приложения на Rust, которым важна кроссплатформенность и низкое потребление памяти.",
+      "uniqueness": "В отличие от большинства фреймворков, CPUI не требует GPU и не использует браузерный движок, обеспечивая при этом высокую производительность и небольшие размеры исполняемых файлов.",
+      "pros": [
+        "Нативный и кроссплатформенный",
+        "Лёгкий (27 МБ на 800×600)",
+        "Высокая скорость отрисовки",
+        "Поддержка immediate‑mode UI"
+      ],
+      "cons": [
+        "Ограниченная документация (только англ. и китайский)",
+        "Молодой проект, 0 критических уязвимостей, но ещё не зрелый",
+        "Меньше экосистемы, чем у популярных GUI‑фреймворков"
+      ],
+      "audience": [
+        "backend",
+        "cli",
+        "devops",
+        "security",
+        "data-science"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.902
+  },
+  {
+    "raw": {
+      "full_name": "Futureppo/fuck_baidunetdisk",
+      "html_url": "https://github.com/Futureppo/fuck_baidunetdisk",
+      "description": "去你妈的限速，百度网盘不限速下载！",
+      "stars": 1061,
+      "forks": 281,
+      "language": "Go",
+      "license": "NOASSERTION",
+      "created_at": "2026-11-30T11:52:19Z",
+      "pushed_at": "2026-12-05T13:46:45Z",
+      "topics": [
+        "baidu",
+        "baidu-api",
+        "baidu-netdisk",
+        "baidu-pan",
+        "baidunetdisk",
+        "baidupan"
+      ],
+      "readme_excerpt": "<h1 align=\"center\">fuck_baidunetdisk</h1>\n\n<p align=\"center\">\n  <strong>Baidu Netdisk client accelerated download tool</strong><br>\n  <sub>Unlimited acceleration tickets · Unlimited acceleration time</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Futureppo/fuck_baidunetdisk\">Project</a> ·\n  <a href=\"https://github.com/Futureppo/fuck_baidunetdisk/releases\">Releases</a> ·\n  <a href=\"LICENSE\">License</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Futureppo/fuck_baidunetdisk/releases\"><img alt=\"Release\" src=\"https://img.shields.io/github/v/release/Futureppo/fuck_baidunetdisk?display_name=tag&sort=semver\"></a>\n  <img alt=\"License\" src=\"https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue\">\n  <img alt=\"Platform\" src=\"https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey\">\n  <img alt=\"Go\" src=\"https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white\">\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/392561?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-392561\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"assets/trendshift-go-daily-3.svg\" alt=\"Futureppo%2Ffuck_baidunetdisk | Trendshift\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"README.zh-CN.md\">简体中文</a> | <a href=\"README.md\">English</a> | <a href=\"README.ja.md\">日本語</a>\n</p>\n\n---\n\n> [!WARNING]\n> **Read before use:** This tool installs a local CA certificate, modifies the client proxy or system hosts, listens on local ports, and terminates/restarts the Baidu Netdisk client process. These are high-privilege, high-risk operations. Be sure to read the full Disclaimer below; continued use means you have read and agree to it.\n\n## Disclaimer\n\n> Read this disclaimer in full before use. By downloading, running, or continuing to use this tool, you confirm that you understand and voluntarily accept all of the following. If you do not agree, stop using it immediately and delete this tool and related files.\n\n1. **Unofficial nature**: This is a personal open-source project with no affiliation to Baidu or the official Baidu Netdisk team. It is not authorized, endorsed, or supported by them. Names and trademarks mentioned belong to their respective owners.\n2. **Purpose**: This tool is for personal learning, research, and technical exchange only. It must not be used for commercial purposes, resale, paid downloading services, illegal profit, or any use that violates laws, regulations, or public order.\n3. **Terms of service risk**: Using this tool may violate Baidu Netdisk's user agreement, terms of service, or operating rules, and may result in rate limiting, restricted features, abnormal membership benefits, warnings, or account bans.\n4. **Data and account risk**: This tool uses a local proxy and an HTTPS man-in-the-middle certificate and rewrites specific requests. This mechanism may be abused, misconfigured, or leak the certificate private key, potentially causing interrupted downloads, corrupted files, data loss, privacy leakage, or exposure of account information. Do not use it on untrusted networks or devices, and back up your data.\n5. **System and device risk**: The program installs a local CA certificate, modifies client proxy settings or `/etc/hosts`, listens on local ports, and terminates/restarts the Baidu Netdisk process. It may conflict with security software, firewalls, other proxies, or existing certificate environments, causing network anomalies or system instability.\n6. **Legal liability**: Use this tool only where permitted by the laws of your country or region. You are solely responsible for any direct or indirect consequences, disputes, or legal liability arising from the use or inability to use this tool. The author and contributors accept no responsibility.\n7. **No warranty**: This tool is provided \"as is\" without warranties of availability, stability, security, or fitness for any purpose, whether expres",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Futureppo/fuck_baidunetdisk",
+      "summary": "Инструмент для ускоренного скачивания файлов из Baidu Netdisk, обходящий ограничения скорости и лимиты. Позволяет скачивать без ограничений, используя локальный CA‑сертификат и модификацию прокси.",
+      "usefulness": "Нужен пользователям Baidu Netdisk, которым требуется более быстрый доступ к файлам, а также тем, кто хочет обойти ограничения скорости и лимиты скачивания.",
+      "uniqueness": "В отличие от стандартных клиентов, автоматически устанавливает сертификат, меняет прокси и управляет процессом клиента, обеспечивая беспрерывный ускоренный поток данных.",
+      "pros": [
+        "Ускоряет скачивание без ограничений",
+        "Поддержка Windows, macOS, Linux",
+        "Автоматическая настройка прокси и сертификата",
+        "Поддержка нескольких языков README"
+      ],
+      "cons": [
+        "Высокие привилегии и риск модификации системы",
+        "Отсутствует лицензия с открытым исходным кодом (NOASSERTION)",
+        "Необходима ручная установка и настройка"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.901
+  },
+  {
+    "raw": {
+      "full_name": "antfu/img-auto-parallax",
+      "html_url": "https://github.com/antfu/img-auto-parallax",
+      "description": "An <img> drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.",
+      "stars": 909,
+      "forks": 39,
+      "language": "TypeScript",
+      "license": "MIT",
+      "created_at": "2026-11-30T07:59:14Z",
+      "pushed_at": "2026-12-03T02:48:14Z",
+      "topics": [
+        "depth-estimation",
+        "photo-gallery",
+        "vgpu",
+        "webcomponents",
+        "webgl",
+        "webgpu"
+      ],
+      "readme_excerpt": "# img-auto-parallax\n\nAn `<img>` drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.\n\n[![img-auto-parallax: a plain image beside the same photo with depth and parallax](https://img-auto-parallax.vercel.app/og.gif)](https://img-auto-parallax.vercel.app)\n\n**[🌈 Playground & Documentation →](https://img-auto-parallax.vercel.app)**\n\n```sh\npnpm add img-auto-parallax\n```\n\n```ts\n// register WebComponent <img-auto-parallax>\nimport 'img-auto-parallax/define'\n```\n\n```html\n<!-- use <img-auto-parallax> to replace a plain <img> -->\n<img-auto-parallax src=\"/photo.jpg\" alt=\"A mountain lake\"></img-auto-parallax>\n```\n\nPowered by [vgpu](https://vgpu.sh) by Vercel.\n\n## Requirements\n\n- **HTTPS.** WebGPU and device motion events require a secure context. Serve the page over `https://`, or use `localhost` during development. Over plain `http://`, every element renders as a normal `<img>`.\n- **WebGL fallback.** Live depth estimation requires WebGPU. On devices without a WebGPU adapter, provide a precompiled depth map with `src-depth` and the default image layer renders with WebGL. Depth of field and separate foreground/background layers require WebGPU.\n- **Gyro permission.** iOS Safari requires a user gesture before sharing device motion. Tapping an image prompts automatically. To prompt from your own UI, call `getGyroPermission()` and `requestGyroPermission()` inside a click handler. With `trigger=\"auto\"`, touch devices fall back to scroll position until valid tilt readings arrive (respecting reduced motion).\n\n## Development\n\n```sh\npnpm install\npnpm dev        # docs + playground, using the library source\npnpm run ci     # lint, typecheck, knip, build, test\n```\n\n## Sponsors\n\n<p align=\"center\">\n  <a href=\"https://cdn.jsdelivr.net/gh/antfu/static/sponsors.svg\">\n    <img src=\"https://cdn.jsdelivr.net/gh/antfu/static/sponsors.svg\" alt=\"Sponsors\"/>\n  </a>\n</p>\n\n## License\n\n[MIT](./LICENSE.md).\n\nThe bundled model is licensed under Apache-2.0. See [`models/NOTICE.md`](https://github.com/antfu/img-auto-parallax/blob/main/packages/img-auto-parallax/models/NOTICE.md).\n",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "antfu/img-auto-parallax",
+      "summary": "WebComponent, заменяющий <img>, добавляющий глубину и параллакс-эффекты с помощью WebGPU и WebGL.",
+      "usefulness": "Подходит для веб-разработчиков, желающих оживить фотографии без серверных вычислений, особенно в галереях и портфолио.",
+      "uniqueness": "Использует клиентскую модель глубины и WebGPU, автоматически переключаясь на WebGL‑fallback, что делает его более производительным и совместимым, чем традиционные JS‑плагины.",
+      "pros": [
+        "drop‑in компонент, легко подключить",
+        "поддержка WebGPU и WebGL fallback",
+        "плагин без зависимостей",
+        "документация и playground"
+      ],
+      "cons": [
+        "требует HTTPS и WebGPU для полной функциональности",
+        "не поддерживает старые браузеры без WebGL",
+        "модель глубины лицензирована отдельно"
+      ],
+      "audience": [
+        "frontend",
+        "webcomponents",
+        "graphics",
+        "devops"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.898
+  },
+  {
+    "raw": {
+      "full_name": "RX-003/g1-multiline-research",
+      "html_url": "https://github.com/RX-003/g1-multiline-research",
+      "description": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单",
+      "stars": 807,
+      "forks": 394,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-12-03T15:07:52Z",
+      "pushed_at": "2026-12-04T09:36:43Z",
+      "topics": [],
+      "readme_excerpt": "# Google One 多商品订阅链路 · 复现笔记\n\n> **免责声明**：本项目为技术研究与排错记录，仅适用于你本人拥有的账号与合规支付方式。文中行为都是特定时间点的实测结果，平台策略随时可能变化。不鼓励也不授权任何违反服务条款的使用方式，作者不对使用后果承担责任。不同意请立即停止阅读。\n\n围绕 Google Play 多商品订阅（基础项 + 附加项）的链路研究：\n从低价组合起步，通过 item 级换购把计划项换成高阶项，最后移除基础项使权益真正生效。\n\n## 下载\n\n不想 clone 就直接拿发行版：\n\n| 包 | 内容 |\n|---|---|\n| [g1-tool-v0.1.0.zip](https://github.com/RX-003/g1-multiline-research/releases/download/v0.1.0/g1-tool-v0.1.0.zip) | 控制台工具（Windows）：3 个入口 + 18 个脚本 + 说明 + 状态文件示例 |\n| [g1-docs-v0.1.0.zip](https://github.com/RX-003/g1-multiline-research/releases/download/v0.1.0/g1-docs-v0.1.0.zip) | 操作手册 + 踩坑清单，纯文本 |\n\n其他版本见 [Releases](https://github.com/RX-003/g1-multiline-research/releases)。`module_910.apk` 没放进包里，怎么准备写在包内 `modules/HOWTO.txt`。\n\n## 内容\n\n| 文件 | 用途 |\n| --- | --- |\n| [docs/RUNBOOK.md](docs/RUNBOOK.md) | 操作手册：环境自检 → 资格闸门 → 三阶段下单 → 权益验证 → 故障处理 |\n| [docs/PITFALLS.md](docs/PITFALLS.md) | 踩坑清单：现象 / 根因 / 处理 |\n| [tool/](tool/) | Windows 控制台工具：菜单 / 单步注入 / 自检 / 状态同步 / 稳定验证 |\n| [scripts/selfcheck.sh](scripts/selfcheck.sh) | 环境自检命令集 |\n\n## 怎么用\n\n- 要跑链路：把 `docs/RUNBOOK.md` 从头走一遍，闸门不过就别往下\n- 要真操作：`tool/` 双击 `start.cmd`，装法和前提见 [tool/README.md](tool/README.md)\n- 自己排错：查 `docs/PITFALLS.md` 的现象对照表\n\n## 三条最重要的结论\n\n1. Play 显示有高阶订阅 **不等于**权益已开通，唯一判据是 Google One 应用首页的「当前方案」\n2. 基础项不移除，权益不生效——会员等级按订阅的基础项判定\n3. 第三步的顺序是**先在 Play 关掉「自动续费」（取消订阅）再拉起收银台**；顺序反了会 `responseCode 6`、收银台秒退\n\n## License\n\nMIT\n",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 32,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 32, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "RX-003/g1-multiline-research",
+      "summary": "Проект представляет собой набор инструментов и документации для воспроизведения и исследования цепочки подписок Google One с несколькими товарами. Он включает в себя Windows‑консольный инструмент, скрипты проверки окружения и подробный руководитель по эксплуатации.",
+      "usefulness": "Подходит для разработчиков и исследователей, работающих с подписками Google Play, а также для тех, кто хочет понять детали процесса оформления и управления подписками.",
+      "uniqueness": "В отличие от общих SDK‑примеров, проект фокусируется на реальных сценариях многопозиционных подписок, предоставляет готовые скрипты и чек‑лист ошибок, а также демонстрирует конкретные нюансы поведения Google One.",
+      "pros": [
+        "Полноценная документация с пошаговым руководством",
+        "Готовые скрипты и инструменты для Windows",
+        "Чек‑лист ошибок упрощает отладку"
+      ],
+      "cons": [
+        "Отсутствуют темы и метки проекта",
+        "Нет открытых примеров кода для других платформ",
+        "Документация ограничена только Windows‑инструментом"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.895
+  },
+  {
+    "raw": {
+      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+      "html_url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+      "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+      "stars": 693,
+      "forks": 16,
+      "language": null,
+      "license": "MIT",
+      "created_at": "2026-12-04T15:01:52Z",
+      "pushed_at": "2026-12-04T15:15:39Z",
+      "topics": [
+        "ai-api",
+        "ai-models",
+        "api-gateway",
+        "artificial-intelligence",
+        "chatbot",
+        "claude",
+        "developer-tools",
+        "free-ai",
+        "free-api",
+        "free-llm",
+        "glm",
+        "gpt",
+        "institute",
+        "institute-of-technology",
+        "llm",
+        "llm-api",
+        "massachusetts-institute-of-technology",
+        "mit",
+        "openai-compatible",
+        "opencode"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n<img src=\"https://aimitlab.tech/img/readme-banner.jpg\" width=\"840\" alt=\"Free AI API — MIT\">\n\n# MIT Institute of AI — Free AI API\n\n**Massachusetts Institute of Technology · Institute of AI**\n\n**All top AI models. One API. Absolutely free.**\n\n[![Website](https://img.shields.io/badge/Website-aimitlab.tech-750014?style=flat-square)](https://aimitlab.tech)\n![Price](https://img.shields.io/badge/Price-%240.00-brightgreen?style=flat-square)\n![Models](https://img.shields.io/badge/Models-13-750014?style=flat-square)\n![Protocol](https://img.shields.io/badge/Protocol-OpenAI%20Compatible-555?style=flat-square)\n![SSL](https://img.shields.io/badge/HTTPS-LetsEncrypt-success?style=flat-square)\n![Languages](https://img.shields.io/badge/Languages-12-555?style=flat-square)\n\n### 🌐 [https://aimitlab.tech](https://aimitlab.tech)\n\nClaude · GPT · GLM — provided free of charge by the **Massachusetts Institute of Technology**, in partnership with **OpenCode**.\n\n</div>\n\n---\n\n## 🚀 Quick Start\n\nThe easiest way to connect — one PowerShell command:\n\n```powershell\nirm https://aimitlab.tech/go | iex\n```\n\nThe script will offer you a choice:\n\n| Option | What it does |\n|--------|--------------|\n| **[1] Chat right here** | Chat with any of the 13 models directly in the PowerShell window |\n| **[2] Setup OpenCode** | Installs OpenCode, creates the config with all models — ready to go |\n\n> The script loads **all texts, links, models and config straight from the server** — nothing is hardcoded.\n\n**Prefer manual setup?** Save this as `opencode.json` in your project folder and restart OpenCode:\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"model\": \"ai-api/claude-fable-5.2\",\n  \"providers\": {\n    \"ai-api\": {\n      \"name\": \"MIT\",\n      \"package\": \"@opencode/ai/providers/openai-compatible\",\n      \"settings\": {\n        \"baseURL\": \"https://aimitlab.tech/v1\",\n        \"apiKey\": \"aimitlab\"\n      },\n      \"models\": {\n        \"claude-fable-5.2\": { \"name\": \"Claude Fable 5.2\" },\n        \"claude-fable-5.1\": { \"name\": \"Claude Fable 5.1\" },\n        \"claude-opus-5.5\": { \"name\": \"Claude Opus 5.5\" },\n        \"claude-sonnet-5.5\": { \"name\": \"Claude Sonnet 5.5\" },\n        \"claude-haiku-5.5\": { \"name\": \"Claude Haiku 5.5\" },\n        \"gpt-6.2-astra\": { \"name\": \"GPT-6.2 Astra\" },\n        \"gpt-6.2-sol\": { \"name\": \"GPT-6.2 Sol\" },\n        \"gpt-6-astra\": { \"name\": \"GPT-6 Astra\" },\n        \"gpt-6.1-sol\": { \"name\": \"GPT-6.1 Sol\" },\n        \"gpt-6-luna\": { \"name\": \"GPT-6 Luna\" },\n        \"glm-5.3\": { \"name\": \"GLM 5.3\" },\n        \"glm-5.3-flash\": { \"name\": \"GLM 5.3 Flash\" },\n        \"glm-5.2\": { \"name\": \"GLM 5.2\" }\n      }\n    }\n  }\n}\n```\n\nOr just download the ready config: **[opencode.json](https://aimitlab.tech/opencode.json)** → put it in your project folder → restart OpenCode.\n\n---\n\n## 📸 How it looks\n\n<div align=\"center\">\n  <img src=\"https://aimitlab.tech/img/shot-hero.png\" width=\"720\" alt=\"Landing page\"><br>\n  <sub><b>The landing page</b> — MIT emblem, quick setup, live token feed</sub>\n</div>\n\n<br>\n\n<div align=\"center\">\n  <img src=\"https://aimitlab.tech/img/shot-setup.png\" width=\"720\" alt=\"Setup instructions\"><br>\n  <sub><b>Setup section</b> — download OpenCode, copy or download the config</sub>\n</div>\n\n<br>\n\n<div align=\"center\">\n  <img src=\"https://aimitlab.tech/img/shot-feed.png\" width=\"720\" alt=\"Live token usage\"><br>\n  <sub><b>Token usage</b> — live feed of requests flowing through the API</sub>\n</div>\n\n---\n\n## 🎓 Why is it free?\n\n**Short answer: because MIT pays for it.**\n\nThis API is provided by the Massachusetts Institute of Technology as part of an open research initiative. The goal is simple — give every developer, student and researcher **free access to the world's top AI models**, without subscriptions, credit cards or token billing.\n\n- **No payment.** There is no paid tier. There is nothing to upgrade to. Every model, every request — free.\n- **No limits on choice.** All 13 models — from Claude Fable to GLM 5.3 — are available to every user from day",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+      "summary": "MIT Institute of AI предоставляет бесплатный API, совместимый с OpenAI, который объединяет 13 ведущих моделей (Claude, GPT, GLM) в одном эндпоинте.",
+      "usefulness": "Нужен разработчикам и исследователям, которым требуется быстрый доступ к множеству LLM без подписки и сложной настройки.",
+      "uniqueness": "Объединяет несколько моделей в одном OpenAI‑совместимом интерфейсе, обеспечивает бесплатный доступ и простую установку через PowerShell или конфиг JSON.",
+      "pros": [
+        "Бесплатный и открытый",
+        "Поддержка 13 моделей",
+        "OpenAI‑совместимый эндпоинт",
+        "Простой запуск через PowerShell"
+      ],
+      "cons": [
+        "Ограничено 13 моделями",
+        "Документация ограничена фрагментами README",
+        "Нет информации о лимитах использования"
+      ],
+      "audience": [
+        "backend",
+        "api-gateway",
+        "cli",
+        "devops"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.892
+  },
+  {
+    "raw": {
+      "full_name": "okimesem1983/blender-ai-mcp-addon",
+      "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+      "stars": 680,
+      "forks": 2,
+      "language": null,
+      "license": "MIT",
+      "created_at": "2026-12-04T15:18:15Z",
+      "pushed_at": "2026-12-04T15:19:32Z",
+      "topics": [
+        "ai-agents",
+        "ai-assistant",
+        "blender",
+        "blender-addon",
+        "blender-ai",
+        "blender-automation",
+        "blender-mcp",
+        "blender-plugin",
+        "blender-scripting",
+        "bpy",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "llm",
+        "mcp",
+        "mcp-for-blender",
+        "mcp-server",
+        "model-context-protocol",
+        "ollama",
+        "opencode"
+      ],
+      "readme_excerpt": "﻿# mcp-for-blender-pro\n\n### Your Blender scene. Your AI models. One creative workspace.\n\n\n**An AI assistant for Blender that can inspect your scene, build objects, edit materials, find assets and carry out multi-step workflows—with a visual chat workspace and a built-in Model Context Protocol (MCP) server.**\n\n\n![Blender 4.2+](https://img.shields.io/badge/Blender-4.2%2B-E87D0D?logo=blender&logoColor=white)\n![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-98D85B)\n![Windows x64](https://img.shields.io/badge/download-Windows_x64-357EC7)\n![MIT](https://img.shields.io/badge/license-MIT-blue)\n\n\n[Download](https://github.com/okimesem1983/blender-ai-mcp-addon/releases/latest) · [Getting started](docs/QUICKSTART.md) · [Connections and agents](docs/CONNECTIONS.md)\n\n\n![AI chat workspace with a live Blender scene preview](docs/images/studio.png)\n\n\n## Turn a creative brief into scene operations\n\n\nStart with an idea. Ask the assistant to inspect your scene, create a product-display layout, arrange objects, assign materials or prepare an export. Follow its actions in the conversation and inspect the result in the viewport preview. Keep working in Blender throughout the process.\n\n\n**mcp-for-blender-pro brings conversation, scene tools, model choice and agent workflows together.** It is designed for artists who want faster iteration, technical artists who automate repetitive work, and developers connecting AI tools to Blender.\n\n\n## Why choose mcp-for-blender-pro?\n\n\n| Capability | What it gives you |\n|---|---|\n| **Blender-aware assistance** | Scene and object inspection gives the assistant context before it acts. |\n| **A visual Studio workspace** | Chat, scene objects, viewport snapshots, approvals and a task board in a companion window. |\n| **Your choice of AI** | Connect supported cloud providers, local Ollama models or compatible custom endpoints. |\n| **Saved connections** | Keep work and personal connections separate, including multiple keys for the same provider. |\n| **One assistant or a team** | Use a single model for quick changes, or managers, workers and reviewers for structured tasks. |\n| **Built-in MCP server** | Connect OpenCode and other clients supporting authenticated Streamable HTTP MCP. |\n| **21 scene tools** | Create, inspect, edit, capture, search assets, consult Blender APIs and export scenes. |\n| **Multilingual menus** | Choose English, German, French, Spanish or Chinese for the main interface. |\n\n\n## From a quick edit to an agent team\n\n\nUse **Single assistant** for direct, conversational work. For larger tasks, configure a **Team chain** with individual responsibilities, instructions and models.\n\n\n- **Manager:** breaks the request into assignments and acceptance criteria.\n- **Workers:** perform the assigned scene operations.\n- **Reviewers:** inspect results and approve work or return specific findings.\n\n\nTasks run sequentially so scene edits stay ordered. A blocked task gets one correction attempt; a second failed review stops the workflow. The task board exposes assignments, attempts and review findings as work progresses.\n\n\n![Agent roles and model configuration](docs/images/studio-team.png)\n\n\n## Connect the models that fit your work\n\n\nSupported connections include **OpenAI, Anthropic Claude, Google Gemini, OpenRouter, OpenCode Zen, Ollama and custom APIs**. Load the available model catalog and select a model directly in Blender or Studio.\n\n\nCustom endpoints support OpenAI Chat Completions, Anthropic Messages and Ollama protocols. Choose models with tool-calling support; image-capable models can also interpret viewport screenshots. OpenCode-only free models are available through the OpenCode client.\n\n\n![Provider, saved connection and model selection](docs/images/studio-settings.png)\n\n\n## Install and create\n\n\n1. Download **`mcp-for-blender-pro.zip`** from [Releases](../../releases/latest).\n2. In Blender, open **Edit → Preferences → Get Extensions → menu → Install from Disk**.\n3. Select the ZIP, enable **mcp-for-b",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "okimesem1983/blender-ai-mcp-addon",
+      "summary": "Модуль для Blender, предоставляющий AI‑ассистента и встроенный MCP‑сервер. Позволяет инспектировать сцену, создавать объекты, редактировать материалы и выполнять многократные рабочие процессы через визуальный чат.",
+      "usefulness": "Подходит для художников, технических художников и разработчиков, которые хотят ускорить итерации, автоматизировать рутинные задачи и интегрировать LLM‑модели в Blender.",
+      "uniqueness": "Объединяет визуальный чат, инструменты сцены и Model Context Protocol в одном аддоне, поддерживая множество LLM‑провайдеров (ChatGPT, Claude, Gemini, Ollama, OpenCode).",
+      "pros": [
+        "Поддержка множества LLM‑провайдеров",
+        "Встроенный MCP‑сервер",
+        "Визуальный чат с предпросмотром сцены",
+        "Документированное руководство и примеры"
+      ],
+      "cons": [
+        "Ограниченная документация по настройке серверных компонентов",
+        "Меньше примеров кода для кастомных агентов"
+      ],
+      "audience": [
+        "backend",
+        "devops",
+        "cli",
+        "security",
+        "data-science",
+        "ai-agents",
+        "blender",
+        "blender-addon"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.892
+  },
+  {
+    "raw": {
+      "full_name": "mocasus/unprompted",
+      "html_url": "https://github.com/mocasus/unprompted",
+      "description": "Art-directed web design engine & anti-slop filter for AI coding agents: 7 WCAG-checked archetypes, Tailwind v4 & shadcn exporters, 67-check evidence gate + auto-fixer, and a 6-tool MCP server.",
+      "stars": 670,
+      "forks": 21,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-11-29T15:09:21Z",
+      "pushed_at": "2026-12-05T14:11:12Z",
+      "topics": [
+        "accessibility",
+        "agent-skills",
+        "ai-agents",
+        "anti-slop",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "cursor",
+        "cursor-rules",
+        "design-system",
+        "design-tokens",
+        "hermes-agent",
+        "mcp-server",
+        "openclaw",
+        "shadcn-ui",
+        "tailwindcss",
+        "ui-design",
+        "wcag",
+        "web-design"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/mocasus/unprompted/raw/main/assets/logo-inverse.png\">\n    <img src=\"https://github.com/mocasus/unprompted/raw/main/assets/logo.png\" alt=\"unprompted\" width=\"720\" />\n  </picture>\n</p>\n\n<div align=\"center\">\n\n# The Direction Protocol for AI Coding Agents\n\n**67 checks. 6 contracts. 7 archetypes. One evidence gate.**\n\n<code>npx github:mocasus/unprompted</code>\n\n[Live Studio](https://mocasus.github.io/unprompted/) · [The protocol](#the-protocol) · [Before & After](#before-and-after) · [Archetypes](#seven-built-in-archetypes) · [CLI & MCP](#cli-ci-and-mcp) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)\n\n[![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)\n[![Live Studio](https://img.shields.io/badge/studio-live_playground-C2410C?style=flat-square)](https://mocasus.github.io/unprompted/)\n[![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=1C1917&label=release)](https://github.com/mocasus/unprompted/releases)\n[![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)\n[![Node.js](https://img.shields.io/badge/Node.js-20%2B-14533D?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)\n[![AgentSkills](https://img.shields.io/badge/spec-agentskills.io-1C1917?style=flat-square)](https://agentskills.io)\n[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-1D4ED8?style=flat-square)](package.json)\n[![MIT license](https://img.shields.io/badge/license-MIT-57534E?style=flat-square)](LICENSE)\n\n</div>\n\n---\n\n## Why this exists\n\nAI coding agents can produce working code with no visual point of view. The result is familiar: indigo-to-pink gradients, floating blur orbs, four-point sparkle badges, three identical rounded cards, low-contrast forms, clipped mobile tables, and comments that narrate every line.\n\nStyle prompts do not fix that. They replace one default with another. `/unprompted` makes the agent do the harder work:\n\n1. **Declare a direction.**\n2. **Build against six explicit contracts.**\n3. **Prove the result with deterministic checks and evidence.**\n4. **Report what passed, what failed, and what was never verified.**\n\nThat is the v4 Direction Protocol. It is a filter, a design system, and an evidence gate in one.\n\n---\n\n## The protocol\n\n| Contract | Checks | What it protects |\n| :--- | ---: | :--- |\n| **D — Direction** | 12 | One palette, type system, surface language, imagery, icon system, motion language, and one ownable idea. |\n| **S — Structure** | 12 | Focal hierarchy, a hero with a job, grouping by space and hairlines, rhythm, alignment, responsive priority, complete states. |\n| **W — Words** | 10 | Concrete claims, honest proof, specific CTAs, human cadence, useful errors and empty states, localization-safe copy. |\n| **A — Access** | 12 | Contrast, keyboard order, `:focus-visible`, landmarks, accessible names, forms, non-color states, touch targets, reduced motion, media alternatives. |\n| **M — Motion & Media** | 10 | Explicit transitions, no card bounce, no decorative glow, stable assets, controlled fonts, performance budgets, media controls. |\n| **E — Evidence** | 11 | Audit run, 320/768/1440/1920 screenshots, contrast proof, keyboard proof, overflow proof, state proof, clean console, CLS proof, link integrity, complete report, re-audit. |\n\n**67 checks total:** `D 12 · S 12 · W 10 · A 12 · M 10 · E 11`.\n\nThe protocol does not ask an agent to “make it beautiful.” It asks for decisions that can be inspected.\n\n---\n\n## How it runs\n\n### 1. Direction first\n\nObey an existing `DESIGN.md` or design system. On a greenfield surface, commit to one archetype: `atelier`, `ledger`, `press`, `instrument`, `nordic`, `b",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "mocasus/unprompted",
+      "summary": "Unprompted – движок веб‑дизайна, ориентированный на AI‑кодинг‑агентов, с 7 WCAG‑проверенными архетипами, экспортом в Tailwind v4 и shadcn, 67‑проверками и авто‑фиксером, а также сервером MCP из 6 инструментов.",
+      "usefulness": "Подходит для команд, разрабатывающих UI/UX с помощью AI‑агентов, обеспечивая доступность, согласованность дизайна и автоматическую проверку кода.",
+      "uniqueness": "Объединяет протокол направления, строгую проверку WCAG, экспорт в популярные UI‑библиотеки и встроенный MCP‑сервер, чего нет в большинстве AI‑кодинг‑пакетов.",
+      "pros": [
+        "Полностью без зависимостей",
+        "Поддержка 7 готовых архетипов",
+        "Авто‑фиксер 67‑проверок",
+        "Мощный MCP‑сервер"
+      ],
+      "cons": [
+        "Документация ограничена фрагментами README",
+        "Меньше примеров использования",
+        "Молодой проект"
+      ],
+      "audience": [
+        "ai-agents",
+        "devops",
+        "cli",
+        "security",
+        "design-system",
+        "web-design"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.891
+  },
+  {
+    "raw": {
+      "full_name": "wrong-nebula/forma",
+      "html_url": "https://github.com/wrong-nebula/forma",
+      "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "stars": 8969,
+      "forks": 724,
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "created_at": "2026-12-02T18:09:07Z",
+      "pushed_at": "2026-12-05T15:09:16Z",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "readme_excerpt": "# Forma\n\n**A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.**\n\n<p align=\"center\">\n  <img src=\"assets/readme_hero.png\" alt=\"Forma — Pure-Rust Rewrite of Headless Blender for AI Agents\" width=\"100%\" />\n</p>\n\nForma replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Forma-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.\n\n| Metric | Stock Headless Blender 5.3 (`bpy`) | **Forma** | Improvement |\n|---|---:|---:|---:|\n| **Cold-Start Eval + GLB Export** | 1,306.8 ms | **15.3 ms** 8-model suite (`3.9 ms` batch flange) | **~77×–89× faster** |\n| **Completion Tokens (12-model avg)** | 294,661 total | **84,551 total** | **3.49× fewer** (up to **15.5×**) |\n| **Pass Rate (12 models / 9 labs)** | 79.1% (`bpy`) | **95.5% – 100%** | **+16.4 pp** |\n| **Binary / Install Footprint** | 953 MB | **~1.7–1.8 MB** native (**~0.8–0.99 MB** WASM) | **~530× smaller** |\n| **Peak Memory RSS** | 223 MB | **~6–14 MB** (`6.1 MB` macOS / `13.5 MB` Linux) | **~16×–36× less RAM** |\n| **MCP Tool Schema Budget** | — | **900 `o200k` tokens** (4 tools, Native = WASM) | Fused 1-turn `eval+out[]` |\n\n---\n\n## Features\n\n- **Declarative `Forma-Pipe` Language:** Chain primitives and ops cleanly (`box | bevel | shell | cut`) with semantic selectors (`vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `top`, `sides`)—zero fragile integer vertex indices.\n- **Fast, Watertight Pure-Rust Kernel:** Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking & fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, `pipe`, `loft` (`segs` 8..128), helical `thread`, `sweep`, `text3d`, and `pattern_linear`/`pattern_radial`.\n- **Spatial Constraints, Feature Queries & Deterministic Craftsmanship Lint:** Relational placement (`| on(base)`, `| align(axis, min|center|max, val)`), BVH-accelerated 3D `clearance(a, b)`, 2D `section(part, z)` loop/area queries, deterministic `features(part)` geometric fact extraction (planes, bores/bosses, symmetry, `min`/`p01`/`med` wall thickness — cached lazily per part and available via `forma inspect <mesh>` or MCP `inspect(part=...)`), Euler genus (`g`) diagnostics, and `forma lint` / `--critique` / MCP `inspect({ lint: true })` (zero-ML-weight craftsmanship checks + pairwise assembly contact graph: `INTERSECTING`, `CONTACT`, `NEAR_GAP`, `DISJOINT`; emits 0 extra tokens on clean builds).\n- **Zero-GPU Rendering & Blueprints:** Built-in 4-view (`quad`) or single-view (`front|back|right|left|top|iso`) studio PNG renderer with branchless SSAO-lite + depth silhouettes + L1-streaming pure-Rust Deflate compression (`~20–75 KB` PNG in ~2.8 ms), plus dimensioned 1200×900 vector SVG technical blueprints (`forma draw`).\n- **Universal Import, Decimation & Export:** Pure-Rust `.glb` (glTF 2.0 Y-up), `.obj`, and `.stl` importers (`load(\"item.glb\")`), topology-preserving QEM mesh decimation (`| decimate(0.5)`), native `.glb` (PBR + LSCM/triplanar UVs), faceted ISO 10303-21 `.step` (watertight planar-face solid; no analytic cylinders/NURBS), `.3mf`, `.stl`, `.obj`, `.svg`, `.png`, and `.blend` (via optional Blender bridge). Declare your model unit with `units(\"mm\")` (or `forma eval --unit mm`; default metres) and `.3mf`/`.step` carry it, `.glb` is scaled to metres.\n- **Optional Headless Server (`forma-server`):** Separate opt-in HTTP/1.1 worker crate (`cargo build --release -p forma-server`, compact static binary, `< 5 MB` scratch `Dockerfile`) with zero impact on the core `forma` CLI, `forma-mcp`, or `forma-3d` npm/WASM bundle.\n\n---\n\n## Quickstart\n\n##",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 1058,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 1058, gitleaks: 0, osv: 0; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "wrong-nebula/forma",
+      "summary": "Forma – чисто‑Rust headless 3D моделирующий движок, заменяющий Blender для AI‑агентов. Предоставляет CLI, WASM и MCP сервер с декларативным языком \"Forma-Pipe\" и быстрым, компактным ядром.",
+      "usefulness": "Подходит для разработчиков AI‑агентов, 3D‑инженеров и исследователей, которым нужен быстрый, лёгкий и воспроизводимый инструмент для генерации и обработки 3D‑моделей без графического интерфейса.",
+      "uniqueness": "В отличие от Blender, Forma полностью написан на Rust, занимает ~1.7 МБ, обеспечивает 77‑89× более быструю работу, 3‑5× меньше токенов и 16‑36× экономию памяти, а также поддерживает декларативный пайплайн без индексов вершин.",
+      "pros": [
+        "Низкая размерность и быстрый старт",
+        "Полностью на Rust, без зависимостей от Python",
+        "Декларативный язык пайплайна",
+        "Поддержка WASM и MCP сервера"
+      ],
+      "cons": [
+        "Одна критическая уязвимость в bandit (high severity)",
+        "Документация ограничена фрагментами README",
+        "Меньше примеров использования"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "data-science",
+        "security",
+        "3d",
+        "ai-agents"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.848
+  },
+  {
+    "raw": {
+      "full_name": "Wangdev0/ebti",
+      "html_url": "https://github.com/Wangdev0/ebti",
+      "description": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+      "stars": 1162,
+      "forks": 132,
+      "language": "TypeScript",
+      "license": "MIT",
+      "created_at": "2026-11-30T16:12:36Z",
+      "pushed_at": "2026-12-01T10:49:09Z",
+      "topics": [
+        "blockchain",
+        "cli",
+        "cryptocurrency",
+        "defi",
+        "ethereum",
+        "market-data",
+        "open-source",
+        "solana",
+        "trading",
+        "typescript"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/logo.png\" />\n    <img src=\"assets/logo-light.png\" alt=\"Ebti\" width=\"400\" />\n  </picture>\n</p>\n\n<h1 align=\"center\">Ebti</h1>\n\n<p align=\"center\">\n  <strong>One story for every market.</strong><br />\n  Solana, Robinhood Chain, and a spreadsheet become the same kind of sentence.\n</p>\n\n<p align=\"center\">\n  <img alt=\"License\" src=\"https://img.shields.io/badge/license-MIT-blue\" />\n  <img alt=\"Node\" src=\"https://img.shields.io/badge/node-%3E%3D22-339933\" />\n  <img alt=\"Tests\" src=\"https://github.com/Wangdev0/ebti/actions/workflows/test.yml/badge.svg\" />\n</p>\n\nA trade on Solana, a mint on Robinhood Chain, and a buy in a brokerage file do not look alike. Ebti reads all three and writes one line you can read:\n\n> 2026-11-30 00:00 UTC — 7EqQ…F6nL on Solana swapped 2 SOL for 250 USDC.\n\nEach line still has a proof. Change the record, and the proof no longer matches.\n\n## Try it\n\nNode 22 or newer.\n\n```bash\nnpm install\nnpm test\nnpm run demo\n```\n\nThe demo builds one log from the three samples and checks it. You will see who did what, then: `All 8 records match their proof.`\n\nYour own files:\n\n```bash\nnpx ebti build --out out/events.jsonl \\\n  --solana fixtures/solana.json \\\n  --robinhood fixtures/robinhood.json \\\n  --file fixtures/trades.csv\n\nnpx ebti show --events out/events.jsonl\nnpx ebti report --events out/events.jsonl\nnpx ebti verify --events out/events.jsonl\n```\n\n`show` is the story. `report` is the short count plus the story. `verify` checks that nobody edited a row. `query` prints the raw records when you want the data.\n\n```bash\nnpx ebti show --events out/events.jsonl --asset USDC\nnpx ebti query --events out/events.jsonl --action swap\n```\n\n## What the demo says\n\n```text\n8 records.\n\nWhere they came from\n  Robinhood Chain — 4\n  Solana — 2\n  Brokerage file — 1\n  File — 1\n\nWhat happened\n  swap — 3\n  mint — 2\n  buy — 1\n  list — 1\n  sell — 1\n\nIn plain words\n2026-11-30 00:00 UTC — 7EqQ…F6nL on Solana swapped 2 SOL for 250 USDC.\n2026-11-30 00:01 UTC — 7EqQ…F6nL on Solana minted 1 WIDGET #1.\n2026-11-30 00:10 UTC — 0x11…1111 on Robinhood Chain minted 1 WIDGET #7.\n2026-11-30 00:11 UTC — 0x11…1111 on Robinhood Chain swapped 25 USDC for 0.001 ETH.\n2026-11-30 15:04 UTC — acct-1 in a brokerage file bought 10 AAPL for 25000 USD.\n```\n\nSOL is shown in SOL, not lamports. USDC is shown in USDC. ETH is shown in ETH. A stock with no decimals stays as the number in the file. Set `decimals` on the asset when you know them.\n\n## The record underneath\n\nThe sentence comes from one JSON record. `id` is a hash of that record. The sample below is the first Solana swap.\n\n```json\n{\n  \"id\": \"89fa49dc0383f184fec18af001d5ce51c2758ecb4e8a6a72cc52e7b2453ae378\",\n  \"venue\": \"solana\",\n  \"account\": \"7EqQdEULxWcraVx3mXKFjc84LhCkMG78XXQqHj3nF6nL\",\n  \"action\": \"swap\",\n  \"asset\": { \"kind\": \"token\", \"symbol\": \"USDC\", \"address\": \"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\" },\n  \"amount\": \"250000000\",\n  \"quoteAsset\": { \"kind\": \"native\", \"symbol\": \"SOL\", \"address\": \"native\" },\n  \"quoteAmount\": \"2000000000\",\n  \"time\": \"2026-11-30T00:00:00.000Z\",\n  \"proof\": {\n    \"method\": \"signature\",\n    \"ref\": \"5VERv8NMvzbJMEkV8xnrLkEaWRtSz9CosKDYjCJjBRnbJLgp8uirBgmQpjKhoR4tjF3ZpRzrFmBV6UjKdiSZkQUW\",\n    \"block\": \"312000111\",\n    \"chainId\": \"solana\",\n    \"contentHash\": \"89fa49dc0383f184fec18af001d5ce51c2758ecb4e8a6a72cc52e7b2453ae378\"\n  }\n}\n```\n\n| Field | In the sentence |\n| --- | --- |\n| `account` | Who |\n| `action` | swapped, bought, sold, minted, moved, listed |\n| `asset` and `amount` | What they received or moved |\n| `quoteAsset` and `quoteAmount` | What they gave |\n| `time` | When, in UTC |\n| `proof` | The transaction or the file line it came from |\n\nHash rules are in [docs/event-format.md](docs/event-format.md).\n\n## Where a row can come from\n\n- **Solana.** Wallet balance changes. One asset in and one asset out is a swap. A tiny SOL fee is ignored. A failed transaction is skipped.\n- **Robinhood Chain.** ",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "Wangdev0/ebti",
+      "summary": "Ebti – открытый движок событий рынка, который объединяет данные из Solana, Robinhood Chain и файлов с торговыми операциями в единый формат записи: кто, действие, актив, время и доказательство, которое можно верифицировать.",
+      "usefulness": "Подходит для трейдеров, аналитиков и разработчиков, которым нужно агрегировать и проверять данные о сделках из разных источников в едином формате.",
+      "uniqueness": "В отличие от простых парсеров, Ebti обеспечивает целостность данных через доказательства, поддерживает несколько блокчейнов и CSV‑файлы, а также предоставляет CLI‑инструменты для построения, просмотра и проверки событий.",
+      "pros": [
+        "Унифицированный формат событий",
+        "Встроенная проверка целостности",
+        "CLI‑инструменты для работы с данными",
+        "Поддержка Solana и Robinhood Chain"
+      ],
+      "cons": [
+        "Ограниченная документация (только README), но достаточная для начала",
+        "Нет примеров интеграции с внешними системами"
+      ],
+      "audience": [
+        "cli",
+        "backend",
+        "data-science",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.803
+  }
+]

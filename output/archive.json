@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T01:34:13+00:00",
-  "count": 129,
+  "updated_at": "2026-12-05T15:22:08+00:00",
+  "count": 139,
   "repos": {
     "Ansub/tv-detox": {
       "releases": [
@@ -65,6 +65,15 @@
       "score": 3.899,
       "html_url": "https://github.com/D3voz/openjutsu"
     },
+    "DEEIX-AI/cpui": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.902,
+      "html_url": "https://github.com/DEEIX-AI/cpui"
+    },
     "DeadInternetStudios/100x-engineer-skill": {
       "releases": [
         "2026-11-29"
@@ -118,6 +127,15 @@
       "last": "2026-11-17",
       "score": 3.908,
       "html_url": "https://github.com/Eynnzerr/TelemetryCleaner"
+    },
+    "Futureppo/fuck_baidunetdisk": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.901,
+      "html_url": "https://github.com/Futureppo/fuck_baidunetdisk"
     },
     "HRuiCcc/RuiC-PoseAtlas": {
       "releases": [
@@ -290,6 +308,15 @@
       "score": 3.91,
       "html_url": "https://github.com/Quill400/windows-image-viewer"
     },
+    "RX-003/g1-multiline-research": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.895,
+      "html_url": "https://github.com/RX-003/g1-multiline-research"
+    },
     "Reukix/Reloc": {
       "releases": [
         "2026-12-02"
@@ -371,6 +398,15 @@
       "score": 3.904,
       "html_url": "https://github.com/Vesuvio1/display-fusion"
     },
+    "Wangdev0/ebti": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.803,
+      "html_url": "https://github.com/Wangdev0/ebti"
+    },
     "WoYun520/gif-factory": {
       "releases": [
         "2026-11-09"
@@ -451,6 +487,15 @@
       "last": "2026-10-29",
       "score": 3.892,
       "html_url": "https://github.com/anonnerdfrenzy/survival-llm"
+    },
+    "antfu/img-auto-parallax": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.898,
+      "html_url": "https://github.com/antfu/img-auto-parallax"
     },
     "assetnote/php2shell-scanner": {
       "releases": [
@@ -830,6 +875,15 @@
       "score": 3.907,
       "html_url": "https://github.com/livliv-dev/player"
     },
+    "luka0x12/Lyra": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.91,
+      "html_url": "https://github.com/luka0x12/Lyra"
+    },
     "mankidev/antialgorithm": {
       "releases": [
         "2026-11-21"
@@ -865,6 +919,15 @@
       "last": "2026-11-29",
       "score": 3.91,
       "html_url": "https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm"
+    },
+    "mocasus/unprompted": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.891,
+      "html_url": "https://github.com/mocasus/unprompted"
     },
     "morganlinton/BeautifulRust": {
       "releases": [
@@ -910,6 +973,15 @@
       "last": "2026-10-25",
       "score": 3.589,
       "html_url": "https://github.com/nthnclrk/CleanFrame"
+    },
+    "okimesem1983/blender-ai-mcp-addon": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.892,
+      "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon"
     },
     "os6/nospeaker": {
       "releases": [
@@ -991,6 +1063,15 @@
       "last": "2026-11-21",
       "score": 3.684,
       "html_url": "https://github.com/replit/datacat"
+    },
+    "rinbayconra1977/mit-institute-free-ai-api": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.892,
+      "html_url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api"
     },
     "riveran0226/windows-explorer-blur-mica": {
       "releases": [
@@ -1135,6 +1216,15 @@
       "last": "2026-10-24",
       "score": 3.006,
       "html_url": "https://github.com/wesbos/3d-model-anything"
+    },
+    "wrong-nebula/forma": {
+      "releases": [
+        "2026-12-05"
+      ],
+      "times": 1,
+      "last": "2026-12-05",
+      "score": 3.848,
+      "html_url": "https://github.com/wrong-nebula/forma"
     },
     "xcl-dev/xcl": {
       "releases": [
