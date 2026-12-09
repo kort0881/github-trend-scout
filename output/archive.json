@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T15:22:08+00:00",
-  "count": 139,
+  "updated_at": "2026-12-09T20:15:54+00:00",
+  "count": 149,
   "repos": {
     "Ansub/tv-detox": {
       "releases": [
@@ -136,6 +136,15 @@
       "last": "2026-12-05",
       "score": 3.901,
       "html_url": "https://github.com/Futureppo/fuck_baidunetdisk"
+    },
+    "HKUDS/Game-Anything": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.833,
+      "html_url": "https://github.com/HKUDS/Game-Anything"
     },
     "HRuiCcc/RuiC-PoseAtlas": {
       "releases": [
@@ -308,6 +317,15 @@
       "score": 3.91,
       "html_url": "https://github.com/Quill400/windows-image-viewer"
     },
+    "QwinkleTee/fastsh": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.909,
+      "html_url": "https://github.com/QwinkleTee/fastsh"
+    },
     "RX-003/g1-multiline-research": {
       "releases": [
         "2026-12-05"
@@ -379,6 +397,15 @@
       "last": "2026-10-24",
       "score": 3.197,
       "html_url": "https://github.com/UniXNU/UniXNU"
+    },
+    "VRonGitHub/RustCord": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.793,
+      "html_url": "https://github.com/VRonGitHub/RustCord"
     },
     "Verlintas/NOIR": {
       "releases": [
@@ -496,6 +523,15 @@
       "last": "2026-12-05",
       "score": 3.898,
       "html_url": "https://github.com/antfu/img-auto-parallax"
+    },
+    "aporiafox/AI-Xue": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.694,
+      "html_url": "https://github.com/aporiafox/AI-Xue"
     },
     "assetnote/php2shell-scanner": {
       "releases": [
@@ -758,6 +794,15 @@
       "score": 3.911,
       "html_url": "https://github.com/hollow-445/windows-keyboard-manager"
     },
+    "huladabang/luci-theme-maofan": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.793,
+      "html_url": "https://github.com/huladabang/luci-theme-maofan"
+    },
     "humblemuzzu/dumbtv": {
       "releases": [
         "2026-10-24"
@@ -856,6 +901,15 @@
       "last": "2026-10-24",
       "score": 3.182,
       "html_url": "https://github.com/lesnolie/Tigris"
+    },
+    "liebridunin1973/meshmuse": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.908,
+      "html_url": "https://github.com/liebridunin1973/meshmuse"
     },
     "linknimiball1974/ai-texture-forge": {
       "releases": [
@@ -973,6 +1027,15 @@
       "last": "2026-10-25",
       "score": 3.589,
       "html_url": "https://github.com/nthnclrk/CleanFrame"
+    },
+    "nvdriver/nvdriver-windows": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.701,
+      "html_url": "https://github.com/nvdriver/nvdriver-windows"
     },
     "okimesem1983/blender-ai-mcp-addon": {
       "releases": [
@@ -1100,6 +1163,15 @@
       "score": 3.799,
       "html_url": "https://github.com/s1dashu/quiet-md"
     },
+    "sai2fast/zword": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.612,
+      "html_url": "https://github.com/sai2fast/zword"
+    },
     "sajawal-12/cubase-studio-desktop": {
       "releases": [
         "2026-11-13"
@@ -1226,6 +1298,15 @@
       "score": 3.848,
       "html_url": "https://github.com/wrong-nebula/forma"
     },
+    "wrong-nebula/sculta": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 3.859,
+      "html_url": "https://github.com/wrong-nebula/sculta"
+    },
     "xcl-dev/xcl": {
       "releases": [
         "2026-11-25"
@@ -1252,6 +1333,15 @@
       "last": "2026-10-24",
       "score": 3.424,
       "html_url": "https://github.com/xiaoyang111222/cn-math-taxonomy"
+    },
+    "xikhar/pixelcore": {
+      "releases": [
+        "2026-12-09"
+      ],
+      "times": 1,
+      "last": "2026-12-09",
+      "score": 4.017,
+      "html_url": "https://github.com/xikhar/pixelcore"
     }
   }
 }

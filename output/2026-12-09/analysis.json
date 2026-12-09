@@ -1,0 +1,570 @@
+[
+  {
+    "raw": {
+      "full_name": "xikhar/pixelcore",
+      "html_url": "https://github.com/xikhar/pixelcore",
+      "description": "An Agent Skill for making pixel art games and animations",
+      "stars": 2236,
+      "forks": 190,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-12-04T00:52:37Z",
+      "pushed_at": "2026-12-05T21:00:14Z",
+      "topics": [],
+      "readme_excerpt": "# pixelcore\n\nAn Agent Skill for making lit, layered, living pixel art: games, films and seamless loops, stills, posters, UI\nscreens and animated characters, for any subject, from whatever you bring (words alone, a photo, a painting, pixel\nart, a rough sketch, a screenshot of your own game, a clip), at any frame size and aspect. Nothing is drawn from\nsprite sheets. Every frame is composed from a small set of general primitives: depth planes; surfaces with a shape,\na form and a material; light operators (key, fill, lamps, cast and contact shadow, haze, reflection, gloss, light\nthrough, bloom); and motion operators for any painted shape. A bundled zero-dependency WebGL2 engine computes the\nlight, so it is never painted in, and snaps the lit frame to a deliberate palette. The skill teaches the method and\nships the engine plus headless tools for planning from a reference, capturing, recording and checking the work. The\nsubject, palette, layout and size always come from your prompt.\n\n<p>\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/glasshouse-afternoon-loop.gif\" alt=\"A glasshouse in afternoon sun, 6 second loop\" width=\"42%\">\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.gif\" alt=\"A clock tower interior at dusk, 6 second loop\" width=\"56%\">\n</p>\n<sub><b>Made with the engine</b>: each was made by one agent from a short brief, using only the shipped engine and scripts (6 s seamless loops).</sub>\n\n## Install\n\n```sh\nnpx skills add xikhar/pixelcore            # into the current project\nnpx skills add xikhar/pixelcore -g         # for your user, every project\nnpx skills add xikhar/pixelcore -a claude-code\n```\n\nManual install: copy the folder `skills/pixelcore/` to `~/.claude/skills/pixelcore/` (Claude Code) or to your\nagent's skills folder (for example `.agents/skills/pixelcore/`).\n\nUpgrading: install it again the same way, or replace that folder. A project made with an earlier version holds its\nown copy of the engine and keeps it until you replace the project's `engine/` folder. What changed, what to check\nwhen upgrading and the known limits: [CHANGELOG.md](CHANGELOG.md).\n\n## What you get\n\n| part | where | what |\n|---|---|---|\n| guidance | `SKILL.md`, `references/*.md` | what a frame is made of (planes, shapes, forms, materials, light operators, motion operators) and how to choose each by a thing's properties; one method from any input to a plan, a blockout and region checks; how to animate any shape; the look's laws with their reasons; a clocked process with look rounds; formats, figures, sound, measurable checks; worked examples, fenced as examples |\n| engine | `assets/engine/` | 146 plain ES modules, WebGL2 + Web Audio, no dependencies. Primitives: a layer stack with depth, parallax and haze per plane; one `paintSurface(shape, form, material)` for any surface on any plane (tilted planes with their own coordinates, round and relief forms, patterns that foreshorten and drop out when small); recipes and receding fields so nothing is stamped twice; material light props (receive, gloss, light through, reflect, unlit); deferred 2D light with a key set by two angles, lamps, bounce, cast and baked contact shadow, haze, shafts, spills from emitters, reflection about a line, bloom and a palette snap; fields, pivoted parts, warps, described and measured motions, cycles and states. Also: a figure kit with body plans and views, physics, cameras, an autopilot, a UI kit, audio with synth voices, an app framework with scripted input and a scriptable page contract. Every default length scales with the frame |\n| first pages | `assets/pages/`, `assets/starter/` | one first page per deliverable (`still.js`, `loop.js`, `game.js`, `character.js`, `ui.js`): the plan as a first lit frame, a loop with its movers, a level that plays, a model sheet, a UI over a backdrop; and a deliberately plain grey demo scene to take apart, every placeholder marked `REPLACE ME` |\n| scripts | `scripts/` | Node tools: `",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "xikhar/pixelcore",
+      "summary": "Pixelcore – агентский модуль для создания живой пиксельной графики, включая игры, фильмы и бесшовные анимации, с использованием WebGL2‑движка и набором световых и движущихся операторов.",
+      "usefulness": "Подходит для художников, дизайнеров и разработчиков, желающих быстро генерировать пиксельные сцены и анимации без ручного рисования sprite‑шитов.",
+      "uniqueness": "В отличие от традиционных инструментов, Pixelcore полностью автоматизирует композицию кадров из базовых примитивов и световых эффектов, позволяя создавать живые сцены из простых описаний и изображений.",
+      "pros": [
+        "Мощный WebGL2‑движок без внешних зависимостей",
+        "Поддержка живых циклических анимаций",
+        "Интеграция с агентскими системами (Claude Code)",
+        "Быстрая установка через npx"
+      ],
+      "cons": [
+        "Отсутствие тем и ограниченная мета‑информация",
+        "Документация ограничена фрагментами README",
+        "Меньше примеров использования в реальных проектах"
+      ],
+      "audience": [
+        "graphics",
+        "game-dev",
+        "animation",
+        "cli"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.017
+  },
+  {
+    "raw": {
+      "full_name": "QwinkleTee/fastsh",
+      "html_url": "https://github.com/QwinkleTee/fastsh",
+      "description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
+      "stars": 1520,
+      "forks": 91,
+      "language": "Rust",
+      "license": "MIT",
+      "created_at": "2026-12-06T10:15:16Z",
+      "pushed_at": "2026-12-09T19:50:19Z",
+      "topics": [],
+      "readme_excerpt": "# fastsh\n\n**Run AI coding agents on Windows at Linux speed — in one standalone `.exe`.**\n\n---\n\n## Why AI Agents Are Slow on Windows\n\nAI coding agents are significantly slower on Windows than on Linux for two direct technical reasons:\n\n1. **Every command starts a new shell process.** Each tool call launches a new PowerShell or Git Bash process from scratch. OS process creation, Windows Defender scanning, and shell startup add **~150 ms+** of delay before any command executes, repeated for every single command.\n2. **Agents keep waiting after a command finishes.** Even when a command completes in milliseconds, if a spawned background process leaves stdout or stderr open, the agent does not receive an EOF signal. It waits until the shell hits its maximum timeout and closes (`25–60 s`).\n\n## How `fastsh` Fixes These Problems\n\nInstead of spawning a new Windows shell for every tool call, your AI agent sends its commands to a single already-running program: **`fastsh`**. Because `fastsh` stays open from the start, per-command shell startup is eliminated completely, and the agent is notified the instant each command finishes with its output ready — eliminating `25–60 s` pipe-hang stalls and seconds of repeated startup delay per task.\n\n- **59 built-in commands provided:** Common developer tools (`rg`, `fd`, `awk`, `jq`, `sed`, `diff`, `outline`, `slice`, `date`, `hostname`, `whoami`, `printenv`, `time`, `fetch`, …) execute directly inside `fastsh` with a live-invalidated **64 MB RAM cache** — zero child processes spawned. For example, `outline --match 'fn run_' src` lists matching Rust function declarations with their paths and line numbers.\n- **Instant command/tool completion:** As soon as a command exits, `fastsh` returns its output to the agent immediately. If an external command leaves background child pipes open, `fastsh` closes those handles after **150 ms** instead of waiting out a `25–60 s` timeout.\n- **Parallel batch execution:** Agents can send **10–15 independent commands in a single `run_batch` call**, returning all results together instead of spawning a shell per command and avoiding extra LLM round-trips.\n- **Lower cost per task with `smart_digest`:** Suppose an agent only needs Chapter 6 of a research paper. Stock web fetches pull the entire page, exceed the inline cutoff (`10 KB` in Antigravity), write to a temp output file, and force the agent to read through it across multiple follow-up calls. `fastsh` returns a compact structural map under `8.8 KB` inline so the agent reads the exact section it needs directly.\n\n![Antigravity and Claude Code side-by-side comparison with fastsh](docs/showcase.gif)\n\n*Recorded side-by-side runs of the same 22-check Windows 11 benchmark, sped up to ~10 s: Antigravity drops from 61.5 s to 28.7 s wall time (38.0 s → 2.0 s tools), and the Claude Code app drops from 32.7 s to 19.6 s wall time (12.5 s → 0.72 s tools).*\n\n---\n\n## It's.. Really Really Fast. Take a look at the benchmarks.\n\n### 1. Command & Microprocess Speed (up to ~3,730× faster)\n\n![fastsh v1.4 vs stock Windows PowerShell 5.1 — 50 micro-commands in slow-mo and 1x real time](docs/benchmark-micro-50.gif)\n\n*50 mixed micro-commands (`echo`, `pwd`, `basename`, `dirname`, `test`, `true`, `hostname`, `whoami`, `date`, `$(( ))` × 5): Stock PowerShell 5.1 runs first at `1×` real time (`6.34 s` total, `126.7 ms/cmd` avg), then `fastsh` sweeps all 50 built-ins in **`1.70 ms`** (`0.034 ms/cmd` avg, shown in `2,000×` slow-mo → **`~3,730× faster`**; `8.03 ms` / `789×` across 50 separate sequential MCP `run` calls).*\n\n![fastsh v1.4 vs stock Windows PowerShell 5.1 — 6 real-world workloads live benchmark](docs/benchmark-v1.4.gif)\n\n*Live Windows 11 run across 6 real-world workloads (`7,134`-file `django/django`, `60k`-line logs, `outline --match`, and `worker_boot.py`): **`176×` faster** overall (`40.12 s → 228 ms`, `100×` excluding the `25 s` pipe stall), up to **`1,048×`** on warm cached repo search.*\n\n| Workload | Stock Windows | `fastsh` | Speed",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 3; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "QwinkleTee/fastsh",
+      "summary": "Fastsh – автономный исполняемый файл на Rust, который ускоряет выполнение команд Windows, устраняя задержки при запуске новых процессов и обеспечивая мгновенную обработку вывода.",
+      "usefulness": "Подходит для AI‑агентов и разработчиков, которым требуется быстрый доступ к инструментам Windows без лишних задержек, а также для тех, кто хочет избежать лишних процессов при работе с командной строкой.",
+      "uniqueness": "В отличие от обычных оболочек, fastsh держит один запущенный процесс, к которому отправляются команды, и использует встроенный кеш и встроенные утилиты, что снижает время старта и потребление памяти.",
+      "pros": [
+        "Уменьшает задержку запуска команд до 0 мс",
+        "Встроенные 59 команд без внешних процессов",
+        "Мгновенный вывод и закрытие дескрипторов",
+        "Поддержка параллельного выполнения"
+      ],
+      "cons": [
+        "README неполный, отсутствуют подробные примеры",
+        "нет тем и меток для поиска",
+        "не указана поддержка CI/CD"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "automation"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.909
+  },
+  {
+    "raw": {
+      "full_name": "liebridunin1973/meshmuse",
+      "html_url": "https://github.com/liebridunin1973/meshmuse",
+      "description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+      "stars": 1416,
+      "forks": 19,
+      "language": null,
+      "license": "MIT",
+      "created_at": "2026-12-07T01:16:07Z",
+      "pushed_at": "2026-12-07T01:17:01Z",
+      "topics": [
+        "3d-modeling",
+        "ai-3d",
+        "ai-assistant",
+        "automation",
+        "blender",
+        "blender-addon",
+        "blender-extension",
+        "creative-tools",
+        "lighting",
+        "llm",
+        "local-llm",
+        "materials",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "procedural-modeling",
+        "scene-generation",
+        "text-to-3d",
+        "windows"
+      ],
+      "readme_excerpt": "<p align=\"center\"><img src=\"docs/banner.png\" alt=\"Meshmuse banner\" width=\"100%\"></p>\n\n<h1 align=\"center\">Meshmuse</h1>\n\n<p align=\"center\"><b>An AI assistant and MCP bridge that lives inside Blender.</b><br>\nDescribe what you want in plain words, and a local or cloud model builds the objects, materials and lights for you, step by step, with a checkpoint before every change.</p>\n\n<p align=\"center\">\n<img src=\"docs/badges/blender.svg\" alt=\"Blender 4.2+\">\n<img src=\"docs/badges/platform.svg\" alt=\"Windows x64\">\n<img src=\"docs/badges/license.svg\" alt=\"License\">\n<img src=\"docs/badges/built-by.svg\" alt=\"Built by Meshmuse\">\n<img src=\"docs/badges/mcp.svg\" alt=\"MCP server built in\">\n<img src=\"docs/badges/models.svg\" alt=\"Local and cloud models\">\n</p>\n\n<p align=\"center\"><a href=\"../../releases/latest\"><img src=\"docs/badges/download.svg\" alt=\"Download\" height=\"56\"></a></p>\n\n<p align=\"center\">\n<a href=\"#install-and-create\">Install</a> ·\n<a href=\"#what-meshmuse-does\">What it does</a> ·\n<a href=\"#features\">Features</a> ·\n<a href=\"#screenshots\">Screenshots</a> ·\n<a href=\"#your-first-scene\">First scene</a> ·\n<a href=\"#connecting-external-ai-clients\">External clients</a> ·\n<a href=\"#settings\">Settings</a> ·\n<a href=\"#faq\">FAQ</a> ·\n<a href=\"#how-it-works-inside\">How it works</a>\n</p>\n\n---\n\n## Install and create\n\n1. Download `meshmuse.zip` from [Releases](../../releases/latest). Keep it as a ZIP, there is no need to unzip it.\n2. In Blender, open **Edit → Preferences → Get Extensions → menu (˅) → Install from Disk**.\n3. Select the ZIP, enable **Meshmuse**, then open **3D Viewport → N → Muse**.\n4. In **Edit → Preferences → Add-ons → Meshmuse**, pick a connection profile: choose a provider (a local model server or a cloud provider), add your connection details or key, select a model and press **Test Connection**.\n5. Back in the **Muse** tab, type a request such as *\"Add a small wooden table with a lamp on it\"* and press **Send**.\n\nThe release bundle targets Windows x64 with Blender 4.2 or later. Keep Blender open while you work with the Muse tab or with an external AI client, because the assistant talks to the scene that is currently loaded.\n\n---\n\n## What Meshmuse does\n\nBlender can do almost anything, but getting there often means dozens of small clicks: add a mesh, scale it, move it, bevel it, make a material, set a colour, add a light, aim it, check the view, repeat. Meshmuse lets you hand that routine work to an AI model and keep your attention on the idea.\n\nYou write what you want, the way you would explain it to a colleague. The assistant reads the current scene, makes a short plan, and then performs real Blender operations one by one: it creates objects, edits transforms, assigns and tunes materials, adds and adjusts lights, and takes a quick viewport snapshot to check that the result looks right. Everything it does is a normal Blender change. It lands in your undo history, shows up in the Outliner and can be edited by hand afterwards.\n\nMeshmuse also runs a small **MCP server** (Model Context Protocol) inside Blender. That means other AI tools you already use, such as a desktop chat app or an agent in your code editor, can connect to the same scene and use the same set of tools, under the same permissions.\n\n### Who it is for\n\n- **Artists and designers** who want to block out a scene, a room or a product shot in minutes and then polish it by hand.\n- **Game developers** who need quick greybox layouts, props and lighting passes for level ideas.\n- **Teachers and students** who want to see how a scene is built, step by step, with every operation visible in the log.\n- **Technical artists** who want a safe, permission-based way to let AI agents operate Blender without giving them free rein.\n- **Anyone new to Blender** who knows what they want to see but does not yet know where every button is.\n\n---\n\n## Features\n\n### Chat right in the 3D Viewport\n- A **Muse** tab in the sidebar (press **N**) with a full conversation history per file.\n- Every reply shows",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "liebridunin1973/meshmuse",
+      "summary": "Meshmuse – AI‑ассистент и мост MCP, работающий внутри Blender. Позволяет описывать сцены, объекты, материалы и освещение в простом тексте, а локальная или облачная модель генерирует их шаг за шагом.",
+      "usefulness": "Подходит для художников, 3D‑моделлеров и дизайнеров, которым нужно быстро создавать сцены без ручного моделирования, а также для разработчиков, желающих интегрировать AI‑модели в рабочий поток Blender.",
+      "uniqueness": "Интеграция MCP‑протокола прямо в Blender, поддержка как локальных, так и облачных LLM, чекпоинты перед каждым изменением и возможность подключать внешние AI‑клиенты.",
+      "pros": [
+        "Интегрирован в Blender как аддон",
+        "Поддержка локальных и облачных моделей",
+        "Чекпоинты для безопасного изменения сцены",
+        "Документированная установка и настройка"
+      ],
+      "cons": [
+        "Ограничено только Windows x64 в релизах",
+        "Меньше примеров кода для внешних клиентов",
+        "Документация фокусируется на Blender, не покрывает API MCP"
+      ],
+      "audience": [
+        "blender",
+        "ai-assistant",
+        "automation",
+        "creative-tools",
+        "3d-modeling"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.908
+  },
+  {
+    "raw": {
+      "full_name": "wrong-nebula/sculta",
+      "html_url": "https://github.com/wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "stars": 15571,
+      "forks": 1269,
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "created_at": "2026-12-02T18:09:07Z",
+      "pushed_at": "2026-12-09T18:40:26Z",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "readme_excerpt": "# Sculta\n\n**A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.**\n\n<p align=\"center\">\n  <img src=\"assets/readme_hero.png\" alt=\"Sculta — Pure-Rust Rewrite of Headless Blender for AI Agents\" width=\"100%\" />\n</p>\n\nSculta replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Sculta-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.\n\n| Metric | Stock Headless Blender 5.3 (`bpy`) | **Sculta** | Improvement |\n|---|---:|---:|---:|\n| **Cold-Start Eval + GLB Export** | 1,306.8 ms | **15.3 ms** 8-model suite (`3.9 ms` batch flange) | **~77×–89× faster** |\n| **Completion Tokens (12-model avg)** | 294,661 total | **84,551 total** | **3.49× fewer** (up to **15.5×**) |\n| **Pass Rate (12 models / 9 labs)** | 79.1% (`bpy`) | **95.5% – 100%** | **+16.4 pp** |\n| **Binary / Install Footprint** | 953 MB | **~1.7–1.8 MB** native (**~0.8–0.99 MB** WASM) | **~530× smaller** |\n| **Peak Memory RSS** | 223 MB | **~6–14 MB** (`6.1 MB` macOS / `13.5 MB` Linux) | **~16×–36× less RAM** |\n| **MCP Tool Schema Budget** | — | **900 `o200k` tokens** (4 tools, Native = WASM) | Fused 1-turn `eval+out[]` |\n\n---\n\n## Features\n\n- **Declarative `Sculta-Pipe` Language:** Chain primitives and ops cleanly (`box | bevel | shell | cut`) with semantic selectors (`vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `top`, `sides`)—zero fragile integer vertex indices.\n- **Fast, Watertight Pure-Rust Kernel:** Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking & fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, `pipe`, `loft` (`segs` 8..128), helical `thread`, `sweep`, `text3d`, and `pattern_linear`/`pattern_radial`.\n- **Spatial Constraints, Feature Queries & Deterministic Craftsmanship Lint:** Relational placement (`| on(base)`, `| align(axis, min|center|max, val)`), BVH-accelerated 3D `clearance(a, b)`, 2D `section(part, z)` loop/area queries, deterministic `features(part)` geometric fact extraction (planes, bores/bosses, symmetry, `min`/`p01`/`med` wall thickness — cached lazily per part and available via `sculta inspect <mesh>` or MCP `inspect(part=...)`), Euler genus (`g`) diagnostics, and `sculta lint` / `--critique` / MCP `inspect({ lint: true })` (zero-ML-weight craftsmanship checks + pairwise assembly contact graph: `INTERSECTING`, `CONTACT`, `NEAR_GAP`, `DISJOINT`; emits 0 extra tokens on clean builds).\n- **Zero-GPU Rendering & Blueprints:** Built-in 4-view (`quad`) or single-view (`front|back|right|left|top|iso`) studio PNG renderer with branchless SSAO-lite + depth silhouettes + L1-streaming pure-Rust Deflate compression (`~20–75 KB` PNG in ~2.8 ms), plus dimensioned 1200×900 vector SVG technical blueprints (`sculta draw`).\n- **Geometry Import, Decimation & Export:** Pure-Rust `.glb` (glTF 2.0 Y-up geometry, node transforms, and PBR factors — see [what survives a `.glb` round trip](docs/reference/language-and-formats.md#what-survives-a-glb-import--export-round-trip)), `.obj`, and `.stl` importers (`load(\"item.glb\")`), topology-preserving QEM mesh decimation (`| decimate(0.5)`), native `.glb` (PBR factors + generated LSCM UVs via `unwrap()`), analytic B-Rep ISO 10303-21 `.step` AP214 (lifts `PLANE`, `CYLINDRICAL_SURFACE`, `CONICAL_SURFACE`, `SPHERICAL_SURFACE`, and `TOROIDAL_SURFACE` with exact `LINE`/`CIRCLE`/`ELLIPSE`/C¹ `B_SPLINE_CURVE` edges, verified against OpenCASCADE 8.0, with automatic watertight planar-facet fallback for deformed/imported meshes), `.3mf`, `.stl`, `.obj`, `.svg`, `.png`, and export-only `.blend` (via optional local Bl",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 1081,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 1081, gitleaks: 0, osv: 3; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "wrong-nebula/sculta",
+      "summary": "Sculta – компактный чисто‑Rust движок для 3D моделирования, предназначенный для AI‑агентов. Он заменяет headless Blender, предлагая CLI, WASM и MCP сервер с декларативным языком Sculta‑Pipe.",
+      "usefulness": "Подходит для разработчиков AI‑агентов, исследователей и инженеров, которым нужна быстрая и лёгкая генерация 3D моделей без графического интерфейса.",
+      "uniqueness": "В отличие от Blender, Sculta полностью написан на Rust, имеет размер в ~1.7 MB, обеспечивает 77‑89× более быструю работу, 3‑5× меньше токенов и 16‑36× экономит память, а также предоставляет декларативный язык и встроенный без‑GPU рендерер.",
+      "pros": [
+        "Небольшой размер и высокая скорость",
+        "Полностью на Rust, без зависимостей от C/C++",
+        "Декларативный язык Sculta‑Pipe",
+        "Поддержка WASM и MCP сервера"
+      ],
+      "cons": [
+        "Наличие одного high‑severity bandit‑уязвимости",
+        "Документация ограничена фрагментами README",
+        "Отсутствует подробная инструкция по настройке MCP"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "data-science",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.859
+  },
+  {
+    "raw": {
+      "full_name": "HKUDS/Game-Anything",
+      "html_url": "https://github.com/HKUDS/Game-Anything",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "stars": 4515,
+      "forks": 447,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-12-06T05:12:35Z",
+      "pushed_at": "2026-12-09T06:41:24Z",
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning",
+        "game-development",
+        "game-generation",
+        "llm",
+        "reinforcement-learning",
+        "rl-environment"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\nEnglish · [简体中文](README_zh.md)\n\n<img src=\"assets/readme/avatar.webp\" width=\"96\" height=\"96\" alt=\"Game-Anything logo\">\n\n<h1>Game-Anything: Play Games. Learn Anything</h1>\n\n<p><strong>Turn anything you want to learn into an interactive game—with AI.</strong></p>\n\n<p><strong>\"寓教于乐，玩中学，学中玩\"</strong></p>\n\n<p><a href=\"https://agx.cool/\"><img src=\"assets/readme/agx-mark.svg\" height=\"28\" align=\"absmiddle\" alt=\"AGX logo\"></a> <a href=\"https://agx.cool/\"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>\n\n<!-- BEGIN SITE BADGES -->\n\n[![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![CI workflow](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license]\n\n<!-- END SITE BADGES -->\n\n[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)\n\n[Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)\n\n</div>\n\n## Learn by Playing\n\n**Learn through play, and apply your knowledge in realistic interactive game environments.**\n\n- 🎮 **Learn through decisions:** Apply concepts directly instead of memorizing them.\n- ⚡ **Get immediate feedback:** See how each choice affects the outcome.\n- 🔁 **Improve through replay:** Experiment, adapt, and try different strategies.\n- 🧠 **No passive quizzes:** The knowledge is embedded in the rules of the game.\n\n<table>\n<tr>\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/sorter/store/play.gif\" width=\"100%\" alt=\"Big-O Warehouse gameplay\"><br>\n<b>Algorithms → Big-O Warehouse</b><br>\nChoose sorting methods and experience <strong>best-case, worst-case, and n log n complexity</strong> through real comparisons.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/harmony/store/play.gif\" width=\"100%\" alt=\"Street Band gameplay\"><br>\n<b>Music Theory → Street Band</b><br>\nChoose chords and discover how <strong>tonic, subdominant, and dominant functions</strong> shape a melody.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/objection/store/play.gif\" width=\"100%\" alt=\"Objection! gameplay\"><br>\n<b>Courtroom Evidence → Objection!</b><br>\nIdentify <strong>hearsay, leading questions, and relevance</strong> through courtroom play.\n</td>\n</tr>\n</table>\n\n## What You Can Learn with Game-Anything\n\nGame-Anything turns knowledge learning into interactive game challenges across:\n<table>\n<tr>\n<td>🤖 <strong>AI and Computer Science</strong></td>\n<td>🚆 <strong>Transport and Urban Planning</strong></td>\n<td>⚛️ <strong>Physics and Engineering</strong></td>\n<td>🧬 <strong>Life Science and Medicine</strong></td>\n<td>🧪 <strong>Chemistry and Materials Science</strong></td>\n</tr>\n<tr>\n<td>🌍 <strong>Earth Science and Environmental Studies</strong></td>\n<td>🧠 <strong>Social Science and Psychology</strong></td>\n<td>🗣️ <strong>Language and Linguistics</strong></td>\n<td>🎨 <strong>Design and Arts</strong></td>\n<td>💼 <strong>Business and Economics</strong></td>\n</tr>\n</table>\n\n## 📰 News\n\n- **2026-12-09** 🧩 **Mod downloads on GameHub, your last five results, and agents that see what they build** — GameHub offers always-on mods for five games you already own, each adding a real rule to everyday play in your own save. Every down",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 225,
+      "gitleaks_findings": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 225, gitleaks: 1; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "HKUDS/Game-Anything",
+      "summary": "Game‑Anything превращает любой предмет обучения в интерактивную игру, используя ИИ‑агентов и генерацию контента.",
+      "usefulness": "Он предназначен для образовательных платформ, преподавателей и разработчиков, которые хотят создавать игровые обучающие материалы без глубоких знаний в геймдеве.",
+      "uniqueness": "В отличие от обычных игровых фреймворков, проект автоматически генерирует игровые сценарии и задания, интегрируя LLM‑агентов и RL‑среду, что упрощает создание обучающих игр.",
+      "pros": [
+        "Многоязычная поддержка и открытая лицензия MIT",
+        "Автоматическая генерация контента с ИИ",
+        "Поддержка LLM и RL‑сред",
+        "Широкая совместимость с Node.js и Python"
+      ],
+      "cons": [
+        "Наличие одного high‑риск‑находки в bandit",
+        "Документация ограничена фрагментами README",
+        "Меньше примеров использования для начинающих"
+      ],
+      "audience": [
+        "edtech",
+        "game-development",
+        "ai-agents",
+        "cli",
+        "data-science"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.833
+  },
+  {
+    "raw": {
+      "full_name": "huladabang/luci-theme-maofan",
+      "html_url": "https://github.com/huladabang/luci-theme-maofan",
+      "description": "MaoFan（猫点饭）OpenWrt / ImmortalWrt 24.10+ 现代极简主题与家庭网络仪表盘",
+      "stars": 776,
+      "forks": 76,
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "created_at": "2026-12-02T13:34:33Z",
+      "pushed_at": "2026-12-06T16:49:18Z",
+      "topics": [],
+      "readme_excerpt": "# MaoFan（猫点饭 OpenWrt 主题与家庭网络仪表盘）\n\n专为 **OpenWrt / ImmortalWrt / iStoreOS（23.05 / 24.10 / 25.12+ ucode LuCI）** 打造的现代极简主题与家庭网络仪表盘。  \n设计目标：**克制、清晰、数据诚实、低闪存写入、全端自适应**，在不修改原有网络、防火墙、无线与加速配置的前提下，为 OpenWrt 带来接近商业旗舰路由器的日常管理体验。\n\n---\n\n## 界面预览\n\n### 极简随机壁纸登录页（全屏必应 1080P 风景 + 居中毛玻璃卡片）\n![MaoFan 登录页](docs/images/login.jpg)\n\n### 家庭网络仪表盘（浅色模式）\n![MaoFan 仪表盘浅色模式](docs/images/dashboard-light.jpg)\n\n### 家庭网络仪表盘（深色模式 + 桌面 68px 折叠图标栏）\n![MaoFan 仪表盘深色模式与折叠侧边栏](docs/images/dashboard-dark.jpg)\n\n### 实时连接数明细弹窗（按终端聚合、协议与状态筛选）\n![MaoFan 实时连接监控](docs/images/connections-modal.jpg)\n\n### 终端详情抽屉 & 原地静态 IP 分配 / 手机端适配\n| 终端详情 & 静态 IP 原地分配（自动联动指定网关） | 手机端自适应布局 |\n| :---: | :---: |\n| <img src=\"docs/images/drawer-static-ip.jpg\" alt=\"终端详情与静态IP分配\" width=\"580\"> | <img src=\"docs/images/mobile.jpg\" alt=\"手机端适配\" width=\"240\"> |\n\n---\n\n## 一键安装 / 升级（推荐）\n\n在路由器 SSH 中直接执行**一行命令**即可自动检测最新版、校验 SHA256、补齐缺失依赖、安装三件套并启用 MaoFan 主题（已安装旧版时自动无痛升级，**保留原有配置**）：\n\n### 方式一：国内加速一行安装（推荐国内直连环境）\n\n```sh\nsh -c \"$(curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh || wget -qO- https://ghfast.top/https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh)\"\n```\n\n### 方式二：GitHub 官方直连一行安装\n\n```sh\nsh -c \"$(curl -fsSL https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh || wget -qO- https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh)\"\n```\n\n### 常用参数\n\n```sh\n# 仅安装/升级，不自动切换当前主题\ncurl -fsSL https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh | sh -s -- --no-enable\n\n# 安装指定版本\ncurl -fsSL https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh | sh -s -- --version 1.2.0\n\n# 指定自定义 GitHub 镜像前缀\nMIRROR=\"https://ghfast.top/\" sh -c \"$(curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh)\"\n\n# 一键安全卸载（自动切回 Argon / Bootstrap，不改动任何网络配置）\ncurl -fsSL https://raw.githubusercontent.com/huladabang/luci-theme-maofan/main/install.sh | sh -s -- --uninstall\n```\n\n---\n\n## 系统兼容性\n\n| 固件 / 版本 | 包管理器 | 兼容状态 | 说明 |\n| --- | :---: | :---: | --- |\n| **OpenWrt 24.10** | `opkg` | 完全支持 | 推荐版本，原生 `opkg` 安装 |\n| **ImmortalWrt 24.10 / SNAPSHOT** | `opkg` | 完全支持 | 实机主力验证环境 |\n| **OpenWrt / ImmortalWrt 23.05** | `opkg` | 支持 | 需 ucode LuCI（23.05 默认已包含） |\n| **OpenWrt 25.12+ / Main** | `apk` | 兼容支持 | 一键脚本自动启用 `apk` 兼容安装与清单管理 |\n| **iStoreOS（基于 23.05 / 24.10）** | `opkg` | 支持 | 保留 iStore 侧栏入口与原生菜单 |\n| OpenWrt 21.02 / 22.03 / 旧版 Lua LEDE | `opkg` | 不支持 | 仅支持 ucode 模板引擎的现代 LuCI |\n\n> **零额外依赖开箱即用**：整套安装体积不足 0.5 MB。内置约 60 KB 纯 C 静态 `maofan-stun` 工具（全架构零库依赖，摆脱 `ucode-mod-socket` 冲突）；未安装 `nlbwmon` 时自动启用内核 `nf_conntrack_acct` 统计单设备实时速率与今日/近 7 天流量（已安装 `nlbwmon` 时自动优先使用并支持月度统计）。\n\n---\n\n## 手动安装与源码编译\n\n### 手动下载 `.ipk` 安装\n\n从 [Releases](https://github.com/huladabang/luci-theme-maofan/releases) 下载最新版本的三个架构无关安装包并上传至路由器 `/tmp/`：\n\n```sh\nopkg install /tmp/maofan-data_*.ipk /tmp/luci-app-maofan_*.ipk /tmp/luci-theme-maofan_*.ipk\nuci set luci.main.mediaurlbase='/luci-static/maofan'\nuci commit luci\n```\n\n> **升级提醒**：请直接执行 `opkg install` 升级，**不要**对 `luci-theme-maofan` 使用 `--force-reinstall`（会触发卸装脚本将默认主题重置回 Bootstrap）。\n\n### 集成到固件源码编译\n\n将本仓库 `packages/` 下的目录复制到 OpenWrt 源码树的 `package/maofan/`，在 `make menuconfig` 中勾选：\n\n```text\nCONFIG_PACKAGE_maofan-data=y\nCONFIG_PACKAGE_maofan-stun=y\nCONFIG_PACKAGE_luci-app-maofan=y\nCONFIG_PACKAGE_luci-theme-maofan=y\nCONFIG_PACKAGE_nlbwmon=y\n```\n\n### 本地打包与测试\n\n```sh\npython3 scripts/build-ipk.py\npython3 scripts/check-js.py\nnode --test tests/core.test.mjs\npython3 tests/check_packages.py\n```\n\n---\n\n## 核心特性一览\n\n- **极简主题外壳（`luci-theme-maofan`）**\n  - **默认跟随系统深浅色** + 极简双按钮手动切换（切回与系统同侧自动恢复跟随系统）；支持**桌面 68px 极简图标栏折叠**，全面统一 LuCI 原生二级页面（胶囊标签页、圆角卡片、无竖线表格、iOS 风格滑动开关与移动端响应式堆叠）。\n  - 全屏随机壁纸 + 居中毛玻璃登录页：本地自定义目录 → 内存缓存官方必应每日 1080P 风景池 → 4 套内置零体积流体渐变兜底，断网秒开不白屏。\n  - 纯矢量字标与猫咪角标，自动读取系统发行版名称，也支持 UCI 自定义 `brand_title`。\n\n- **家庭网络仪表盘（`luci-app-maofan`）**\n  - **实时 KPI**：下载（暖橙）/ 上传（青蓝）实时速率、连接数进度条（点击打开**实时连接明细弹窗**，支持按设备聚合筛选、协议/状态过滤与搜索）、**RFC 5780 双 Socket 精准 STUN NAT 探测**",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 3,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 3, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "huladabang/luci-theme-maofan",
+      "summary": "MaoFan – современный минималистичный OpenWrt/ImmortalWrt/ iStoreOS LuCI‑тема с домашним сетевым дашбордом.",
+      "usefulness": "Подходит для пользователей роутеров OpenWrt, желающих получить интерфейс, похожий на коммерческие маршрутизаторы, без изменения сетевых настроек.",
+      "uniqueness": "Встроенный дашборд, адаптивный дизайн, минимальный расход флеш‑памяти, авто‑обновление и безопасная деинсталляция в одной строке.",
+      "pros": [
+        "Качественная документация и скриншоты",
+        "Автоматический скрипт установки/обновления",
+        "Многоцветные режимы (светлый/тёмный)",
+        "Низкая нагрузка на флеш"
+      ],
+      "cons": [
+        "Ограничено только LuCI‑тематикой",
+        "Нет поддержки других ОС помимо OpenWrt/ImmortalWrt/iStoreOS",
+        "Требует ручного обновления при смене версии OpenWrt"
+      ],
+      "audience": [
+        "frontend",
+        "cli",
+        "devops"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.793
+  },
+  {
+    "raw": {
+      "full_name": "VRonGitHub/RustCord",
+      "html_url": "https://github.com/VRonGitHub/RustCord",
+      "description": "Lightweight native Discord client for Windows, Linux and macOS, written in Rust. No Electron, no browser engine.",
+      "stars": 756,
+      "forks": 93,
+      "language": "Rust",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-02T18:00:25Z",
+      "pushed_at": "2026-12-09T00:57:43Z",
+      "topics": [
+        "desktop-app",
+        "discord",
+        "discord-client",
+        "egui",
+        "electron-alternative",
+        "lightweight",
+        "linux",
+        "macos",
+        "native-app",
+        "rust",
+        "windows"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n<img src=\"apps/rustcord/assets/rustcord.svg\" width=\"128\" alt=\"RustCord logo\">\n\n# RustCord\n\n**A lightweight, native Discord client for Windows, Linux and macOS, written in Rust.**<br>\nNo Electron, no browser engine: one small program that looks and feels like Discord.\n\n<a href=\"#downloads\">📦 Downloads</a> •\n<a href=\"#highlights\">⚡ Highlights</a> •\n<a href=\"#showcase\">✨ Showcase</a> •\n<a href=\"#benchmarks\">📊 Benchmarks</a> •\n<a href=\"#quick-start\">🛠️ Quick Start</a> •\n<a href=\"#features\">📋 Features</a> •\n<a href=\"#rencord\">🧩 Rencord</a> •\n<a href=\"#architecture\">🏗️ Architecture</a> •\n<a href=\"#faq\">❓ FAQ</a>\n\n[![Release](https://img.shields.io/github/v/release/VRonGitHub/RustCord?label=release&color=5865F2)](https://github.com/VRonGitHub/RustCord/releases)\n[![Downloads](https://img.shields.io/github/downloads/VRonGitHub/RustCord/total?color=3ba55c)](https://github.com/VRonGitHub/RustCord/releases)\n[![Stars](https://img.shields.io/github/stars/VRonGitHub/RustCord?color=f0b232)](https://github.com/VRonGitHub/RustCord/stargazers)\n![Rust](https://img.shields.io/badge/rust-1.92%2B-dea584?logo=rust)\n![UI](https://img.shields.io/badge/ui-egui%20%2F%20OpenGL-e67e22)\n![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20(experimental)-0078d6)\n[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-ed4245)](LICENSE)\n\n<img src=\"docs/screenshots/chat.png\" width=\"900\" alt=\"RustCord showing a server's chat, channel list and member list\">\n\n</div>\n\n> [!WARNING]\n> RustCord is unofficial and not made or endorsed by Discord. Third-party clients are against\n> Discord's Terms of Service and could get your account flagged. Use it at your own risk.\n\n<a id=\"downloads\"></a>\n## 📦 Downloads\n\nEverything is on the [Releases](https://github.com/VRonGitHub/RustCord/releases) page.\n\n**Windows:** run **`RustCordSetup-<version>.exe`**. Windows 10 (1903 or newer) or Windows 11; no\nadministrator rights needed.\n\n- The installer isn't code-signed, so SmartScreen may warn the first time: **More info → Run anyway**.\n- Check your download against its `.sha256` file with\n  `(Get-FileHash -Algorithm SHA256 .\\RustCordSetup-<version>.exe).Hash`.\n- Updating is running a newer installer: your settings and login stay.\n\n**Linux (experimental):** download **`RustCord-<version>-linux-x86_64.tar.gz`**, unpack it and run\n`./install.sh` (for your account only, no root). It adds RustCord to your app menu;\n`./install.sh --uninstall` removes it again.\n\n- Needs a 64-bit distribution from 2022 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+, Arch…)\n  with WebKitGTK 4.1 for the login page: `sudo apt install libwebkit2gtk-4.1-0` on Ubuntu/Debian,\n  `sudo dnf install webkit2gtk4.1` on Fedora, `sudo pacman -S webkit2gtk-4.1` on Arch.\n- Your login is kept in your desktop's keyring (GNOME Keyring or KDE Wallet). Some desktops,\n  such as Lubuntu's, don't run one: `install.sh` says so, and without one RustCord asks you to\n  log in at every start. `sudo apt install gnome-keyring libpam-gnome-keyring` and logging out\n  and back in fixes that on Ubuntu/Debian.\n- Chat, voice calls and everything else work; Go Live screen sharing and the camera are\n  Windows-only for now. On a Wayland desktop RustCord runs through XWayland.\n- RustCord has a notification-area icon, and closing the window leaves it running there, as\n  Discord does (turn that off in System → General → Minimize RustCord to System Tray). KDE, XFCE\n  and Cinnamon show the icon out of the box; on GNOME, install the AppIndicator extension first.\n- New on Linux, so please [report problems](https://github.com/VRonGitHub/RustCord/issues).\n  Check your download with `sha256sum -c RustCord-<version>-linux-x86_64.tar.gz.sha256`.\n\n**macOS (experimental):** download **`RustCord-<version>-macos-universal.dmg`**, open it and drag\nRustCord into Applications. One app for Apple Silicon and Intel Macs, macOS 11 or newer.\n\n- It isn't notarized by Apple, so macOS blocks the first sta",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 2,
+      "critical_count": 0,
+      "high_count": 2,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 2, osv: 23; critical=0, high=2"
+    },
+    "analysis": {
+      "full_name": "VRonGitHub/RustCord",
+      "summary": "RustCord – легковесный нативный клиент Discord, написанный на Rust, без Electron и браузерного движка.",
+      "usefulness": "Подходит для пользователей, ищущих быстрый и компактный клиент Discord на Windows, Linux и macOS, без лишних зависимостей.",
+      "uniqueness": "Использует Rust и egui для UI, обеспечивает низкий размер и высокую производительность, в отличие от большинства Electron‑клиентов.",
+      "pros": [
+        "Нативный, без Electron",
+        "Небольшой размер и быстрая работа",
+        "Поддержка всех основных платформ",
+        "Активная документация и релизы"
+      ],
+      "cons": [
+        "Отсутствует лицензия (NOASSERTION)",
+        "Небольшие уязвимости (2 high)",
+        "Документация ограничена фрагментами"
+      ],
+      "audience": [
+        "desktop-app",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.793
+  },
+  {
+    "raw": {
+      "full_name": "nvdriver/nvdriver-windows",
+      "html_url": "https://github.com/nvdriver/nvdriver-windows",
+      "description": "The Official Unofficial NVIDIA Windows Driver — 100% Rust, clean-room, open-source driver for CUDA, Desktop & Gaming built on nvdriver",
+      "stars": 1052,
+      "forks": 54,
+      "language": "Rust",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-03T00:52:13Z",
+      "pushed_at": "2026-12-09T09:04:58Z",
+      "topics": [
+        "driver",
+        "gpu",
+        "no-std",
+        "nvdriver",
+        "open-source",
+        "rust",
+        "wddm",
+        "windows"
+      ],
+      "readme_excerpt": "# nvdriver-windows — The Official Unofficial NVIDIA Windows Driver\n\n<p align=\"center\">\n  <a href=\"https://github.com/nvdriver/nvdriver-windows/releases/download/v0.2.0/nvdriver-windows-v0.2.0-win64.msi\">\n    <img src=\"https://img.shields.io/badge/Download_Windows_Installer-v0.2.0_(.msi)-76B900?style=for-the-badge&logo=windows&logoColor=white\" alt=\"Download Windows Installer (.msi)\" />\n  </a>\n  <a href=\"https://github.com/nvdriver/nvdriver-windows/releases/tag/v0.2.0\">\n    <img src=\"https://img.shields.io/badge/GitHub_Release-v0.2.0_Alpha-blue?style=for-the-badge&logo=github\" alt=\"GitHub Release v0.2.0\" />\n  </a>\n  <a href=\"https://github.com/nvdriver/nvdriver-windows/releases/download/v0.2.0/nvdriver-windows-v0.2.0-win64.zip\">\n    <img src=\"https://img.shields.io/badge/Portable_Zip-v0.2.0_(.zip)-555555?style=for-the-badge\" alt=\"Download Portable Zip\" />\n  </a>\n</p>\n\n> **Direct Download (64-bit Windows 10 / 11):** **[`nvdriver-windows-v0.2.0-win64.msi`](https://github.com/nvdriver/nvdriver-windows/releases/download/v0.2.0/nvdriver-windows-v0.2.0-win64.msi)** · [All Release Assets & SHA-256 Checksums](https://github.com/nvdriver/nvdriver-windows/releases/tag/v0.2.0) · [Quick Install & Rollback Guide](#quick-install)\n\n<img width=\"1376\" height=\"768\" alt=\"nvdriver-windows - The Official Unofficial NVIDIA Windows Driver\" src=\"assets/hero.jpg\" />\n\n> **Platform:** This is the **Windows** driver repository. For Linux, see **[`nvdriver/nvdriver`](https://github.com/nvdriver/nvdriver)**.\n\n**A 100% Rust (`#![no_std]`), clean-room, open-source NVIDIA WDDM 3.3 kernel-mode driver (`nvdriver_wddm.sys`) for Windows — built on the architecture and hardware research of [`nvdriver/nvdriver`](https://github.com/nvdriver/nvdriver).**\n\n> **Project Status: Alpha Release ([`v0.2.0`](https://github.com/nvdriver/nvdriver-windows/releases/tag/v0.2.0) · WDDM 3.3 `20.0.16.2171`) — Installable (`.msi`) & Live-Verified on RTX 5090**\n> `nvdriver_wddm.sys` is **installable today** via our standard Windows Installer (**`.msi`**) or PowerShell installer ([`tools/install_driver.ps1`](tools/install_driver.ps1)) and is **live-verified on an NVIDIA GeForce RTX 5090 (`GB202`)** running CUDA 13.5 (`llama.cpp`), ONNX Runtime CUDA/cuDNN 9, DirectML/Windows ML (D3D12), Vulkan 1.4, OpenGL 4.6, hardware NVDEC (H.264/HEVC/AV1), **unlocked concurrent NVENC (10/10 sessions)**, and full `nvidia-smi` telemetry (`0 ERR!`).\n>\n> **Honest alpha caveats:** Full 3D gaming (D3D12 depth/stencil `ZCull`), bare-metal HDMI/DP monitor scanout, and non-`GB202` live Windows silicon bring-up are still in active development — see [Known Limitations](#known-limitations) below.\n\n---\n\n## Quick Install\n\n### Option A — Windows Installer (`.msi`) (Recommended · No WDK Required)\n\n1. Enable Windows Test-Signing (required for pre-WHQL alpha builds; requires Secure Boot disabled in UEFI) and reboot once:\n   ```powershell\n   bcdedit /set testsigning on\n   ```\n2. Download and double-click **`nvdriver-windows-v0.2.0-win64.msi`** from [GitHub Releases](https://github.com/nvdriver/nvdriver-windows/releases).\n   The Windows Installer wizard trusts `nvdriver_wddm_test.cer`, installs `nvdriver_wddm.inf` via `pnputil`, wires your local Windows DriverStore NVIDIA UMD paths (without redistributing any proprietary binaries), and registers in **Windows Settings → Apps**.\n\nTo roll back cleanly to the stock NVIDIA driver at any time, simply uninstall **`nvdriver-windows`** from **Windows Settings → Apps** (or run `msiexec /x nvdriver-windows-v0.2.0-win64.msi`).\n\n### Option B — Portable Zip & PowerShell Installer\n\n1. Download and extract **`nvdriver-windows-v0.2.0-win64.zip`** from [GitHub Releases](https://github.com/nvdriver/nvdriver-windows/releases).\n2. Open **PowerShell as Administrator** in the extracted folder and run:\n   ```powershell\n   .\\install_driver.ps1\n   ```\n   To roll back: `.\\install_driver.ps1 -Uninstall`\n\n### Option C — Build & Install from Source\n\nRequires Rust (`x86_64-pc-windows-msvc`), LLVM/LLD, ",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 3,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 3, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "nvdriver/nvdriver-windows",
+      "summary": "Небольшой драйвер NVIDIA для Windows, написанный полностью на Rust и использующий WDDM 3.3. Он обеспечивает поддержку CUDA, десктопных и игровых приложений через чистую реализацию ядра.",
+      "usefulness": "Подходит для разработчиков и энтузиастов, желающих использовать драйвер NVIDIA на Windows без проприетарных компонентов, а также для тех, кто хочет экспериментировать с Rust‑драйверами.",
+      "uniqueness": "Первый полностью открытый драйвер NVIDIA для Windows, написанный на Rust и без использования std, что делает его уникальным в экосистеме драйверов.",
+      "pros": [
+        "100% Rust, no_std",
+        "Открытый исходный код",
+        "Поддержка WDDM 3.3",
+        "Подтверждена работа на RTX 5090"
+      ],
+      "cons": [
+        "Alpha‑версия, может содержать ошибки",
+        "Ограниченная документация (только README)",
+        "Мало внешних зависимостей"
+      ],
+      "audience": [
+        "devops",
+        "cli",
+        "security",
+        "data-science"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.701
+  },
+  {
+    "raw": {
+      "full_name": "aporiafox/AI-Xue",
+      "html_url": "https://github.com/aporiafox/AI-Xue",
+      "description": "Foundations of AI (《AI学》/ AI-Xue) — Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1–2 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.",
+      "stars": 772,
+      "forks": 91,
+      "language": "Typst",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-04T04:57:01Z",
+      "pushed_at": "2026-12-09T06:54:40Z",
+      "topics": [
+        "ai",
+        "chinese",
+        "education",
+        "high-school",
+        "llm",
+        "textbook",
+        "typst"
+      ],
+      "readme_excerpt": "# 《AI学》—— 面向高中生与零基础读者的人工智能通识读本（中英双语）\n\n<p align=\"center\">\n  <strong>简体中文</strong> · <a href=\"README_EN.md\">English</a> · <a href=\"https://aporiafox.github.io/AI-Xue/\">在线试读与互动数学实验站</a> · <a href=\"https://github.com/aporiafox/AI-Xue/releases/latest\">下载高清 PDF (v1.1.0)</a> · <a href=\"https://github.com/aporiafox/AI-Xue/discussions\">读者讨论区</a>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/github/stars/aporiafox/AI-Xue?style=flat-square&color=8C5E22&label=Stars\" alt=\"GitHub Stars\" />\n  <img src=\"https://img.shields.io/github/downloads/aporiafox/AI-Xue/total?style=flat-square&color=2C6485&label=PDF%20Downloads\" alt=\"PDF Downloads\" />\n  <img src=\"https://img.shields.io/badge/Version-v1.1.0-8C5E22?style=flat-square\" alt=\"Version v1.1.0\" />\n  <img src=\"https://img.shields.io/badge/English%20Edition-Foundations%20of%20AI%20(Vol%202%2C%2071p)-2C6485?style=flat-square\" alt=\"Foundations of AI Vol 2 EN\" />\n  <img src=\"https://img.shields.io/badge/Content%20License-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square\" alt=\"CC BY-NC-SA 4.0\" />\n  <img src=\"https://img.shields.io/badge/Template%20License-MIT-5B6B7A?style=flat-square\" alt=\"MIT License\" />\n  <img src=\"https://img.shields.io/badge/Built%20with-Typst-239DAD?style=flat-square\" alt=\"Built with Typst\" />\n</p>\n\n<p align=\"center\">\n  <img src=\"assets/preview/cover_showcase.jpg\" width=\"92%\" alt=\"《AI学》上下册封面\" />\n</p>\n\n> **作者 / 人类统筹主编**：高健坤 ([@aporiafox](https://github.com/aporiafox))  \n> **官方开源仓库**：https://github.com/aporiafox/AI-Xue  \n> **版次定位**：通识读本（2026 年 12 月 v1.1.0，新增独立英文下册《Foundations of AI》）  \n> **分册授权**：教材图文内容遵循 **[CC BY-NC-SA 4.0](LICENSE)**（免费下载、课堂打印与非商改编）；排版模板与绘图脚本遵循 **[MIT License](LICENSE-MIT)** 开源\n\n---\n\n## 一、全套定位与结构总览\n\n《AI学》面向高中生及零基础好奇读者，采用经典高中教材体例，以“故事漫画破冰 × 高中初等数学落地 × 人机协作实战”的方式，把当代人工智能（Transformer、注意力与 KV Cache、混合专家、长上下文、开放权重、多模态音画生成、智能体沙箱、偏好对齐、推理扩展律与人工智能法治伦理）讲清、算透。\n\n| 分册 | 页数 | 核心定位 | 章节概览 |\n|---|---|---|---|\n| **必修 第一册（上册）** | **97 页** | 主流模型谱系、交互机制与人机协作实践（琥珀金主题） | 第 1 章 Transformer 与模型生态 · 第 2 章 驯化与文风 · 第 3 章 混合专家与深度思考 · 第 4 章 长上下文与注意衰减 · 第 5 章 开放权重与分词税 · 第 6 章 原生多模态 · 第 7 章 智能体与权限闸门 · 第 8 章 幻觉核查与著作权 |\n| **必修 第二册（下册）** | **81 页** | 用高中向量、概率与不等式算清 AI 的硬边界（理智蓝主题） | 第 1 章 词表折叠与余弦向量 · 第 2 章 因果注意力与 MLA 压缩 · 第 3 章 Softmax 采样与温度 · 第 4 章 缩放幂律与算力屋顶 · 第 5 章 偏好对齐与迎合相图 · 第 6 章 推理扩展律与群智表决 · 第 7 章 空间编码与音画联合 DiT · 第 8 章 安全网关、统计水印与净省时边界 |\n| **Foundations of AI · Vol. 2** | **71 页** | **独立英文数理版**（无需先读上册，26 张全英重绘技术图） | 完整对应下册 8 章 20 条定量边界（11 条微定理 + 9 条工程判据）、探究实验与分层习题解答，面向英文 STEM 与开源读者独立成册 |\n\n- 中文全套共计 **89 幅编号图表**（含 **31 张** 逐节拆单高清原理图、写实硬件与生成对照实证图、以及 1+12 席群像长卷专页），采用独立通栏与左右半栏错落排版；英文下册《Foundations of AI》另附 **26 张全英重绘技术图**。\n- 三册成品均为 **300 DPI 高保真印刷级 PDF**（英文下册 `5.19 MB` / 中文下册 `5.85 MB` / 中文上册 `10.73 MB`），兼顾矢量公式无损与轻量传输。\n\n---\n\n## 内页精选预览\n\n**必修 第一册（上册）**：技术谱系、1+12 模型生态长卷、五家对话风格指纹与角色图鉴\n\n<p align=\"center\">\n  <img src=\"assets/preview/vol1_spreads.jpg\" width=\"92%\" alt=\"《AI学》必修第一册内页精选\" />\n</p>\n\n**必修 第二册（下册）**：只用高中向量、概率与不等式，定量推导 20 条硬核微定理与工程判据\n\n<p align=\"center\">\n  <img src=\"assets/preview/vol2_spreads.jpg\" width=\"92%\" alt=\"《AI学》必修第二册内页精选\" />\n</p>\n\n**英文独立版《Foundations of AI · Volume 2》（71 页）**：全英重构排版与 26 张英文原理图，无需前置阅读上册\n\n<p align=\"center\">\n  <img src=\"assets/preview/vol2_en_spreads.jpg\" width=\"92%\" alt=\"Foundations of AI Volume 2 English Edition Sample Pages\" />\n</p>\n\n---\n\n## 二、获取成品 PDF（全文免费开放获取 · CC BY-NC-SA 4.0）\n\n👉 **推荐一键下载**：请前往本仓库右侧 **[Releases v1.1.0](https://github.com/aporiafox/AI-Xue/releases/latest)** 直接获取最新打包的三册高清 PDF（Release 资产文件名与本地编译输出对照如下）：\n- `Foundations-of-AI-Vol2-EN.pdf`（5.19 MB，71 页 · 独立英文数理版 *Foundations of AI*；本地源码编译输出 `output/AI-Xue-Vol2-EN.pdf`）\n- `AI-Xue-Vol1.pdf`（10.73 MB，97 页 · 中文必修第一册；本地编译输出 `output/AI学_必修第一册_上册.pdf`）\n- `AI-Xue-Vol2.pdf`（5.85 MB，81 页 · 中文必修第二册；本地编译输出 `output/AI学_必修第二册_下册.pdf`）\n\n🇨🇳 **国内读者网盘镜像（免梯子）**：[夸克网盘直达](https://pan.quark.cn/s/c52d03f90651) ｜ [百度网盘直达](https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026)（提取码：`2026`）\n\n---\n\n## 三、本地从源码复现编译\n\n### 环境依赖\n- **Python 3.10+**\n- `typst` Python 包（`pip install typst matplotlib pillow numpy`）\n- 字体：Windows / 常见中",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 25,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 25, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "aporiafox/AI-Xue",
+      "summary": "AI-Xue – бесплатный учебник по искусственному интеллекту для старшеклассников, написанный на Typst с интерактивными лабораториями. Включает два тома: английский Vol. 2 (71 страницы) и китайский Vol. 1–2 (178 страниц).",
+      "usefulness": "Подходит для учителей, студентов и любителей, желающих быстро освоить основы AI и LLM, а также для тех, кто хочет практиковать математические задачи в контексте AI.",
+      "uniqueness": "Объединяет традиционный школьный формат с современными темами AI, предоставляет интерактивные лаборатории и двуязычный контент, а также открытый исходный код шаблонов и скриптов.",
+      "pros": [
+        "Доступный и бесплатный материал",
+        "Двухъязычный (китай/английский)",
+        "Интерактивные лаборатории",
+        "Открытый исходный код шаблонов"
+      ],
+      "cons": [
+        "Отсутствует подробная документация по использованию шаблонов",
+        "Нет тестов или CI",
+        "Лицензия на контент CC BY‑NC‑SA 4.0 ограничивает коммерческое использование"
+      ],
+      "audience": [
+        "education",
+        "data-science",
+        "cli"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.694
+  },
+  {
+    "raw": {
+      "full_name": "sai2fast/zword",
+      "html_url": "https://github.com/sai2fast/zword",
+      "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+      "stars": 1769,
+      "forks": 212,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "created_at": "2026-12-07T06:58:03Z",
+      "pushed_at": "2026-12-09T13:52:53Z",
+      "topics": [],
+      "readme_excerpt": "<p align=\"center\">\n  <img src=\"docs/assets/zword-banner.png\" alt=\"Zword\" width=\"560\">\n</p>\n\n<p align=\"center\">\n  <strong>The reverse engineering engine built for AI agents.</strong><br>\n  Decompile whole binaries in seconds. Every answer is backed by the original bytes.\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: Apache 2.0\" src=\"https://img.shields.io/badge/license-Apache%202.0-blue\"></a>\n  <img alt=\"Written in Rust\" src=\"https://img.shields.io/badge/written%20in-Rust-orange\">\n  <img alt=\"MCP server\" src=\"https://img.shields.io/badge/MCP-native-black\">\n  <img alt=\"Platforms\" src=\"https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey\">\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\">Quick start</a> ·\n  <a href=\"#use-it-from-your-agent\">Agents</a> ·\n  <a href=\"#use-it-from-the-terminal\">Terminal</a> ·\n  <a href=\"#what-it-reads\">Formats</a> ·\n  <a href=\"#benchmarks\">Benchmarks</a> ·\n  <a href=\"#documentation\">Docs</a>\n</p>\n\n---\n\nZword reads executables, libraries, firmware and app packages. It finds their functions, follows every reference and decompiles machine code to clean, typed C. Point your agent at a binary and ask what it does. You get the function, its callers, its pseudocode and the evidence behind each answer, all in one call.\n\nIt ships as two binaries with no runtime to install: `zword` for the terminal and scripts, and `zword-mcp`, an MCP server that many agents can share at once.\n\n## Why Zword\n\n**⚡ Whole-binary speed.** Zword decompiles every function in a 12,000-function binary in under 7 seconds. Across five real-world binaries it turned 34,063 functions into pseudocode in 18 seconds, and not one failed.\n\n**🧠 Built for agents from day one.** MCP is native here, not bolted on. Agents get one-call tools for find, decompile, callers, strings and diffs. Answers are compact and come back in pages, so even huge functions fit a model's context. Many agents can share one server, and an interrupted sweep picks up where it stopped.\n\n**🔍 Answers you can trust.** Every answer says what was read directly from the file and what was inferred. Each function carries an explicit `complete` or `partial` status, and pseudocode cites the original instructions. On every gate run, more than 300 decompiled functions are recompiled and executed against the original binaries.\n\n**📖 Pseudocode people actually read.** Measured function by function against Ghidra 12.2, Zword's output wins **53 to 33**, with 18 ties. It has 35% fewer `goto`s, 78% fewer unknown values and no `DAT_` placeholder names. It names imports, strings and globals, prints recovered struct definitions, and infers `void` returns.\n\n**📦 Goes where the code lives.** Zword works inside IPSWs, kernelcaches, dyld shared caches, APKs, IPAs, disk images and console packages. It keeps each piece's original coordinates, so every answer points back to the exact bytes.\n\n**🦀 One Rust binary.** No JVM, no Python and no project setup. Run it on Linux, macOS or Windows, on a laptop, in CI or in a container.\n\n## Benchmarks\n\n<p align=\"center\">\n  <img src=\"docs/assets/zword-vs-ghidra.png\" alt=\"Zword vs Borer 0.3 vs Ghidra 12.2, decompiling every function in eight binaries: Zword is 39 times faster than Ghidra and 5.4 times faster than Borer, with 41 times less memory than Ghidra and 4.9 times less than Borer\" width=\"900\">\n</p>\n\nThe task was to analyse each binary and decompile every function in it. Across eight real binaries, Zword finished all of them in **61 seconds**. Ghidra 12.2, in its fastest headless configuration, took **39 minutes**. Zword never needed more than 57 MB of memory; Ghidra peaked at 2.9 GB. Both ran on the same machine, sandboxed and pinned to one CPU core. The full table is in [benchmarks/results/ghidra-compare-3](benchmarks/results/ghidra-compare-3/summary.md); those runs used the November 2026 build `3a7c67b8`, and measurements of the 0.2 releases are in progress.\n\nThe other open-source decompilers are slower still",
+      "archived": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 1819,
+      "gitleaks_findings": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 1819, gitleaks: 1, osv: 4; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "sai2fast/zword",
+      "summary": "Zword – движок обратного инжиниринга, написанный на Rust, который быстро декомпилирует целые бинарные файлы в чистый типизированный C.",
+      "usefulness": "Подходит для исследователей безопасности, разработчиков AI‑агентов и специалистов по реверс‑инжинирингу, которым нужен быстрый доступ к коду и его анализу без ручной работы.",
+      "uniqueness": "В отличие от традиционных дизассемблеров, Zword сразу предоставляет псевдокод, ссылки и доказательства, а также встроенный MCP‑сервер для совместного использования между агентами.",
+      "pros": [
+        "Быстрая декомпиляция целых бинарных файлов",
+        "Поддержка MCP для многопользовательского доступа",
+        "Нативный Rust‑код без зависимостей",
+        "Подробные доказательства в ответах"
+      ],
+      "cons": [
+        "Наличие одной высокой уязвимости в отчёте безопасности",
+        "Отсутствие явных тем и ограниченная документация в README",
+        "Малый набор примеров использования"
+      ],
+      "audience": [
+        "backend",
+        "security",
+        "cli",
+        "devops"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.612
+  }
+]
