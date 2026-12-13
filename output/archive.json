@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-09T20:15:54+00:00",
-  "count": 149,
+  "updated_at": "2026-12-13T21:05:20+00:00",
+  "count": 159,
   "repos": {
+    "51bodila/all-uncensored-ai": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.94,
+      "html_url": "https://github.com/51bodila/all-uncensored-ai"
+    },
     "Ansub/tv-detox": {
       "releases": [
         "2026-10-24"
@@ -344,6 +353,15 @@
       "score": 4.133,
       "html_url": "https://github.com/Reukix/Reloc"
     },
+    "RitOnchain/awesome-free-ai-apis": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.922,
+      "html_url": "https://github.com/RitOnchain/awesome-free-ai-apis"
+    },
     "Robbyant/lingbot-map-v2": {
       "releases": [
         "2026-12-02"
@@ -353,6 +371,15 @@
       "score": 3.889,
       "html_url": "https://github.com/Robbyant/lingbot-map-v2"
     },
+    "Rover1218/PixelPerch": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.895,
+      "html_url": "https://github.com/Rover1218/PixelPerch"
+    },
     "Sandflow-ai/sand3d": {
       "releases": [
         "2026-11-09"
@@ -361,6 +388,15 @@
       "last": "2026-11-09",
       "score": 3.81,
       "html_url": "https://github.com/Sandflow-ai/sand3d"
+    },
+    "ShintoKosei/Opusetta": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.895,
+      "html_url": "https://github.com/ShintoKosei/Opusetta"
     },
     "SirBonney/scrcpy-mirror-control": {
       "releases": [
@@ -505,6 +541,15 @@
       "last": "2026-10-29",
       "score": 3.921,
       "html_url": "https://github.com/anhao/ai-pose-gallery-zh"
+    },
+    "anomalyco/blood": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.909,
+      "html_url": "https://github.com/anomalyco/blood"
     },
     "anonnerdfrenzy/survival-llm": {
       "releases": [
@@ -712,6 +757,15 @@
       "last": "2026-12-02",
       "score": 3.89,
       "html_url": "https://github.com/erkamyaman/rea-games"
+    },
+    "erkamyaman/sleepytoken": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.904,
+      "html_url": "https://github.com/erkamyaman/sleepytoken"
     },
     "flint63-code/gitdesk-windows": {
       "releases": [
@@ -947,6 +1001,15 @@
       "score": 3.887,
       "html_url": "https://github.com/mankidev/antialgorithm"
     },
+    "maobao-ai/banana3-25d-parallax": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.902,
+      "html_url": "https://github.com/maobao-ai/banana3-25d-parallax"
+    },
     "meshy-dev/ThreeRT": {
       "releases": [
         "2026-11-17"
@@ -1081,6 +1144,15 @@
       "last": "2026-10-24",
       "score": 3.231,
       "html_url": "https://github.com/pengchujin/aerial-tv"
+    },
+    "petergpt/cpp-3d-styles": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.904,
+      "html_url": "https://github.com/petergpt/cpp-3d-styles"
     },
     "physicsdolphin/nv-uefi-unlocker": {
       "releases": [
@@ -1253,6 +1325,15 @@
       "score": 3.918,
       "html_url": "https://github.com/t3dotgg/tstack"
     },
+    "tiann/iDroid": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.953,
+      "html_url": "https://github.com/tiann/iDroid"
+    },
     "torrentplayer/torrentplayer": {
       "releases": [
         "2026-10-24"
@@ -1279,6 +1360,15 @@
       "last": "2026-11-09",
       "score": 3.705,
       "html_url": "https://github.com/voyager-so/vork"
+    },
+    "warpdotdev/open-factory-spec": {
+      "releases": [
+        "2026-12-13"
+      ],
+      "times": 1,
+      "last": "2026-12-13",
+      "score": 3.905,
+      "html_url": "https://github.com/warpdotdev/open-factory-spec"
     },
     "wesbos/3d-model-anything": {
       "releases": [
