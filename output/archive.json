@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-13T21:05:20+00:00",
-  "count": 159,
+  "updated_at": "2026-12-17T12:38:19+00:00",
+  "count": 169,
   "repos": {
+    "11charts/11charts-app": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.796,
+      "html_url": "https://github.com/11charts/11charts-app"
+    },
     "51bodila/all-uncensored-ai": {
       "releases": [
         "2026-12-13"
@@ -10,6 +19,15 @@
       "last": "2026-12-13",
       "score": 3.94,
       "html_url": "https://github.com/51bodila/all-uncensored-ai"
+    },
+    "ACE-Music/ACE-Music-V1-Flash": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.628,
+      "html_url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
     },
     "Ansub/tv-detox": {
       "releases": [
@@ -587,6 +605,15 @@
       "score": 3.685,
       "html_url": "https://github.com/assetnote/php2shell-scanner"
     },
+    "azakhary/humanoit": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.205,
+      "html_url": "https://github.com/azakhary/humanoit"
+    },
     "baidu/Unlimited-SVG": {
       "releases": [
         "2026-12-02"
@@ -613,6 +640,15 @@
       "last": "2026-11-05",
       "score": 3.913,
       "html_url": "https://github.com/caru-ini/stack-diagram"
+    },
+    "cayden970207/nb3-pixel-character-craft": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.9,
+      "html_url": "https://github.com/cayden970207/nb3-pixel-character-craft"
     },
     "chuanqisun/spaceship": {
       "releases": [
@@ -821,6 +857,15 @@
       "score": 3.703,
       "html_url": "https://github.com/haydenschmitty/floorplan"
     },
+    "hejingzhouai/geminidock": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.897,
+      "html_url": "https://github.com/hejingzhouai/geminidock"
+    },
     "hembramneeraj3-create/aida-64-extreme": {
       "releases": [
         "2026-11-13"
@@ -847,6 +892,15 @@
       "last": "2026-11-29",
       "score": 3.911,
       "html_url": "https://github.com/hollow-445/windows-keyboard-manager"
+    },
+    "huami1314/Facet": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.904,
+      "html_url": "https://github.com/huami1314/Facet"
     },
     "huladabang/luci-theme-maofan": {
       "releases": [
@@ -982,6 +1036,15 @@
       "last": "2026-11-09",
       "score": 3.907,
       "html_url": "https://github.com/livliv-dev/player"
+    },
+    "lovisdotio/cloud-lab": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.897,
+      "html_url": "https://github.com/lovisdotio/cloud-lab"
     },
     "luka0x12/Lyra": {
       "releases": [
@@ -1235,6 +1298,15 @@
       "score": 3.799,
       "html_url": "https://github.com/s1dashu/quiet-md"
     },
+    "saadkamal/opensky": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.631,
+      "html_url": "https://github.com/saadkamal/opensky"
+    },
     "sai2fast/zword": {
       "releases": [
         "2026-12-09"
@@ -1361,6 +1433,15 @@
       "score": 3.705,
       "html_url": "https://github.com/voyager-so/vork"
     },
+    "walidboulanouar/freefall": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 3.968,
+      "html_url": "https://github.com/walidboulanouar/freefall"
+    },
     "warpdotdev/open-factory-spec": {
       "releases": [
         "2026-12-13"
@@ -1432,6 +1513,15 @@
       "last": "2026-12-09",
       "score": 4.017,
       "html_url": "https://github.com/xikhar/pixelcore"
+    },
+    "zhenbai123/GPT-code-video-skills": {
+      "releases": [
+        "2026-12-17"
+      ],
+      "times": 1,
+      "last": "2026-12-17",
+      "score": 4.001,
+      "html_url": "https://github.com/zhenbai123/GPT-code-video-skills"
     }
   }
 }
