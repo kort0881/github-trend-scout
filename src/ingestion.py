@@ -77,6 +77,40 @@ class GitHubClient:
         data = self.get(f"/repos/{full_name}")
         return data if isinstance(data, dict) else None
 
+    def repo_probe(self, full_name: str) -> tuple[int | None, dict | None]:
+        """Свежая проверка репозитория: (HTTP-статус, данные).
+
+        Отличает «репозитория нет» (404/410/451) от временной ошибки сети или лимита
+        (None, None): по первому кандидата надо выбросить, по второму — не трогать.
+        """
+        url = f"{GITHUB_API}/repos/{full_name}"
+        delay = 30
+        for attempt in range(1, self.retries + 1):
+            try:
+                resp = requests.get(url, headers=self._headers(), timeout=self.timeout)
+            except requests.RequestException as exc:
+                logger.warning("Verify: сеть (%s) на %s, попытка %s/%s", exc, full_name, attempt, self.retries)
+                if attempt == self.retries:
+                    return None, None
+                time.sleep(min(delay, 5))
+                continue
+            if resp.status_code == 200:
+                return 200, resp.json()
+            if resp.status_code in (404, 410, 451):
+                return resp.status_code, None
+            if resp.status_code in (403, 429):
+                logger.warning("Verify: rate-limit/403 на %s, backoff %ss", full_name, delay)
+                if attempt == self.retries:
+                    return None, None
+                time.sleep(delay)
+                delay *= 2
+                continue
+            logger.warning("Verify: GitHub API %s -> HTTP %s", full_name, resp.status_code)
+            if attempt == self.retries:
+                return None, None
+            time.sleep(min(delay, 10))
+        return None, None
+
     def readme_excerpt(self, full_name: str) -> str | None:
         data = self.get(f"/repos/{full_name}/readme")
         if not isinstance(data, dict):
@@ -134,6 +168,8 @@ def _to_raw(full_name: str, details: dict, readme: str | None) -> RepoRaw | None
             topics=list(details.get("topics") or []),
             readme_excerpt=readme,
             archived=bool(details.get("archived")),
+            disabled=bool(details.get("disabled")),
+            fork=bool(details.get("fork")),
         )
     except Exception as exc:  # noqa: BLE001
         logger.warning("Не удалось собрать RepoRaw для %s: %s", full_name, exc)

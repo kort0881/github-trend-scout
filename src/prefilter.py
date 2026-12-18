@@ -9,6 +9,8 @@ from .models import RepoRaw
 logger = logging.getLogger(__name__)
 
 ACTIVITY_WINDOW_DAYS = 30
+# 500+ звёзд и ноль форков — почти наверняка накрутка (или мёртвый вброс)
+STAR_FARM_STARS = 500
 
 
 def _aware(dt: datetime) -> datetime:
@@ -25,7 +27,9 @@ def keep(repo: RepoRaw, min_stars: int = 100, now: datetime | None = None) -> bo
         return False
     if not (repo.description or "").strip():
         return False
-    if repo.archived:
+    if repo.archived or repo.disabled or repo.fork:
+        return False
+    if repo.stars >= STAR_FARM_STARS and repo.forks == 0:
         return False
     return True
 

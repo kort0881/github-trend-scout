@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from src.scoring import final_score, normalized_stars, rank
+from src.scoring import community_bonus, final_score, normalized_stars, rank
 
 
 def test_normalized_stars_is_capped():
@@ -10,16 +10,22 @@ def test_normalized_stars_is_capped():
     assert round(normalized_stars(1000), 4) == 0.6001
 
 
+def test_community_bonus_caps_at_ten_percent_forks():
+    assert community_bonus(1000, 200) == 1.0
+    assert round(community_bonus(1000, 50), 3) == 0.5
+    assert community_bonus(0, 10) == 0.0
+
+
 def test_top_repo_score(make_repo, make_analysis, passed_security, now):
     raw = make_repo(stars=99999, created_days_ago=2, pushed_days_ago=1)
-    assert final_score(raw, make_analysis(score=9.0), passed_security, now) == 4.2
+    assert final_score(raw, make_analysis(score=9.0), passed_security, now) == 4.151
 
 
 def test_average_repo_score(make_repo, make_analysis, passed_security, now):
     raw = make_repo(stars=1000, created_days_ago=15, pushed_days_ago=10)
     failed = passed_security.model_copy(update={"passed": False, "high_count": 2})
-    # 0.40*6 + 0.25*0.60008 + 0.15*0.65217 + 0 + 0
-    assert final_score(raw, make_analysis(score=6.0), failed, now) == 2.648
+    # 0.40*6 + 0.20*0.60008 + 0.15*0.65217 + 0 + 0 + 0.05*1.0
+    assert final_score(raw, make_analysis(score=6.0), failed, now) == 2.668
 
 
 def test_garbage_repo_score(make_repo, make_analysis, passed_security, now):

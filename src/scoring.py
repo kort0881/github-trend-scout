@@ -35,6 +35,16 @@ def activity_bonus(pushed_at: datetime, now: datetime | None = None) -> float:
     return 1.0 if _aware(pushed_at) >= now - timedelta(days=3) else 0.0
 
 
+def community_bonus(stars: int, forks: int) -> float:
+    """Доверие сообщества: форки относительно звёзд (10% и больше — максимум).
+
+    Отличает живые проекты от накрученных звёзд без пользователей.
+    """
+    if stars <= 0:
+        return 0.0
+    return min(1.0, (forks / stars) / 0.10)
+
+
 def final_score(
     raw: RepoRaw,
     analysis: RepoAnalysis,
@@ -44,10 +54,11 @@ def final_score(
     security = security or SecurityReport()
     score = (
         0.40 * analysis.score
-        + 0.25 * normalized_stars(raw.stars)
+        + 0.20 * normalized_stars(raw.stars)
         + 0.15 * recency_bonus(raw.created_at, now)
         + 0.10 * (1.0 if security.passed else 0.0)
         + 0.10 * activity_bonus(raw.pushed_at, now)
+        + 0.05 * community_bonus(raw.stars, raw.forks)
     )
     return round(score, 3)
 

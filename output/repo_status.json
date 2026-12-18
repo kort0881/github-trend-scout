@@ -1,0 +1,81 @@
+{
+  "updated_at": "2026-12-18T14:20:51+00:00",
+  "release": "2026-12-05",
+  "alive": 8,
+  "dead": [
+    "rinbayconra1977/mit-institute-free-ai-api",
+    "okimesem1983/blender-ai-mcp-addon"
+  ],
+  "repos": [
+    {
+      "full_name": "luka0x12/Lyra",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "DEEIX-AI/cpui",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "Futureppo/fuck_baidunetdisk",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "antfu/img-auto-parallax",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "RX-003/g1-multiline-research",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+      "alive": false,
+      "reason": "HTTP 404",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "okimesem1983/blender-ai-mcp-addon",
+      "alive": false,
+      "reason": "HTTP 404",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "mocasus/unprompted",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "wrong-nebula/forma",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    },
+    {
+      "full_name": "Wangdev0/ebti",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-18T14:20:44+00:00"
+    }
+  ]
+}

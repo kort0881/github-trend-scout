@@ -74,6 +74,11 @@ jobs:
           CANDIDATE_LIMIT: "20"
         run: python -m src.main
 
+      - name: Проверка актуальности выпуска
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.verify --output-dir output || true
+
       - name: Коммит результата
         uses: EndBug/add-and-commit@v9
         with:

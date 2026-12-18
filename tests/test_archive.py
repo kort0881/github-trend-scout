@@ -60,3 +60,14 @@ def test_publish_updates_archive(tmp_path, make_repo, make_analysis, passed_secu
     publish(repos, "текст", tmp_path / "output", now=datetime(2026, 10, 24, tzinfo=timezone.utc))
     archive = Archive(tmp_path / "output" / ARCHIVE_NAME)
     assert archive.contains("owner/repo1")
+
+
+def test_video_used_repos_are_excluded(tmp_path, make_repo):
+    path = tmp_path / ARCHIVE_NAME
+    archive = Archive(path)
+    archive.mark_used_in_video(["shown/repo"], "обзор 05.12", "2026-12-18")
+    assert (tmp_path / "video_used.json").exists()
+    reloaded = Archive(path)
+    assert reloaded.in_video("shown/repo")
+    fresh = reloaded.exclude([make_repo("shown/repo"), make_repo("new/repo")])
+    assert [r.full_name for r in fresh] == ["new/repo"]

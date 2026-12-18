@@ -18,6 +18,8 @@ class RepoRaw(BaseModel):
     topics: list[str] = Field(default_factory=list)
     readme_excerpt: str | None = None
     archived: bool = False
+    disabled: bool = False
+    fork: bool = False
 
 
 class SecurityReport(BaseModel):
