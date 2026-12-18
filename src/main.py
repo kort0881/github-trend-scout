@@ -4,14 +4,12 @@ import logging
 import os
 import sys
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from .analysis import analyze_all
 from .archive import ARCHIVE_NAME, Archive
 from .config import Config, ConfigError, load_config
 from .ingestion import GitHubClient, ingest
 from .llm import GroqLLM
-from .models import RepoRaw, ScoredRepo
 from .prefilter import prefilter
 from .publish import publish, release_date as release_page_date
 from .scoring import rank

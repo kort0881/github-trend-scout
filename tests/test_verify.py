@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from src.models import RepoRaw, ScoredRepo
+from src.models import ScoredRepo
 from src.verify import apply_details, verify_repos, verify_scored
 
 
