@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T12:38:19+00:00",
-  "count": 169,
+  "updated_at": "2026-12-21T14:33:24+00:00",
+  "count": 179,
   "repos": {
     "11charts/11charts-app": {
       "releases": [
@@ -10,6 +10,15 @@
       "last": "2026-12-17",
       "score": 3.796,
       "html_url": "https://github.com/11charts/11charts-app"
+    },
+    "51bodila/101-percent-of-astra-6.3": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.906,
+      "html_url": "https://github.com/51bodila/101-percent-of-astra-6.3"
     },
     "51bodila/all-uncensored-ai": {
       "releases": [
@@ -163,6 +172,15 @@
       "last": "2026-12-05",
       "score": 3.901,
       "html_url": "https://github.com/Futureppo/fuck_baidunetdisk"
+    },
+    "GuangYiDing/OPPO-Pad-Mini-macOS-Release": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.635,
+      "html_url": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release"
     },
     "HKUDS/Game-Anything": {
       "releases": [
@@ -380,6 +398,15 @@
       "score": 3.922,
       "html_url": "https://github.com/RitOnchain/awesome-free-ai-apis"
     },
+    "RitOnchain/opentick": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.923,
+      "html_url": "https://github.com/RitOnchain/opentick"
+    },
     "Robbyant/lingbot-map-v2": {
       "releases": [
         "2026-12-02"
@@ -433,6 +460,24 @@
       "last": "2026-10-24",
       "score": 2.196,
       "html_url": "https://github.com/Snapintosh/Snapintosh"
+    },
+    "Sudhendra/pretrain-index": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.627,
+      "html_url": "https://github.com/Sudhendra/pretrain-index"
+    },
+    "TiElixir/blender-anything": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.618,
+      "html_url": "https://github.com/TiElixir/blender-anything"
     },
     "Umbra9179/clipboard-history-manager-windows": {
       "releases": [
@@ -947,6 +992,15 @@
       "score": 3.807,
       "html_url": "https://github.com/janestreet/agent_skills"
     },
+    "jonathanmuller/NoModem": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 4.158,
+      "html_url": "https://github.com/jonathanmuller/NoModem"
+    },
     "joshpuckett/allo": {
       "releases": [
         "2026-11-17"
@@ -1289,6 +1343,15 @@
       "score": 3.681,
       "html_url": "https://github.com/rossark0/rossark-motion-skill"
     },
+    "rustyardorg/rustyard": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.711,
+      "html_url": "https://github.com/rustyardorg/rustyard"
+    },
     "s1dashu/quiet-md": {
       "releases": [
         "2026-11-05"
@@ -1396,6 +1459,15 @@
       "last": "2026-10-29",
       "score": 3.918,
       "html_url": "https://github.com/t3dotgg/tstack"
+    },
+    "the-shop/mitnc": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.933,
+      "html_url": "https://github.com/the-shop/mitnc"
     },
     "tiann/iDroid": {
       "releases": [
@@ -1513,6 +1585,24 @@
       "last": "2026-12-09",
       "score": 4.017,
       "html_url": "https://github.com/xikhar/pixelcore"
+    },
+    "xzx34/PaperDraw": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.8,
+      "html_url": "https://github.com/xzx34/PaperDraw"
+    },
+    "yushu-ing/MacOverseas": {
+      "releases": [
+        "2026-12-21"
+      ],
+      "times": 1,
+      "last": "2026-12-21",
+      "score": 3.612,
+      "html_url": "https://github.com/yushu-ing/MacOverseas"
     },
     "zhenbai123/GPT-code-video-skills": {
       "releases": [

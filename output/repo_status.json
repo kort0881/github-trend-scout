@@ -1,81 +1,78 @@
 {
-  "updated_at": "2026-12-18T14:20:51+00:00",
-  "release": "2026-12-05",
-  "alive": 8,
-  "dead": [
-    "rinbayconra1977/mit-institute-free-ai-api",
-    "okimesem1983/blender-ai-mcp-addon"
-  ],
+  "updated_at": "2026-12-21T14:33:27+00:00",
+  "release": "2026-12-21",
+  "alive": 10,
+  "dead": [],
   "repos": [
     {
-      "full_name": "luka0x12/Lyra",
+      "full_name": "jonathanmuller/NoModem",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "DEEIX-AI/cpui",
+      "full_name": "the-shop/mitnc",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "Futureppo/fuck_baidunetdisk",
+      "full_name": "RitOnchain/opentick",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "antfu/img-auto-parallax",
+      "full_name": "51bodila/101-percent-of-astra-6.3",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "RX-003/g1-multiline-research",
+      "full_name": "xzx34/PaperDraw",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
-      "alive": false,
-      "reason": "HTTP 404",
-      "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
-    },
-    {
-      "full_name": "okimesem1983/blender-ai-mcp-addon",
-      "alive": false,
-      "reason": "HTTP 404",
-      "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
-    },
-    {
-      "full_name": "mocasus/unprompted",
+      "full_name": "rustyardorg/rustyard",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "wrong-nebula/forma",
+      "full_name": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
     },
     {
-      "full_name": "Wangdev0/ebti",
+      "full_name": "Sudhendra/pretrain-index",
       "alive": true,
       "reason": "",
       "archived": false,
-      "checked_at": "2026-12-18T14:20:44+00:00"
+      "checked_at": "2026-12-21T14:33:24+00:00"
+    },
+    {
+      "full_name": "TiElixir/blender-anything",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-21T14:33:24+00:00"
+    },
+    {
+      "full_name": "yushu-ing/MacOverseas",
+      "alive": true,
+      "reason": "",
+      "archived": false,
+      "checked_at": "2026-12-21T14:33:24+00:00"
     }
   ]
 }

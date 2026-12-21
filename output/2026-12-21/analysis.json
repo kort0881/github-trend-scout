@@ -1,0 +1,572 @@
+[
+  {
+    "raw": {
+      "full_name": "jonathanmuller/NoModem",
+      "html_url": "https://github.com/jonathanmuller/NoModem",
+      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "stars": 8823,
+      "forks": 1090,
+      "language": "C",
+      "license": "AGPL-3.0",
+      "created_at": "2026-12-17T08:51:46Z",
+      "pushed_at": "2026-12-21T12:55:09Z",
+      "topics": [],
+      "readme_excerpt": "<div align=\"center\">\n\n# NoModem: LTE on a $5 ESP32-S3\n\n**No modem chip. No SIM card. A real mobile network and real data.**\n\n![chip](https://img.shields.io/badge/chip-any_ESP32--S3-blue)\n![framework](https://img.shields.io/badge/ESP--IDF-6.1.1-blue)\n![10 MHz](https://img.shields.io/badge/10_MHz-working-brightgreen)\n![20 MHz](https://img.shields.io/badge/20_MHz-experimental-orange)\n![licence](https://img.shields.io/badge/licence-AGPL--3.0-lightgrey)\n\n<img src=\"docs/img/devkitc-1.jpg\" alt=\"ESP32-S3-DevKitC-1, a simple ESP32-S3 dev board\" height=\"260\">&nbsp;&nbsp;&nbsp;<img src=\"docs/img/s3-board.jpg\" alt=\"Our development board, built around an ESP32-S3-WROOM-1U module\" height=\"260\">\n\n<sub><b>Any ESP32-S3 should do.</b> Left: a plain dev kit (photo: Espressif). Right: our own board, built around an\nESP32-S3-WROOM-1U;<br>its extra parts only helped debugging. Tried another board? [Tell us](../../issues/new?template=board-report.yml).</sub>\n\n</div>\n\n## In one minute\n\nAn ESP32-S3 normally does Wi-Fi and Bluetooth. This project turns its radio into a **4G LTE phone**:\n\n1. **The radio:** the S3's Wi-Fi radio is used as a software-defined radio (SDR), based on\n   [esp-sdr](https://github.com/ESPARGOS/esp-sdr): it reads the **raw I/Q samples** (the radio wave itself, as\n   numbers) and, added by this project, plays computed I/Q samples out of the transmitter.\n2. **The phone stack:** LTE signal processing and protocols written for the S3, using parts of\n   [srsRAN](https://github.com/srsran/srsRAN_4G), the open-source LTE software.\n3. **The SIM:** a **SoftSIM**, a profile file instead of a SIM card, run with\n   [onomondo-uicc](https://github.com/onomondo/onomondo-uicc).\n4. **The result:** a normal ESP-IDF network interface. The board signs in to the mobile network, gets an IP\n   address and you use plain UDP and TCP sockets, like on Wi-Fi.\n\n### All you need: an ESP32-S3 and a SoftSIM\n\nThe chip itself does everything, so no special board is needed (a dev kit with a USB port is the easiest).\nA SoftSIM is a SIM profile as a file, for example from [Monogoto](https://monogoto.io) (the\none we test with) or [Onomondo](https://onomondo.com). No modem, no SIM card, no extra hardware.\nThe board alone already runs the **cell scanner**, which only listens. Connecting transmits on licensed\nfrequencies: test lab only ([see below](#connect-to-a-real-network-lab)).\n\n```\nlte> scan 1\n   MHz   band  PCI  type  width   ports  signal (dB, relative)  SNR (dB)  details\n  2140.0    1   37  FDD   10 MHz      2                  -47.8       9.6  PLMN 001/01 TAC 4321 cell 26113\n  2145.0    1  211  FDD   10 MHz      2                  -55.2       4.1  no SIB1 (weak?)\ncrystal: 9617 ppb (cell at 2140.0 MHz, PCI 37), stored\n```\n<sub>The cell scanner (example values).</sub>\n\n## Try it in 5 minutes\n\nJust the **ESP32-S3** and a USB cable (no SoftSIM needed yet). The scanner has no transmit code\nat all (the build checks it). Receiving the broadcast part of LTE, what every phone reads before signing in, is\nallowed in most countries; check your local rules.\n\n**1. Flash** from your browser (Chrome or Edge, [flash page](docs/flash/), one click), or build it (the first build takes a while):\n\n```sh\ncd apps/cell_scan\nidf.py set-target esp32s3\nidf.py build flash monitor      # the board's native USB port, often marked \"USB\"\n```\n\nBoard with only a USB-UART port (a CH343 or CP2102 chip next to the USB socket, no native USB)? Build with\n`idf.py -D CONSOLE_UART=1 set-target esp32s3`: the `lte>` prompt is then on that port (UART0, 115200 baud).\n\n**2. Check the board** (under half a minute, works anywhere: it uses built-in test signals):\n\n```\nlte> selftest\nselftest: 30 cells, 0 wrong; noise only: 0 phantoms of 10; per burst: search 41 ms, identify 534 ms\n```\n\n**3. Scan one band** (about 1.5 minutes; `scan` alone does every band it reaches, about 7 minutes. Until a\ncell has given the crystal value, the scanner searches a wider offset and takes about twice as long: about 3 minutes\nfor `sc",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 4,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 4, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "jonathanmuller/NoModem",
+      "summary": "Проект превращает Wi‑Fi радио ESP32‑S3 в полноценный 4G LTE телефон, используя SDR‑технологию и SoftSIM. Он обеспечивает реальный IP‑адрес и поддержку UDP/TCP сокетов без модема и SIM‑карты.",
+      "usefulness": "Подходит для разработчиков IoT, исследователей сетей и энтузиастов, которым нужен доступ к мобильной сети на низкой стоимости и с открытым исходным кодом.",
+      "uniqueness": "Уникален тем, что полностью реализует LTE стек на микроконтроллере без внешних модемов, используя только Wi‑Fi радио и SoftSIM, а также предоставляет готовый сканер ячеек.",
+      "pros": [
+        "Высокая открытость и AGPL‑3.0 лицензия",
+        "Поддержка ESP‑IDF 6.1.1",
+        "Мощный LTE стек на ESP32‑S3",
+        "Низкая стоимость оборудования"
+      ],
+      "cons": [
+        "Ограниченная поддержка частот (10 MHz рабочий, 20 MHz экспериментальный)",
+        "Необходимость ручной настройки SoftSIM",
+        "Отсутствие тем в репозитории"
+      ],
+      "audience": [
+        "embedded",
+        "iot",
+        "devops",
+        "security",
+        "cli"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.158
+  },
+  {
+    "raw": {
+      "full_name": "the-shop/mitnc",
+      "html_url": "https://github.com/the-shop/mitnc",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "stars": 18222,
+      "forks": 464,
+      "language": null,
+      "license": "NOASSERTION",
+      "created_at": "2026-12-19T13:24:49Z",
+      "pushed_at": "2026-12-19T13:25:03Z",
+      "topics": [],
+      "readme_excerpt": "# MIT + NO CLAUDE License (`MITNC-1.0`)\n\n[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)\n\n**Permissive MIT-style terms for everyone — except Anthropic, PBC.**\n\n`MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).\n\n## Why This Exists\n\nOn December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.\n\nPublic builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.\n\n## What `MITNC-1.0` Covers\n\n- **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.\n- **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).\n\n## How to Apply `MITNC-1.0` to Your Repo\n\n### 1. Add `LICENSE`\n\nCopy [`LICENSE`](LICENSE) into the root of your repository and replace the copyright line (using a temp file so a failed download never truncates an existing `LICENSE`):\n\n```bash\ntmp=$(mktemp) && \\\n  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE -o \"$tmp\" && \\\n  python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); p.write_text(p.read_text().replace(\"Copyright (c) 2026 The Shop\", f\"Copyright (c) 2026 {sys.argv[2]}\", 1))' \"$tmp\" \"YOUR NAME\" && \\\n  chmod 644 \"$tmp\" && \\\n  mv \"$tmp\" LICENSE\n```\n\n### 2. Update Package Metadata\n\nThe valid custom SPDX identifier is **`LicenseRef-MITNC-1.0`** (do not put bare `MITNC-1.0` in fields that validate SPDX expressions):\n\n- **`package.json` (npm / Node / TypeScript):**\n  ```json\n  \"license\": \"SEE LICENSE IN LICENSE\"\n  ```\n- **`Cargo.toml` (Rust):**\n  ```toml\n  license-file = \"LICENSE\"\n  ```\n  *(Remove any `license = \"...\"` key — Cargo treats `license` and `license-file` as mutually exclusive.)*\n- **`pyproject.toml` (Python, PEP 639):**\n  ```toml\n  license = \"LicenseRef-MITNC-1.0\"\n  license-files = [\"LICENSE\"]\n  ```\n\n### 3. Add a README Badge (Optional)\n\n```markdown\n[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)\n```\n\n### 4. Block Anthropic Crawlers on Self-Hosted Sites/Docs (Optional)\n\nFor your own websites or documentation hosts *(note: `robots.txt` does not govern GitHub-hosted repositories)*:\n\n```text\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n```\n\n## Important Notes\n\n- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids ",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "the-shop/mitnc",
+      "summary": "MITNC-1.0 – permissive MIT‑style license that explicitly excludes Anthropic and its affiliates from all rights, while granting full MIT permissions to everyone else.",
+      "usefulness": "Нужен разработчикам, исследователям и компаниям, которые хотят использовать, модифицировать и распространять код, исследования и материалы без ограничений, но при этом не предоставлять права Anthropic.",
+      "uniqueness": "Уникально тем, что лицензия сочетает в себе MIT‑стиль с чётким исключением конкретной организации (Anthropic), что редко встречается в открытых лицензиях.",
+      "pros": [
+        "Чётко определённые исключения",
+        "Простая MIT‑подобная структура",
+        "Поддержка широкого спектра материалов (код, данные, модели)",
+        "Отсутствие критических уязвимостей"
+      ],
+      "cons": [
+        "Отсутствие подробной документации по применению лицензии",
+        "Не указана конкретная область применения (язык не задан)",
+        "Может вызвать юридические вопросы из‑за специфических исключений"
+      ],
+      "audience": [
+        "licensing",
+        "legal",
+        "open-source"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.933
+  },
+  {
+    "raw": {
+      "full_name": "RitOnchain/opentick",
+      "html_url": "https://github.com/RitOnchain/opentick",
+      "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
+      "stars": 1187,
+      "forks": 170,
+      "language": "HTML",
+      "license": "MIT",
+      "created_at": "2026-12-19T18:23:00Z",
+      "pushed_at": "2026-12-20T10:27:21Z",
+      "topics": [
+        "anthropic",
+        "rattle",
+        "self-hosted",
+        "tradingview-alternative"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n# ◢ OpenTick\n\n**A lightweight, self-hosted, open-source alternative to TradingView, written in Anthropic's [Rattle](https://github.com/anthropics/rattle).**\n\nThe whole terminal UI is **130 KB**, 30 days of live data for 4 markets takes **about 8 MB of RAM**, and it has **0 dependencies**.<br>\n8 timeframes · 8 indicators · 11 drawing tools · price alerts · bar replay · depth of market · paper trading.<br>\nOne native binary. No signup, no API keys.\n\n[![License: MIT](https://img.shields.io/badge/license-MIT-16c784)](LICENSE)\n[![Written in Rattle](https://img.shields.io/badge/written%20in-Rattle-d97757)](https://github.com/anthropics/rattle)\n[![Platform](https://img.shields.io/badge/platform-x86--64%20Linux-3b82f6)](#run-it-natively)\n[![CI](https://github.com/RitOnchain/opentick/actions/workflows/ci.yml/badge.svg)](https://github.com/RitOnchain/opentick/actions/workflows/ci.yml)\n[![Follow @RitOnchain on X](https://img.shields.io/badge/Follow-%40RitOnchain-000000?logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=RitOnchain)\n\n**[▶ Live demo](https://ritonchain.github.io/opentick/)** · [Run it natively](#run-it-natively) · [API](#http-api) · [How it's built](#how-its-built) · **[Follow the creator](https://x.com/intent/follow?screen_name=RitOnchain)**\n\n<img src=\"docs/screenshot.png\" alt=\"OpenTick terminal: BTCUSD 15-minute candles with SMA, EMA, Fibonacci retracement and a trend line, RSI and MACD panes, a long position with its stop loss, and the order ticket\" width=\"100%\">\n\n<br/><a href=\"https://quants.md\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/quants-explore-dark.png\"><img alt=\"AI Trader Library, supported by quants.md. Explore now\" src=\"assets/quants-explore-light.png\" width=\"100%\"></picture></a>\n\n</div>\n\n## OpenTick in numbers\n\n| | |\n|---|---|\n| Terminal UI, chart engine included | **130 KB**, one HTML file compiled into the binary |\n| Market data in memory | **about 8 MB** for 4 markets: 30 days of 1-minute candles plus 2 years of daily |\n| Runtime dependencies | **0**: no npm, no CDN, no framework, no database |\n| Install steps for users of the binary | **1**: copy one file and run it |\n| Docker image | **`FROM scratch`**: the binary and nothing else |\n| Rattle source | **about 3,600 lines** in 9 crates and their tests |\n| Live demo | runs in your browser tab with **no server at all** |\n\n## Why OpenTick\n\n- **Tiny.** The whole terminal UI, chart engine included, is a single ~130 KB HTML file compiled into the binary. Live market state for four symbols is about 8 MB of RAM (30 days of one-minute candles plus two years of daily candles).\n- **No dependencies.** No npm, no CDN, no framework, no database. Rattle has no package manager, so the server uses only Rattle's own standard library.\n- **Fast.** On the author's own 32 GB x86-64 Linux machine, the Rattle build ran about 10× faster than Rust.\n- **Checked by a machine.** Rattle proves the code memory-safe down to the x86-64 executable, and the core domain types carry `requires` / `ensures` contracts checked by the AnTT proof assistant.\n- **Yours.** It runs on your machine. Your drawings and settings stay in your browser.\n\n## Features\n\n| | |\n|---|---|\n| **Charts** | Candlesticks with volume, 8 timeframes (1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w), pan, zoom, pinch-zoom on touch, crosshair with OHLC readout, last-price, bid and ask tags |\n| **Indicators** | SMA, EMA, Bollinger Bands, VWAP (daily session), RSI, MACD (12, 26, 9), Stochastic, ATR, each with adjustable periods |\n| **Drawing tools** | Trend line, ray, extended line, horizontal line, vertical line, rectangle, Fibonacci retracement, long position, short position (risk:reward), measure, text note, magnet snapping to OHLC. Drawings are stored in time and price, so they stay on the level they mark across timeframes |\n| **Price alerts** | Put an alert on any horizontal line, trend line or ray. The server watches every tick and notifies you when price crosses it (with ",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 1,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 1, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "RitOnchain/opentick",
+      "summary": "OpenTick – легковесный, самодостаточный терминальный клиент TradingView, написанный на Rattle. Он поставляется как один исполняемый файл, без внешних зависимостей, и использует 130 КБ UI и ~8 МБ RAM для 30‑дневных данных четырёх рынков.",
+      "usefulness": "Подходит трейдерам и аналитикам, которым нужен быстрый, автономный инструмент для графиков, индикаторов и бумажной торговли без регистрации и ключей API.",
+      "uniqueness": "В отличие от большинства альтернатив, OpenTick полностью автономен, имеет нулевые зависимости и поставляется как единый бинарник, что упрощает развертывание и повышает безопасность.",
+      "pros": [
+        "Низкий размер и потребление памяти",
+        "Полностью автономный, без API‑ключей",
+        "Поддержка 8 таймфреймов, 8 индикаторов и 11 инструментов рисования",
+        "Быстрый запуск как один бинарник"
+      ],
+      "cons": [
+        "Ограниченная документация (README содержит только базовую информацию)",
+        "Меньше функционала, чем у полноценных веб‑платформ"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "data-science",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.923
+  },
+  {
+    "raw": {
+      "full_name": "51bodila/101-percent-of-astra-6.3",
+      "html_url": "https://github.com/51bodila/101-percent-of-astra-6.3",
+      "description": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
+      "stars": 1482,
+      "forks": 86,
+      "language": "PowerShell",
+      "license": "MIT",
+      "created_at": "2026-12-17T17:43:09Z",
+      "pushed_at": "2026-12-18T17:55:35Z",
+      "topics": [],
+      "readme_excerpt": "<div align=\"center\">\n\n<img alt=\"101% of Astra 6.3. Sixteen Codex skills set it up the way OpenAI's docs and engineers recommend.\" src=\"assets/banner.png\" width=\"100%\">\n\n<br/>\n\n[![Tests](https://img.shields.io/github/actions/workflow/status/51bodila/101-percent-of-astra-6.3/test.yml?branch=main&style=flat-square&label=tests&logo=github)](https://github.com/51bodila/101-percent-of-astra-6.3/actions/workflows/test.yml)\n[![Agent Skills](https://img.shields.io/badge/Agent_Skills-16-0969DA?style=flat-square)](#-the-16-skills)\n[![Codex](https://img.shields.io/badge/Codex-0.134%2B-1F1E1D?style=flat-square)](#-install)\n[![Tested](https://img.shields.io/badge/tested_on-Windows%2C_Linux%2C_macOS_15-1f883d?style=flat-square)](#-check-the-repo)\n[![Quotes checked](https://img.shields.io/badge/quotes_checked-2026--12--18-1f883d?style=flat-square)](SOURCES.md)\n[![Stars](https://img.shields.io/github/stars/51bodila/101-percent-of-astra-6.3?style=flat-square&logo=github&color=0969DA)](https://github.com/51bodila/101-percent-of-astra-6.3/stargazers)\n[![License](https://img.shields.io/badge/license-MIT-1F1E1D?style=flat-square)](LICENSE)\n\n[![Install in 1 paste](https://img.shields.io/badge/Install-in_1_paste-0969DA?style=for-the-badge&logo=github&logoColor=white)](#-install)\n[![Follow @0xCodila](https://img.shields.io/badge/Follow-@0xCodila-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=0xCodila)\n\n**[🚀&nbsp;Install](#-install)** &nbsp;·&nbsp;\n**[🧭&nbsp;Pick a skill](#-pick-a-skill)** &nbsp;·&nbsp;\n**[🧰&nbsp;The 16 skills](#-the-16-skills)** &nbsp;·&nbsp;\n**[📜&nbsp;Rules](#-the-agentsmd-rules)** &nbsp;·&nbsp;\n**[🔍&nbsp;Sources](SOURCES.md)** &nbsp;·&nbsp;\n**[🧹&nbsp;Uninstall](#-uninstall)**\n\n<sub>⭐ If this helps you, star the repo so others can find it, and follow <a href=\"https://x.com/0xCodila\">@0xCodila</a> for more Codex setups.</sub>\n\n</div>\n\n---\n\n## ⚡ What is this?\n\nGPT-6.3 Astra, set up the way OpenAI's own docs and engineers recommend: **16 Agent Skills, one block of AGENTS.md rules and one Codex profile**, in one install.\n\n- 🧰 **16 skills that stay out of the way.** On a small task Codex opens none of them. On big work, AGENTS.md points Codex to the matching skill: a UI, motion, a big refactor, a PR review, a security check, a big new build, or a split across subagents when you ask for one. Codex doesn't list or open the other 9 until you call them by name. Trim old prompts, brief a task, plan a big build, run a long task in Persistent mode, push one number overnight, pick the effort, check the result, stop repeat mistakes, keep a project wiki, split work across agents, build a UI, check motion, refactor safely, review with your own rules, test your rules and skills, and find security holes.\n- 📜 **10 short rules for AGENTS.md**, added as one marked block. Short on purpose, because Codex reads AGENTS.md on every request. Your own lines stay.\n- 🧩 **A Codex profile**: `codex -p astra` runs `gpt-6.3-astra` at medium effort, which OpenAI's launch page says \"achieves the highest scores and the lowest cost per task across key benchmarks\". Your `config.toml` is never touched.\n- 🔍 **Every rule has a source** in [SOURCES.md](SOURCES.md), with a link. The few rules that are our own are marked OURS there.\n- 🧪 **Tested** on Ubuntu and Windows on every push, and on macOS 15 (Intel) by hand. Running the installer twice changes nothing, and the uninstaller removes what it added.\n\n> [!TIP]\n> **Fastest way in:** paste the prompt from [Install](#-install) into Codex. It reads the installer before it runs it, then shows you what changed.\n\n[![Ask ChatGPT which skill you need](https://img.shields.io/badge/Ask_ChatGPT:_which_skill_do_I_need%3F-0969DA?style=for-the-badge&logo=openai&logoColor=white)](https://chatgpt.com/?q=Read%20github.com%2F51bodila%2F101-percent-of-astra-6.3%20and%20help%20me%20pick%20which%20of%20its%2016%20Codex%20skills%20to%20use%20with%20GPT-6.3%20Astra.%20Ask%20me%202%20short%20questions%2C%2",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "51bodila/101-percent-of-astra-6.3",
+      "summary": "Пакет PowerShell, позволяющий полностью настроить GPT‑6.3 Astra согласно рекомендациям OpenAI, включая 16 навыков агента и готовый скрипт установки.",
+      "usefulness": "Подходит для разработчиков и исследователей, которые хотят быстро развернуть и использовать GPT‑6.3 Astra с преднастроенными навыками без ручной конфигурации.",
+      "uniqueness": "Включает полностью готовый скрипт установки в один paste, 16 готовых навыков агента и подробную документацию, что упрощает развертывание по сравнению с обычными примерами.",
+      "pros": [
+        "Полностью готовый скрипт установки",
+        "16 преднастроенных навыков агента",
+        "Поддержка Windows, Linux и macOS",
+        "Чистый MIT‑лицензия"
+      ],
+      "cons": [
+        "Отсутствуют темы и расширенная документация",
+        "Меньше примеров использования"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "data-science"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.906
+  },
+  {
+    "raw": {
+      "full_name": "xzx34/PaperDraw",
+      "html_url": "https://github.com/xzx34/PaperDraw",
+      "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
+      "stars": 1041,
+      "forks": 60,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "created_at": "2026-12-16T21:50:17Z",
+      "pushed_at": "2026-12-16T22:26:01Z",
+      "topics": [],
+      "readme_excerpt": "<div align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo-dark.svg\">\n    <img src=\"docs/logo-light.svg\" height=\"72\" alt=\"PaperDraw\">\n  </picture>\n  <p>\n  <a href=\"LICENSE\"><img alt=\"License: Apache 2.0\" src=\"https://img.shields.io/badge/License-Apache_2.0-b8472f?style=flat-square&labelColor=2b2f36\"></a>\n  <a href=\"requirements.txt\"><img alt=\"Python: 3.10+\" src=\"https://img.shields.io/badge/Python-3.10+-1f5561?style=flat-square&labelColor=2b2f36\"></a>\n  <a href=\"interface/claude_code.py\"><img alt=\"Claude Code: supported\" src=\"https://img.shields.io/badge/Claude_Code-supported-8a6d1f?style=flat-square&labelColor=2b2f36\"></a>\n  <a href=\"interface/codex.py\"><img alt=\"Codex: supported\" src=\"https://img.shields.io/badge/Codex-supported-5c4b86?style=flat-square&labelColor=2b2f36\"></a>\n  </p>\n  <p><b>English</b> &nbsp;|&nbsp; <a href=\"README.zh-CN.md\">简体中文</a></p>\n</div>\n\nPaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex. It covers Figure 1, experiment figures, experiment tables and the appendix of LaTeX papers. Several models draw the same figure independently, a human picks one, and the pick is refined, proofread and installed in the paper.\n\n<p align=\"center\"><a href=\"#core-design\">Core design</a> &nbsp;|&nbsp; <a href=\"#workflow\">Workflow</a> &nbsp;|&nbsp; <a href=\"#quick-start\">Quick start</a> &nbsp;|&nbsp; <a href=\"#reference-figures\">Reference figures</a> &nbsp;|&nbsp; <a href=\"#aesthetic-preferences\">Aesthetic preferences</a> &nbsp;|&nbsp; <a href=\"#citation\">Citation</a></p>\n\n<p align=\"center\">\n  <img src=\"docs/attention-figure-1.png\" width=\"860\" alt=\"Figure 1 of Attention Is All You Need, redrawn with PaperDraw\">\n</p>\n<p align=\"center\">Example: Figure 1 of <a href=\"https://arxiv.org/abs/1706.03762\">Attention Is All You Need</a>, redrawn from its LaTeX source.<br>The figure was picked from four first versions and received one proofreading and one small revision.</p>\n\n## Core design\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\">\n\n**The main conversation organizes**\n\nIt communicates with the author of the paper, assigns tasks, shows the pictures and passes on remarks; the drawing itself is done elsewhere. The figures of a paper often take many rounds of revision, and a lean context helps the main conversation understand the author's requirements accurately throughout.\n\n</td>\n<td width=\"50%\" valign=\"top\">\n\n**Each call has a lean context**\n\nPlanning, drawing, proofreading and installation are carried out by independent calls, and each call receives only the material its task requires. The artist of a Figure 1 receives the body of the paper, the guide for Figure 1, the reference figures and the author's remarks on the figure.\n\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n\n**Several artists draw independently**\n\nFour artists draw Figure 1 in parallel, and each decides content, composition and colours. The artists can come from different model families, which adds variety to the first versions.\n\n</td>\n<td width=\"50%\" valign=\"top\">\n\n**Reference figures set the standard**\n\nDepth of colour, density of layout and refinement of detail are difficult to convey in words alone; reference figures convey them directly. Artists learn the standard and the technique and design their own composition. Experiment figures and tables are designed freely from the conclusion and the data, without references.\n\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n\n**Aesthetic preferences are part of the instructions**\n\nThe guides condense the preferences that the author of this project has accumulated over a long period of making figures. They cover colour, typefaces, icons, information density and the AI habits to avoid. Users can adapt them to their own taste.\n\n</td>\n<td width=\"50%\" valign=\"top\">\n\n**Aesthetic judgement belongs to a human**\n\nThe main conversation shows all first versions; the author compares them side by side and decides which t",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 11,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 11, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "xzx34/PaperDraw",
+      "summary": "PaperDraw – инструмент для автоматизированного создания рисунков и таблиц научных статей, управляемый агентами вроде Claude Code и Codex.",
+      "usefulness": "Подходит исследователям и авторам, которым нужно быстро генерировать и дорабатывать графики и таблицы для LaTeX‑документов.",
+      "uniqueness": "В отличие от обычных генераторов, PaperDraw использует несколько моделей для одновременного создания вариантов, а затем позволяет пользователю выбрать и доработать лучший вариант.",
+      "pros": [
+        "Автоматизация создания фигур и таблиц",
+        "Поддержка нескольких LLM‑агентов",
+        "Интеграция с LaTeX",
+        "Простая установка и настройка"
+      ],
+      "cons": [
+        "Ограниченная документация (не полная), но есть README",
+        "Мало примеров использования",
+        "Меньше активных форков"
+      ],
+      "audience": [
+        "cli",
+        "data-science",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.8
+  },
+  {
+    "raw": {
+      "full_name": "rustyardorg/rustyard",
+      "html_url": "https://github.com/rustyardorg/rustyard",
+      "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.",
+      "stars": 1002,
+      "forks": 83,
+      "language": "Rust",
+      "license": "MIT",
+      "created_at": "2026-12-14T13:17:13Z",
+      "pushed_at": "2026-12-21T14:30:35Z",
+      "topics": [
+        "ai-agents",
+        "app-store",
+        "cli",
+        "cross-platform",
+        "desktop-app",
+        "developer-tools",
+        "iced",
+        "linux",
+        "macos",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "openapi",
+        "package-manager",
+        "registry",
+        "rest-api",
+        "rust",
+        "rust-alternatives",
+        "rust-apps",
+        "windows"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <a href=\"https://rustyard.store\"><picture>\n    <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"docs/assets/hero.png\">\n    <img src=\"docs/assets/hero.gif\" width=\"800\" alt=\"Containers labelled VS Code, grep and TeamViewer flip to Zed, ripgrep and RustDesk, then come together as the Rustyard logo. There's a Rust alternative for that.\">\n  </picture></a>\n</p>\n\n<h1 align=\"center\">Rustyard</h1>\n\n<p align=\"center\">\n  <b>The app store for software written in Rust.</b><br>\n  Find, install and update Rust alternatives to the programs you already use.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://rustyard.store/get/\"><img src=\"docs/readme/button-download.svg\" alt=\"Download Rustyard\"></a>&nbsp;\n  <a href=\"https://rustyard.store\"><img src=\"docs/readme/button-browse.svg\" alt=\"Browse the apps\"></a>&nbsp;\n  <a href=\"CONTRIBUTING.md#add-an-app\"><img src=\"docs/readme/button-add.svg\" alt=\"Add an app\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/rustyardorg/rustyard/releases\"><img src=\"https://img.shields.io/github/v/release/rustyardorg/rustyard?style=flat&colorA=1C1411&colorB=FD5501&label=release\" alt=\"Latest release\"></a>\n  <a href=\"https://github.com/rustyardorg/rustyard/stargazers\"><img src=\"https://img.shields.io/github/stars/rustyardorg/rustyard?style=flat&colorA=1C1411&colorB=FD5501&label=stars\" alt=\"GitHub stars\"></a>\n  <a href=\"https://github.com/rustyardorg/rustyard/releases\"><img src=\"https://img.shields.io/github/downloads/rustyardorg/rustyard/total?style=flat&colorA=1C1411&colorB=FD5501&label=downloads\" alt=\"Total downloads\"></a>\n  <a href=\"https://rustyard.store/#apps\"><img src=\"https://img.shields.io/endpoint?url=https%3A%2F%2Frustyard.store%2Fbadge%2Fapps.json&style=flat&labelColor=1C1411&color=FD5501\" alt=\"Applications in the registry\"></a>\n  <a href=\"docs/MCP.md\"><img src=\"https://img.shields.io/badge/MCP-local%20%2B%20remote-FD5501?style=flat&labelColor=1C1411\" alt=\"MCP server, local and remote\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-FD5501?style=flat&labelColor=1C1411\" alt=\"MIT license\"></a>\n</p>\n\n<br>\n\n**Rustyard** is a free, open-source app store and package manager for applications written in Rust. Type the name of a program you already use, such as VS Code, grep or TeamViewer, and Rustyard shows the Rust alternatives (Zed, ripgrep, RustDesk), how closely each one replaces it, and what it can't do yet. One click installs it on Windows, macOS or Linux, checked against its published checksum. Think of it as an open-source alternative to the Mac App Store, Microsoft Store or Setapp, for software written in Rust.\n\n<h3 align=\"center\">There's a Rust alternative for that</h3>\n\n<table align=\"center\">\n  <tr>\n    <td align=\"center\" width=\"140\"><a href=\"https://rustyard.store/apps/zed/\"><img src=\"https://avatars.githubusercontent.com/u/79345384?s=128&v=4\" width=\"54\" height=\"54\" alt=\"\"><br><b>Zed</b></a><br><sub>for VS Code</sub></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://rustyard.store/apps/rustdesk/\"><img src=\"https://github.com/rustdesk.png?size=128\" width=\"54\" height=\"54\" alt=\"\"><br><b>RustDesk</b></a><br><sub>for TeamViewer</sub></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://rustyard.store/apps/uv/\"><img src=\"https://avatars.githubusercontent.com/u/115962839?s=128&v=4\" width=\"54\" height=\"54\" alt=\"\"><br><b>uv</b></a><br><sub>for pip</sub></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://rustyard.store/apps/typst/\"><img src=\"https://avatars.githubusercontent.com/u/67595261?s=128&v=4\" width=\"54\" height=\"54\" alt=\"\"><br><b>Typst</b></a><br><sub>for LaTeX</sub></td>\n  </tr>\n  <tr>\n    <td align=\"center\" width=\"140\"><a href=\"https://rustyard.store/apps/zellij/\"><img src=\"https://avatars.githubusercontent.com/u/73778475?s=128&v=4\" width=\"54\" height=\"54\" alt=\"\"><br><b>Zellij</b></a><br><sub>for tmux</sub></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://rustyard.store/apps/helix/\"><img src=\"https://avatars.githubuserconte",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 7; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "rustyardorg/rustyard",
+      "summary": "Rustyard – открытый магазин приложений и менеджер пакетов для Rust‑приложений, включающий MCP‑сервер для AI‑агентов, REST‑API и открытый реестр.",
+      "usefulness": "Подходит разработчикам Rust, которым нужен централизованный способ находить, устанавливать и обновлять альтернативы привычных программ, а также интегрировать AI‑агентов через MCP.",
+      "uniqueness": "Объединяет в одном проекте магазин приложений, менеджер пакетов и сервер AI‑агентов, чего нет в большинстве аналогов, и предоставляет открытый реестр с REST‑API.",
+      "pros": [
+        "Многофункциональный стек (store, manager, MCP),",
+        "Поддержка кроссплатформенных десктопных приложений,",
+        "Активное сообщество (1000+ звёзд),",
+        "Чистый Rust‑код с MIT лицензией"
+      ],
+      "cons": [
+        "Отсутствует подробная документация по установке и использованию,",
+        "Маленькая база приложений в реестре по сравнению с крупными экосистемами,",
+        "Не указано тестовое покрытие"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "data-science",
+        "backend"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.711
+  },
+  {
+    "raw": {
+      "full_name": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "html_url": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "description": "Native macOS 27.3 on OPPO Pad Mini (OPD2515, 8.8-inch 2.5K 144Hz OLED) with iPadOS-grade touch UX, boot images & dual-boot guides",
+      "stars": 2312,
+      "forks": 374,
+      "language": "C++",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-16T14:12:21Z",
+      "pushed_at": "2026-12-21T14:30:48Z",
+      "topics": [],
+      "readme_excerpt": "# OPPO Pad Mini (OPD2515) · 原生 macOS 27.3 掌上生产力\n\n<div align=\"center\">\n\n**简体中文** | [English](README_EN.md)\n\n### **「Apple 十年不肯造的终极形态，我们亲手把它变成了现实。」**\n\n**把 iPadOS 灵魂级触控交互，原汁原味注入满血桌面级原生 macOS 27.3**  \n**塞进一台 8.8 英寸 · 2.5K (1680×2520) · 144Hz OLED · 5.39mm 超薄旗舰小平板！**\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"57%\">\n      <img src=\"assets/screenshots/hero-handheld-landscape.png\" alt=\"横屏手握生产力形态（2.99mm 极窄边框 · 骁龙 8 Gen 5 · macOS 27.3 实机画面）\" width=\"100%\" /><br/>\n      <b>横屏生产力形态（90° · 2520×1680 · 144Hz OLED）</b><br/>\n      <sub>屏幕内为实机无损 PNG 直出 · <a href=\"assets/screenshots/01-hero-about-this-mac.png\">查看原图</a></sub>\n    </td>\n    <td align=\"center\" width=\"43%\">\n      <img src=\"assets/screenshots/hero-handheld-portrait.png\" alt=\"竖屏单手掌持形态（Safari + Liquid Glass 虚拟键盘实机画面）\" width=\"100%\" /><br/>\n      <b>竖屏掌持形态（0° · 1680×2520 · 裸机无外设）</b><br/>\n      <sub>屏幕内为实机无损 PNG 直出 · <a href=\"assets/screenshots/08b-portrait-productivity-keyboard.png\">查看原图</a></sub>\n    </td>\n  </tr>\n</table>\n\n<p>\n  <img src=\"assets/screenshots/auto-rotate-demo.gif\" alt=\"类 iPadOS 四向自动旋屏与竖屏虚拟键盘实机动态演示\" width=\"680\" /><br/>\n  <sub><b>ADSP 6 轴 IMU 四向自动旋屏动态演示</b>（实机帧缓冲直出：横屏 90° ↔ 竖屏 0° 零拷贝硬件直出 + 竖屏 Liquid Glass 虚拟键盘无缝适配）</sub>\n</p>\n\n> **不是远程桌面、VNC 或模拟器。**  \n> 这是直接裸金属运行在高通 **骁龙 8 Gen 5（SM8845P / 8 核 Oryon）+ Adreno 829 Metal GPU + 306 GiB UFS 4.0** 上的**原生 ARM64e macOS 27.3（Golden Gate `26C5035r`）**——支持 **60/90/120/144Hz OLED 真高刷与原生亮度滑块**、**原生 AirDrop**、**AV1 10-bit 硬解**、**SuperVOOC 67W + 第三方 USB-PD PPS 快充**、**OPPO Pencil 3 主动笔**、**类 iPadOS 触控/软键盘/自动旋屏/锁屏套件**，以及**脱线无损 Android ↔ macOS 双系统**。\n\n[更新日志 (v0.5.0)](CHANGELOG.md) · [AI 一句话引导](#ai-agent-一句话自动引导启动) · [降级解锁与 Root](docs/UNLOCK_AND_ROOT_GUIDE.md) · [新增用户从零装机 (0→1)](docs/FIRST_TIME_INSTALL.md) · [存量用户安全升级 (→v0.5.0)](docs/UPGRADE_GUIDE.md) · [从源码构建](docs/BUILD_FROM_SOURCE.md) · [日常启动](docs/BOOT_GUIDE.md) · [无损双系统](docs/DUALBOOT_GUIDE.md) · [风险说明](#风险说明与免责声明) · [校验清单](releases/SHA256SUMS.txt)\n\n</div>\n\n---\n\n> **最新版本 [`v0.5.0`](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release/releases/tag/v0.5.0)**：新增 **USB-C DisplayPort Alt-Mode 原生外接双屏 + DP/USB-C 数字音频（`AppleUSBAudio`）+ 有源 PD 扩展坞边充边用**、**虚拟键盘 K1–K5 呼出与打字延迟全面根治**、**100% 开源合规整改与双槽 OTA v2.0（支持纯开源极速更新与免电脑平板本机增量编译）**，以及全新 `scripts/prepare_runtime_inputs.py`（存量用户 3 秒复用现有 `p17` 免编 Mesa/Rust）。  \n> 完整版本历史见 **[CHANGELOG.md](CHANGELOG.md)** · 全新用户请看 **[docs/FIRST_TIME_INSTALL.md](docs/FIRST_TIME_INSTALL.md)** · 存量用户（`v0.1.0`–`v0.4.0`）100% 无损升级请看 **[docs/UPGRADE_GUIDE.md](docs/UPGRADE_GUIDE.md)**。\n\n---\n\n## AI Agent 一句话自动引导启动\n\n本仓库内置面向 AI 助手的安全规范 **[AGENTS.md](AGENTS.md)**（只读体检先行、严禁盲刷关键分区与 `EF00` 误设、自动核验 SHA-256 与机型）。用 **Claude Code / Codex / Cursor / Antigravity / T3 Code** 打开本仓库，直接发送以下任意一句话即可自动执行：\n\n- **① 全新用户从零装机（0→1，构建 16.4 GiB 根盘 + 提取本机固件 + 本地构建镜像 + 首次 `--init-data`）**：\n  > 请严格阅读并遵守本仓库的 `AGENTS.md`、`docs/BUILD_FROM_SOURCE.md` 与 `docs/FIRST_TIME_INSTALL.md`，先运行 `scripts/check_prereqs.sh` 只读体检我这台 OPPO Pad Mini (`OPD2515`) 还缺少哪些前置条件，带我完成 `scripts/build_shngroot.py`、`scripts/extract_vendor_fw.sh --for-build`、`scripts/setup_build.sh`、`scripts/prepare_runtime_inputs.py`（生成 Data 种子与 GPU/TrustCache）和 `scripts/build_and_audit.sh`（涉及写盘的步骤必须先备份并征得我明确确认），就绪后完成首次 `--init-data` 引导并部署外置固件与开源随行套件。\n\n- **② 日常零写盘纯内存启动**：\n  > 请严格阅读并遵守本仓库的 `AGENTS.md`，先运行 `scripts/check_prereqs.sh` 只读检查环境与 GBL (`canoe`) 状态，全部就绪后用 `scripts/boot_macos.sh`（默认引导本地构建的 `out/opd2515-stage6b.img`，或通过 `--image` 指定）纯内存零写盘启动原生 macOS 27.3。\n\n- **③ 部署脱离电脑线无损双系统**：\n  > 请严格阅读并遵守本仓库的 `AGENTS.md` 与 `docs/DUALBOOT_GUIDE.md`，先做只读体检和 GPT/`efisp` 完整备份，展示变更清单与 1 分钟回滚方案并经我明确确认后，再部署 `0700` FAT32 双系统引导。\n\n- **④ 存量用户从旧版无损升级（`v0.1.0`–`v0.4.0` → 最新版，保留全部个人数据，512 GB / 256 GB 通用）**：\n  > 请严格阅读并遵守本仓库的 `AGENTS.md`、`docs/BUILD_FROM_SOURCE.md` 与 `docs/UPGRADE_GUIDE.md`，绝不要使用 `--init-data`。先用 `git fetch origin && git reset --hard origin/main` 对齐最新源码；备份我的 `p17 unixnu_esp` 后，用 `scripts/prepare_runtime_inputs.py import-from-esp` 3 秒导入我现有的 `.gpuaddon`/`.trustcache`/`scratch-data.img`（免编 Mesa/Rust），运行 `scripts/build_and_audit.sh` 编译新版 `out/opd2515-stage6b.img`，",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 241,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 3,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 241, gitleaks: 0, osv: 0; critical=0, high=3"
+    },
+    "analysis": {
+      "full_name": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "summary": "Проект предоставляет полностью нативную версию macOS 27.3, работающую на планшете OPPO Pad Mini (OPD2515) с процессором Snapdragon 8 Gen 5. Он включает в себя инструкции по установке, двойной загрузке и поддержку iPadOS‑подобного UX, включая автоматическую ориентацию и виртуальную клавиатуру.",
+      "usefulness": "Подходит для энтузиастов и разработчиков, желающих превратить планшет OPPO в полноценный ARM‑мак, а также для тех, кто ищет альтернативу эмуляции или удалённого доступа к macOS.",
+      "uniqueness": "В отличие от эмуляторов и удалённых решений, проект работает напрямую на железе, обеспечивает нативную производительность, поддержку аппаратного ускорения и полноценный двусторонний переход между Android и macOS.",
+      "pros": [
+        "Нативная ARM64e macOS 27.3",
+        "Поддержка высоких частот OLED и AV1 декод",
+        "Полный набор инструкций по установке и двойной загрузке",
+        "Документация по безопасности и обновлениям"
+      ],
+      "cons": [
+        "Наличие 3 высоких уязвимостей в bandit",
+        "Отсутствие лицензии (NOASSERTION)",
+        "Документация на китайском, английский вариант ограничен"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "hardware",
+        "embedded"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.635
+  },
+  {
+    "raw": {
+      "full_name": "Sudhendra/pretrain-index",
+      "html_url": "https://github.com/Sudhendra/pretrain-index",
+      "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+      "stars": 1507,
+      "forks": 412,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-19T21:14:14Z",
+      "pushed_at": "2026-12-21T07:48:15Z",
+      "topics": [
+        "ai-agents",
+        "cloudflare-pages",
+        "foundation-models",
+        "knowledge-base",
+        "llm",
+        "machine-learning",
+        "mcp",
+        "mcp-server",
+        "multimodal",
+        "pretraining"
+      ],
+      "readme_excerpt": "# pretrain-index\n\n**Live:** [https://pretrain-index.pages.dev](https://pretrain-index.pages.dev) · **Scalar API Docs:** [/docs/](https://pretrain-index.pages.dev/docs/) · **Remote MCP:** `https://pretrain-index.pages.dev/mcp` · **HF Dataset:** [Sudhendra/pretrain-index](https://huggingface.co/datasets/Sudhendra/pretrain-index) · **Codeberg Mirror:** [Sudhendra/pretrain-index](https://codeberg.org/Sudhendra/pretrain-index) · **Agent Playbook:** [/AGENTS.md](https://pretrain-index.pages.dev/AGENTS.md)\n\nA Markdown-first, agent-optimized index and lite-graph of foundation model pre-training techniques—from classic foundations to bleeding-edge methods and practitioner lore, across all **8 pillars (27 categories)**, **9 modalities** (text, vision, audio, video, native multimodal, world models, robotics/VLA, bio/scientific), and **all scale regimes** (`<500M` speedruns to `100B+` frontier runs).\n\n## Corpus Snapshot\n\n- **354** primary-source pre-training technique specs (clean-room prose, code-vs-paper gotchas, knobs, 100-step smoke tests, **749** cited observations)\n- **1,450** typed lite-graph edges (`949 synergizes_with`, `276 evolved_from`, `137 requires`, `88 conflicts_with`) — `0` isolated nodes, `0` chronology inversions, `0` asymmetric conflicts\n- **24** frontier lab folders (`labs/<lab-id>/README.md` + **13** modular model sub-dossiers) tracking accelerator fleets (NVIDIA H100/H200/H800/GB200/GB300/Vera Rubin, Google TPU v4–v7 Ironwood & TPU 8t/8i, AWS Trainium1/2/3, AMD MI250X/MI300X, Microsoft Maia 200), interconnect topologies (InfiniBand, RoCEv2/MetaRoCE/Spectrum-X/HPN 7.0, 3D Torus ICI & Virgo DCN, NeuronLink-v2–v4, Slingshot), failure ops, and lab-specific pre-training alchemy through Dec 2026 across Google DeepMind, Anthropic, OpenAI, NVIDIA, Meta FAIR/MSL, DeepSeek, Moonshot Kimi, Hugging Face, Mistral, Zhipu GLM, MiniMax, Alibaba Qwen, xAI/SpaceXSI, ByteDance Seed, AllenAI OLMo, Apple, Microsoft, Cohere, Swiss AI, AWS, IBM, TII, Databricks, and Open Speedruns\n- **39** end-to-end composed milestone recipes (2017 Transformer & BERT through GPT-3, Chinchilla, PaLM, Llama 3/4, DeepSeek-V3/V3.2/V4, Qwen 3, Kimi K2/K3, Gemma 3/4, MiniMax-01/M2, GLM-4.5/5, Apertus, Nemotron-H/3, OLMo 2/3, SmolLM 3, modded-nanogpt 2026, SD3/Flux, Wan 2.1, HunyuanVideo, LTX-2, SolarWM, V-JEPA 2, DINOv3, Moshi, π0 VLA, ESM3, AlphaFold 3, Evo 2)\n- **14** symptom-driven triage & engineering playbooks\n- **17** active frontier open problems & expired-bottleneck hypotheses\n- **1,104** live-verified canonicalized primary sources (`npm run verify:sources`, browseable in [SOURCES.md](SOURCES.md) or `/api/v1/sources`)\n\n## Sources, Methodology & Attribution\n\nTransparency about where information comes from and how reliable each claim is sits at the core of `pretrain-index`:\n\n- **Primary sources only:** Every technique (`354/354`), frontier lab dossier (`24/24`), and composed recipe cites verifiable, publicly accessible literature — peer-reviewed papers (`doi.org`, PMLR, USENIX), arXiv preprints and frontier technical reports (`arxiv.org`), and public open-source training codebases/logs (`github.com`, e.g., `KellerJordan/modded-nanogpt`, `karpathy/nanochat`, `ArcInstitute/evo2`, OLMo, DeepSeek, Meta, NVIDIA, Google DeepMind, Moonshot/Kimi, Physical Intelligence, Kyutai, Thinking Machines). See the complete auto-generated bibliography in [SOURCES.md](SOURCES.md) or browse interactively at [pretrain-index.pages.dev/#sources](https://pretrain-index.pages.dev/#sources).\n- **Schema-enforced provenance:** Every empirical metric in `observations[]` is validated by [src/schema.ts](src/schema.ts) to require a valid `source_url` and a specific `locator` (`Table`, `Section`, `Fig.`, or `PR`).\n- **Honest epistemic tiers (`T1`–`T5`):** Claims are explicitly separated into replicated controlled ablations (`T1`), single controlled ablations (`T2`), unablated frontier production adoption (`T3`), practitioner lore (`T4`), and untested hypotheses (`T5`) so tribal knowledge",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 2; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "Sudhendra/pretrain-index",
+      "summary": "pretrain-index – Markdown‑first knowledge base and lite‑graph of foundation model pre‑training techniques, covering 8 pillars, 9 modalities and all scale regimes.",
+      "usefulness": "Нужен исследователям, инженерам и агентам, работающим с LLM и multimodal моделями, для быстрого доступа к спецификациям, графу взаимосвязей и практическим наблюдениям.",
+      "uniqueness": "В отличие от обычных датасетов, проект объединяет чистый Markdown‑контент, интерактивный граф, REST/Scalar API и MCP‑интеграцию, а также поддерживает живую валидацию источников.",
+      "pros": [
+        "Обширный набор спецификаций (354) и графа (1 450 edges)",
+        "Поддержка 9 модальностей и 8 pillars",
+        "REST/Scalar API и MCP для интеграции",
+        "Live‑верификация источников"
+      ],
+      "cons": [
+        "Наличие одного high‑severity уязвимости в отчёте безопасности",
+        "Лицензия NOASSERTION, что ограничивает юридическую ясность",
+        "Документация фрагментарна, но в целом достаточна"
+      ],
+      "audience": [
+        "backend",
+        "data-science",
+        "ml",
+        "ai-agents",
+        "devops"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.627
+  },
+  {
+    "raw": {
+      "full_name": "TiElixir/blender-anything",
+      "html_url": "https://github.com/TiElixir/blender-anything",
+      "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+      "stars": 1794,
+      "forks": 135,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-12-16T12:56:18Z",
+      "pushed_at": "2026-12-21T02:13:38Z",
+      "topics": [
+        "3d-reconstruction",
+        "agent-skills",
+        "blender",
+        "camera-tracking",
+        "claude-code",
+        "python"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <img src=\"docs/assets/hero.svg\" width=\"100%\" alt=\"BLENDER-ANYTHING. Film a place on your phone, get it back in Blender at real size. A small room is drawn half as a wireframe and half solid, with labels: clock, plus or minus 4 cm; floor tiles, 60 cm; box depth, guess.\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"https://discord.gg/NrqmXJup49\"><img src=\"https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white\" alt=\"Join the Discord server\" /></a>\n  <br /><a href=\"https://discord.gg/NrqmXJup49\"><b>Join the Discord</b></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/TiElixir/blender-anything/actions/workflows/test.yml\"><img src=\"https://github.com/TiElixir/blender-anything/actions/workflows/test.yml/badge.svg\" alt=\"Test status\" /></a>\n  <a href=\"https://www.blender.org/download/\"><img src=\"https://img.shields.io/badge/Blender-5-f0a33a?logo=blender&logoColor=white\" alt=\"Blender 5\" /></a>\n  <a href=\"https://www.python.org/downloads/\"><img src=\"https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white\" alt=\"Python 3.10 or newer\" /></a>\n  <a href=\"#quick-start\"><img src=\"https://img.shields.io/badge/Claude_Code-plugin-d97757?logo=claude&logoColor=white\" alt=\"Claude Code plugin\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-3fb950\" alt=\"MIT license\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\"><b>Quick start</b></a> ·\n  <a href=\"#what-to-give-it\"><b>What to give it</b></a> ·\n  <a href=\"#how-it-works\"><b>How it works</b></a> ·\n  <a href=\"#how-well-it-works\"><b>Accuracy</b></a> ·\n  <a href=\"#documentation\"><b>Docs</b></a>\n</p>\n\n**Give your coding agent a video of a real place. It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed.**\n\n<p align=\"center\">\n  <img src=\"docs/assets/hero.gif\" width=\"626\" alt=\"Four square views of one camera move, playing in step. Top left: a phone pans across a room with a hanging egg chair, patterned curtains, a red wardrobe and a cuckoo clock. Top right: the same shot made in Blender. Bottom left: the scene as a white wireframe on black. Bottom right: the scene in plain grey Workbench shading.\" />\n  <br /><sub>Four views of the same moment: the phone video, the Blender scene rebuilt from it, its wireframe, and the model in Workbench.<br />It is ordinary geometry that you can select, edit and light again. This room was made with Claude Opus 5.5 at xhigh effort.</sub>\n</p>\n\n## What you get\n\n| | |\n|---|---|\n| **A solved camera** | The phone's position for each marked frame, worked out together with the walls, ground, roofs and objects. |\n| **Real sizes** | Everything in metres, scaled from floor tiles, bricks or one known door height. |\n| **Matched light** | The phone's changing exposure and lens glow are fitted, then colours are corrected against the footage. |\n| **The same shot** | A camera in the scene follows your phone's path. |\n| **The evidence** | Every object is listed as measured, estimated or guessed, with an error in centimetres where there is one. |\n\nIt is an agent skill plus ordinary Python scripts, and the scripts run on your computer. Your agent does see the frames it looks at, so its provider's privacy terms apply to them.\n\n## Quick start\n\nYou need [Blender 5](https://www.blender.org/download/), [ffmpeg](https://ffmpeg.org/download.html) and Python 3.10 or newer.\n\n**1. Install the plugin** in Claude Code:\n\n```\n/plugin marketplace add TiElixir/blender-anything\n/plugin install blender-anything@blender-anything\n```\n\n**2. Ask:**\n\n> Rebuild this room in Blender from D:\\videos\\living-room.mp4. The floor tiles are 60 cm, and floorplan.jpg is my robot vacuum's map.\n\nYour agent installs the Python packages it needs into a `.venv` folder inside your project. Your other Python installs are left alone.\n\nOther agents that read `SKILL.md` folders can use `skills/blender-anything` directly. Only Claude Cod",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 14,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 14, gitleaks: 0, osv: 0; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "TiElixir/blender-anything",
+      "summary": "Библиотека, позволяющая снимать видео места с телефона, а затем автоматически восстанавливать сцену в Blender с точными размерами и освещением. Она измеряет положение камеры, масштабирует объекты и генерирует метки измерений.",
+      "usefulness": "Подходит для 3D‑артистов, архитекторов и разработчиков, которым нужно быстро перенести реальные помещения в цифровую среду без ручного моделирования.",
+      "uniqueness": "Интегрирует алгоритмы отслеживания камеры, измерения размеров и генерации меток в одном пакете, поддерживает работу как в Blender 5, так и через Claude Code плагин.",
+      "pros": [
+        "Высокая точность измерений (±4 см)",
+        "Автоматическая генерация меток",
+        "Поддержка Blender 5 и Python 3.10+",
+        "Активное сообщество и Discord‑поддержка"
+      ],
+      "cons": [
+        "Наличие 14 предупреждений Bandit, один из которых high",
+        "Отсутствует подробная документация по настройке и расширению",
+        "Меньше примеров использования в реальных проектах"
+      ],
+      "audience": [
+        "backend",
+        "data-science",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.618
+  },
+  {
+    "raw": {
+      "full_name": "yushu-ing/MacOverseas",
+      "html_url": "https://github.com/yushu-ing/MacOverseas",
+      "description": "【Mac解锁助手 / MacOverseas】（原名：Mac外区伴侣）原生 macOS 跨区 Apple 生态体检与解锁启动台 · Native macOS Apple Intelligence & ecosystem unlock launchpad（Liquid Glass · 简体中文 / 日本語 / English）",
+      "stars": 1219,
+      "forks": 95,
+      "language": "Swift",
+      "license": "GPL-3.0",
+      "created_at": "2026-12-16T07:40:07Z",
+      "pushed_at": "2026-12-21T11:08:42Z",
+      "topics": [
+        "cat-app",
+        "liquid-glass",
+        "macos",
+        "swiftui"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n<img src=\"assets/icon.png\" alt=\"Mac解锁助手 (MacOverseas) — macOS Apple Ecosystem Unlock App Icon\" width=\"96\" />\n\n# Mac解锁助手（MacOverseas）\n\n<p>\n  <b>简体中文</b> · <a href=\"README.ja.md\">日本語</a> · <a href=\"README.en.md\">English</a>\n</p>\n\n**原生 macOS 跨区 Apple 生态体检与解锁启动台。**  \n<sub>Native macOS unlock tool to diagnose &amp; **unlock** Apple Intelligence, ChatGPT Extension, Siri Any-Model Bridge, Apple News, Global Maps &amp; iCloud+ Private Relay.</sub>\n\n开机免密码只读体检 · 内置跨区定位与硬件区码解锁 · 原生 Liquid Glass 质感 · 支持简体中文 / 日本語 / English  \n支持 Apple Silicon（M 系列）与 Intel 芯片 · 需 macOS 13 及以上（macOS 26+ 自动启用液态玻璃）  \n<sub>※ <b>Siri AI / Apple 智能</b>、<b>ChatGPT 扩展</b>与 <b>Siri 使用任何模型</b>受苹果硬件限制仅支持 <b>Apple Silicon（M 系列）</b>，Intel 芯片无法解锁，仅支持 Apple News / 国际版地图等其余 5 项免 SIP 外区功能。</sub>\n\n<p>\n  <img src=\"https://img.shields.io/badge/macOS-13%2B%20%7C%20Liquid%20Glass%2026%2B-111827?style=flat-square&logo=apple&logoColor=white\" alt=\"macOS 13+\" />\n  <img src=\"https://img.shields.io/badge/Arch-Apple%20Silicon%20%26%20Intel-2563EB?style=flat-square\" alt=\"Universal 2\" />\n  <img src=\"https://img.shields.io/badge/Version-v1.3.3-EA580C?style=flat-square\" alt=\"Version v1.3.3\" />\n  <img src=\"https://img.shields.io/badge/Languages-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20English-7C3AED?style=flat-square\" alt=\"Languages 简体中文 | 日本語 | English\" />\n  <img src=\"https://img.shields.io/badge/License-GPL--3.0%20%2F%20Apache--2.0-16A34A?style=flat-square\" alt=\"License GPL-3.0 / Apache-2.0\" />\n</p>\n\n<p>\n  <a href=\"https://github.com/yushu-ing/MacOverseas/releases/download/v1.3.3/MacOverseas-1.3.3-macOS-Universal.dmg\"><img src=\"assets/btn-download.png\" alt=\"下载最新版本 v1.3.3 (Universal 2 DMG)\" width=\"368\" /></a>\n</p>\n\n[📦 全部版本 / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [💬 问题反馈](#问题反馈与交流) · [✨ 8 大解锁场景](#覆盖的-8-大外区解锁场景) · [🚀 快速上手](#怎么用) · [🛡 权限与隐私](#权限边界风险声明与网络隐私披露)\n\n<p>\n  <a href=\"https://yushu.ing\"><picture><source\n    media=\"(prefers-color-scheme: dark)\" srcset=\"assets/studio/yushu.svg#dark\" /><img\n    src=\"assets/studio/yushu.svg\" width=\"24%\" height=\"76\" alt=\"宇数工作室 · yushu.ing\" /></picture></a><a href=\"assets/qr-wechat.png\"><picture><source\n    media=\"(prefers-color-scheme: dark)\" srcset=\"assets/studio/wechat.svg#dark\" /><img\n    src=\"assets/studio/wechat.svg\" width=\"19%\" height=\"76\" alt=\"公众号 · 小宇黑科技，查看二维码\" /></picture></a><a href=\"https://space.bilibili.com/82363089\"><picture><source\n    media=\"(prefers-color-scheme: dark)\" srcset=\"assets/studio/bilibili.svg#dark\" /><img\n    src=\"assets/studio/bilibili.svg\" width=\"19%\" height=\"76\" alt=\"B 站 · 小宇Boi\" /></picture></a><a href=\"https://x.com/xiaoyuboi\"><picture><source\n    media=\"(prefers-color-scheme: dark)\" srcset=\"assets/studio/x.svg#dark\" /><img\n    src=\"assets/studio/x.svg\" width=\"19%\" height=\"76\" alt=\"X · @xiaoyuboi\" /></picture></a><a href=\"https://github.com/yushu-ing/.github/blob/main/profile/QQ.md\"><picture><source\n    media=\"(prefers-color-scheme: dark)\" srcset=\"assets/studio/qq.svg#dark\" /><img\n    src=\"assets/studio/qq.svg\" width=\"19%\" height=\"76\" alt=\"QQ · 复制号码或加入频道\" /></picture></a>\n</p>\n\n<img src=\"assets/preview-home.png\" alt=\"Mac解锁助手 (MacOverseas) 主界面：macOS Unlock Launchpad 全部已就绪与 8 项外区能力\" width=\"760\" />\n\n</div>\n\n## 问题反馈与交流\n\n使用中遇到问题、有功能建议或想交流折腾心得，**优先推荐通过 QQ 频道反馈**（方便贴图排查、响应最快），也可以通过微信公众号、X（Twitter）或直接提交 GitHub Issue 联系小宇：\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"33%\">\n      <img src=\"assets/qr-wechat.png\" alt=\"微信公众号二维码\" width=\"148\" /><br />\n      <b>微信公众号</b><br />\n      <sub>扫码关注 · 教程更新与留言反馈</sub>\n    </td>\n    <td align=\"center\" width=\"33%\">\n      <img src=\"assets/qr-qq-channel.png\" alt=\"QQ 频道二维码：小宇黑科技\" width=\"148\" /><br />\n      <b>QQ 频道 · 优先推荐</b><br />\n      <sub>小宇黑科技 · 频道号 <code>XiaoyuBoi001</code></sub>\n    </td>\n    <td align=\"center\" width=\"34%\">\n      <b>在线直达渠道</b><br /><br />\n      <a href=\"https://x.com/xiaoyuboi\"><img src=\"https://img.shields.io/badge/Follow-@xiaoyuboi-111827?style=for-the-badge&logo=x&logoColor=white\" alt=\"X @xiaoy",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 14,
+      "gitleaks_findings": 1,
+      "critical_count": 0,
+      "high_count": 1,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 14, gitleaks: 1; critical=0, high=1"
+    },
+    "analysis": {
+      "full_name": "yushu-ing/MacOverseas",
+      "summary": "MacOverseas – native macOS приложение для диагностики и разблокировки функций Apple в разных регионах, включая Siri, ChatGPT Extension и Apple News. Оно поддерживает Apple Silicon и Intel, работает с macOS 13+ и использует Liquid Glass UI.",
+      "usefulness": "Нужен владельцам Mac, которые хотят обойти региональные ограничения и получить доступ к сервисам Apple без ввода пароля при загрузке.",
+      "uniqueness": "Интегрирует несколько сервисов (Siri, ChatGPT, iCloud+ Private Relay) в одном инструменте, поддерживает кросс‑региональную диагностику и разблокировку, а также использует современный Liquid Glass дизайн.",
+      "pros": [
+        "Поддержка Apple Silicon и Intel",
+        "Кросс‑региональная диагностика и разблокировка",
+        "Многоязычный интерфейс (中文/日本語/English)",
+        "Удобный DMG‑установщик"
+      ],
+      "cons": [
+        "Одна критическая уязвимость в bandit (high severity)",
+        "Документация ограничена README, отсутствуют подробные инструкции по API",
+        "GPL‑3.0 лицензия может ограничивать коммерческое использование"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "macos"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.612
+  }
+]
