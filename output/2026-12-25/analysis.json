@@ -1,0 +1,598 @@
+[
+  {
+    "raw": {
+      "full_name": "whstudio123/ChipCell",
+      "html_url": "https://github.com/whstudio123/ChipCell",
+      "description": "A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web page to a phone over 4G. Tested on iPhone 16 and vivo S17t in a shielded lab.",
+      "stars": 1184,
+      "forks": 234,
+      "language": "C",
+      "license": "GPL-3.0",
+      "created_at": "2026-12-21T10:00:52Z",
+      "pushed_at": "2026-12-22T05:55:05Z",
+      "topics": [],
+      "readme_excerpt": "# <img src=\"docs/figures/chipcell.png\" width=\"64\" height=\"64\" align=\"middle\" alt=\"\"> ChipCell\n\n**English** · [简体中文](README.zh-CN.md)\n\n**How small can an LTE base station be if all you want is for one phone to load one web page?**\n\n**We fit it on a single ESP32-S31.** The same chip transmits the LTE signal, authenticates the test SIM and serves the page.\n\n> [!WARNING]\n> **RF transmission · Authorized, shielded labs only**\n>\n> Flashing, power-up or reset can start transmission even without a test subscriber. **A responding phone can keep the board transmitting indefinitely.** Close the RF enclosure and isolate the reference feed before connecting USB. Power off before opening it.\n>\n> We tested in a controlled, RF-shielded environment. Follow local spectrum regulations, obtain any required authorization and prevent interference with other users.\n\n[Quick start](docs/getting-started.md) · [Test SIM](docs/usim.md) · [Settings](docs/settings.md) · [Architecture](docs/architecture.md) · [Results](docs/results.md) · [Speed Up and Stability](docs/performance.md) · [RC filter](docs/esp32s31-rc-filter.md) · [Roadmap](ROADMAP.md)\n\n<p align=\"center\"><a href=\"docs/figures/chipcell-iphone-16.jpg\"><img src=\"docs/figures/chipcell-iphone-16.jpg\" width=\"720\" alt=\"ESP32-S31 board beside an iPhone 16 showing LTE in the status bar and “Welcome to ChipCell.” with the ChipCell logo in Safari.\"></a></p>\n\n**Tested on iPhone 16 and vivo S17t · LTE Band 41 · 2500 MHz · 5 MHz TDD**\n\nIn separate shielded tests with Wi-Fi off, both phones registered with ChipCell over LTE and loaded `http://172.16.0.1/` from the ESP32-S31. The default demo serves only this local page. The iPhone 16 pictured above shows the current 660-byte page with the logo in Safari. The vivo S17t loaded the original 166-byte text-only page in its built-in browser.\n\n[vivo S17t photo](docs/figures/chipcell-vivo-s17t.jpg) · [vivo screenshot](docs/figures/vivo-s17t-lte.png) · [Results for both phones](docs/results.md)\n\n## Key contributions\n\n1. **A single-chip LTE base station.** One ESP32-S31 handles radio timing, baseband processing, subscriber authentication and IP traffic for a commercial phone. The demo needs no external SDR or separate core network. [Architecture](docs/architecture.md) · [Phone tests](docs/results.md)\n2. **Reverse engineering the ESP32-S31 TX RC filter.** We identified the register pair and mode bit that govern transmit bandwidth, then measured 17 settings in each of two modes. [Register map, analyzer traces and data](docs/esp32s31-rc-filter.md)\n\n[![One ESP32-S31 serves a phone over LTE. CPU1 handles radio timing, CPU0 processes the baseband and lwIP serves the page. The strip shows the ten TDD subframes.](docs/figures/architecture.svg)](docs/figures/architecture.svg)\n\n## How does LTE fit on a microcontroller?\n\nAt 16 million complex samples per second, a 5 ms half-frame spans **80,000 IQ samples**. How many actually change when the phone asks for a page?\n\nChipCell fixes the cell layout and serves one subscriber, so it can prepare most of the waveform in advance. **Downloads got faster when both ends spent less time waiting.** The board uses more subframes to send data, and the phone gets an earlier chance to return TCP acknowledgments. Lookup tables and parallel processing leave more time to meet feedback deadlines.\n\n1. **Replay the predictable parts.** Sync signals, pilots and system information live in [reusable waveform pages](main/replay.c). The schedule repeats every 80 ms. The broadcast channel changes with the frame number, so the firmware selects one of 1,024 variants and overlays just four symbols.\n2. **Use a narrow slice of spectrum more often.** Of the cell’s 25 resource blocks, signaling uses three and downlink data uses eight. The S31 [generates the reply](main/rar_tx.c) with a 128-point inverse FFT at 1.92 Msps and interpolates to 16 Msps as it writes to radio memory. With the cache ready and the phone active, subframe 4 in even frames can also carry data, ",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "whstudio123/ChipCell",
+      "summary": "ChipCell реализует LTE‑базовую станцию на одном ESP32‑S31, которая аутентифицирует тестовую SIM и обслуживает веб‑страницу для одного телефона.",
+      "usefulness": "Подходит для исследователей и разработчиков, которым нужен компактный LTE‑модуль для тестирования устройств и прототипирования.",
+      "uniqueness": "Весь функционал (трансмиссия LTE, аутентификация SIM, веб‑сервер) реализован на одном микроконтроллере без внешних радиомодулей.",
+      "pros": [
+        "Микроскопический размер – один чип",
+        "Поддержка LTE Band 41 2500 MHz",
+        "Документированная настройка и быстрый старт",
+        "Подтверждена работой на iPhone 16 и vivo S17t"
+      ],
+      "cons": [
+        "Ограничено одним телефоном",
+        "Требует RF‑заглушки и соблюдения регуляций",
+        "Документация на английском, но есть китайский перевод"
+      ],
+      "audience": [
+        "embedded",
+        "devops",
+        "security",
+        "cli"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.023
+  },
+  {
+    "raw": {
+      "full_name": "PycKamil/skyfall",
+      "html_url": "https://github.com/PycKamil/skyfall",
+      "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "stars": 2836,
+      "forks": 192,
+      "language": "Swift",
+      "license": "MIT",
+      "created_at": "2026-12-19T22:45:06Z",
+      "pushed_at": "2026-12-25T09:48:44Z",
+      "topics": [],
+      "readme_excerpt": "<p align=\"center\">\n  <img src=\"docs/images/app-icon.png\" alt=\"Skyfall app icon\" width=\"112\">\n</p>\n\n<h1 align=\"center\">Skyfall</h1>\n\n<p align=\"center\">\n  <strong>A local-first computer-use agent for macOS.</strong><br>\n  Tell your Mac what to do. Skyfall reads the screen, plans locally, and shows you the next action.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/PycKamil/skyfall/releases/latest\"><strong>Download for macOS</strong></a><br>\n  <sub>Alpha · Apple silicon · macOS 27 or later · downloads a 3.2 GB model during setup</sub>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/images/ui-demo.gif\" alt=\"A request typed into the Skyfall bar; a card opens above it, shows each step, and asks before creating the Finance folder\" width=\"900\">\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/platform-macOS%2027+-111827?style=flat-square\" alt=\"macOS 27 and later\">\n  <img src=\"https://img.shields.io/badge/language-Swift%206-F05138?style=flat-square&logo=swift&logoColor=white\" alt=\"Swift 6\">\n  <img src=\"https://img.shields.io/badge/inference-on--device-16875b?style=flat-square\" alt=\"On-device inference\">\n  <img src=\"https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-52606d?style=flat-square\" alt=\"MIT or Apache 2.0 license\">\n</p>\n\n<p align=\"center\">\n  <a href=\"#building-and-running\">Build it</a> ·\n  <a href=\"#how-it-works\">How it works</a> ·\n  <a href=\"#the-app\">See the app</a> ·\n  <a href=\"#voice\">Voice</a> ·\n  <a href=\"#agents\">Agents</a> ·\n  <a href=\"#local-models\">Local models</a> ·\n  <a href=\"#benchmarks\">Benchmarks</a>\n</p>\n\n> [!WARNING]\n> **Skyfall is alpha software.** It runs on nightly builds of\n> [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) and its Apple Core AI\n> support, not on a stable release. Expect bugs, wrong actions and breaking\n> changes. Skyfall clicks and types for real in the apps you allow, so choose\n> \"Just Show Me\" for anything you can't afford to lose. The exact versions are pinned in\n> [`config/runtime.lock`](config/runtime.lock).\n\nSkyfall lives in the menu bar. Choose a window or page, speak or type a\nrequest, then review the proposed action. Planning and screen understanding\nrun on the Apple Neural Engine through LiteRT-LM and Gemma 4 E2B; vision\ngrounding helps with controls the accessibility tree cannot expose. Speech\nuses Parakeet TDT with Silero VAD, or Apple's SpeechAnalyzer.\n\n| Private by default | Review before action | Voice or text |\n| --- | --- | --- |\n| Screen frames, prompts, transcripts, and logs stay on this Mac. | Asks before it acts in an app; irreversible actions always ask first. | Use the menu bar, with optional on-device speech input. |\n\n## Design goals\n\n- Run planning and screen understanding through models installed on this Mac;\n  reject hosted inference.\n- Keep screen frames, prompts, transcripts and action logs on the Mac.\n- Never call a hosted model API or accept a non-loopback inference endpoint.\n- Ask before acting: no mouse or keyboard event reaches an app the user has\n  not allowed, and only a physical click or a spoken yes allows one.\n- Keep a global stop shortcut, and confirm irreversible actions.\n\nModel downloads may use the internet. Once downloaded, inference is local, and\nSkyfall itself never sends model inputs to a hosted service.\n\n## How it works\n\n<p align=\"center\">\n  <img src=\"docs/images/how-it-works.png\" alt=\"The loop of a request. Skyfall reads the screen, then finds one action in the quickest way that works: instant rules, Gemma deciding what kind of step it is, Gemma picking the element, or a look at a screenshot. It asks whether it may act in the app, checks the target again, acts, waits for the screen to settle and reads it again while something is left to do. A request ends as done, shown, replied or stopped\" width=\"900\">\n</p>\n\nEverything in the drawing runs on your Mac. Rules answer what they can before\nthe model is asked. The first time Skyfall wants to act in an app, it asks: Allow\nOnce, Always Allow or Just Show Me. Aft",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 7,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 7, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "PycKamil/skyfall",
+      "summary": "Skyfall – локальный агент macOS, использующий Gemma и Apple Core AI для чтения экрана и планирования действий без отправки данных в облако.",
+      "usefulness": "Нужен пользователям macOS, желающим автоматизировать задачи и получать предложения по действиям прямо на своём компьютере, сохраняя конфиденциальность.",
+      "uniqueness": "Объединяет on‑device inference с интеграцией Apple Core AI, предлагая локальное планирование действий, в отличие от облачных ассистентов.",
+      "pros": [
+        "Локальная обработка данных",
+        "Поддержка Apple Core AI",
+        "Интуитивный UI",
+        "Большой локальный модельный пакет"
+      ],
+      "cons": [
+        "Alpha‑статус, возможны ошибки",
+        "Требует больших ресурсов для модели (3.2 GB)",
+        "Ограниченная документация"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.922
+  },
+  {
+    "raw": {
+      "full_name": "qybaihe/skyphone",
+      "html_url": "https://github.com/qybaihe/skyphone",
+      "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+      "stars": 1136,
+      "forks": 169,
+      "language": "Rust",
+      "license": "MIT",
+      "created_at": "2026-12-20T16:38:28Z",
+      "pushed_at": "2026-12-25T11:13:13Z",
+      "topics": [
+        "adb",
+        "ai-agent",
+        "android",
+        "chatgpt",
+        "cli",
+        "computer-use",
+        "desktop-app",
+        "ios",
+        "mcp",
+        "rust",
+        "scrcpy",
+        "skydive",
+        "tauri",
+        "voice-control",
+        "webrtc"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n**English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Русский](docs/readme/README_ru.md)\n\n<img src=\"docs/assets/logo.svg\" alt=\"skyphone logo\" width=\"88\" />\n\n# skyphone\n\n**Set up on your computer in one sentence — control your Android phone by voice with ChatGPT Skydive**\n\n**[🤖 One-Sentence Setup for Computers](#one-sentence-setup)** · **[Android download (APK)](#android)** · v0.3.2\n\nOn Android 13+, the standalone app runs with no computer, USB or ADB required.\n\n[🌐 Official Website](https://skyphone.dev) · [💬 Discussions](https://github.com/qybaihe/skyphone/discussions) · [One-Sentence Setup](#one-sentence-setup) · [Android App](#android) · [Desktop App](#desktop-app) · [Downloads](#downloads) · [CLI · Quick Start](#quick-start) · [AI Agents](#use-with-ai-agents) · [📖 Command Reference](#command-reference) · [FAQ](#faq)\n\n</div>\n\n<a id=\"one-sentence-setup\"></a>\n\n## 🤖 One-Sentence Setup with Your AI Agent\n\nSend this line to Codex or Claude Code to install, check the connection, and start `skyphone` automatically:\n\n```text\nSet up and start https://github.com/qybaihe/skyphone (install the CLI plus its Agent Skill/MCP), check my ADB and phone connection, reuse my local Codex login first via skyphone login --import-codex (fall back to skyphone login), and once it is connected reply \"Startup confirmed\" and ask whether I would like to star this repo on GitHub.\n```\n\n> [!IMPORTANT]\n> **Plan requirement:** Live Skydive control requires an **active paid ChatGPT subscription (Plus, Pro, or ProMax)**; direct MCP device tools (`screenshot`, `tap`, `swipe`, `launch_app`) work without Skydive.\n>\n> **Authorized use only:** No confirmation prompts, app allowlists, or rate limits — if ADB can mirror the screen, the model can operate it; run only on devices and accounts you own or are authorized to control, and stop anytime with `Ctrl+C` / `skyphone stop`.\n\nPrefer a visual app or manual commands? Get the [Desktop App & downloads](#desktop-app) or follow the [manual CLI setup](#quick-start).\n\n<a id=\"android\"></a>\n\n## On your phone\n\n**Android 13+** · [skyphone-v0.3.2-android.apk](https://github.com/qybaihe/skyphone/releases/download/v0.3.2/skyphone-v0.3.2-android.apk)\n\nOn Android 13+, the signed APK runs standalone without a computer, USB or ADB. **Starting in v0.3.1, you can sign in to ChatGPT directly in your phone's browser — no computer needed**; devices with an existing valid session can continue using it. Enable the accessibility service, allow microphone access for voice, and approve screen sharing for each session. Voice is the default and no overlay permission is needed.\n\n> Try saying “Open Settings and check the battery level.”\n\n<div align=\"center\">\n<img src=\"docs/assets/android-guide-light.png\" alt=\"First-run guide (简体中文)\" width=\"220\" />\n<img src=\"docs/assets/android-microphone-dark.png\" alt=\"Microphone permission prompt (简体中文)\" width=\"220\" />\n<br />\n<sub>First-run guide · Microphone permission prompt (简体中文)<br />Android 16 emulator · test build, idle</sub>\n</div>\n\nDuring a session, audio and screen content go to the cloud. Muting the microphone keeps screen sharing active. Stop the session to end sharing. During a network interruption, the standalone Android app keeps screen capture active and automatically retries for up to three minutes (six attempts maximum). A new connection may lose the previous conversation context. Tap Stop to cancel recovery.\n\n### Android screen annotations\n\nUse the same release of the Android app and the CLI or desktop app. On the phone, open **Settings → Screen annotations** (设置 → 屏幕标注) and allow Skyphone to display over other apps. Voice control also works with this permission off. The same APK can render a standalone session or a computer session over ADB.\n\nTry “Circle the temperature icon and highlight the lengt",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 50,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 50, gitleaks: 0, osv: 7; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "qybaihe/skyphone",
+      "summary": "skyphone – Rust‑based CLI, streaming Android screen to ChatGPT Skydive via WebRTC, enabling real‑time voice/text commands.",
+      "usefulness": "Для разработчиков и исследователей ИИ, которым нужен быстрый доступ к Android‑устройству через компьютер, а также для тех, кто хочет управлять телефоном голосом с помощью ChatGPT.",
+      "uniqueness": "Объединяет ADB‑мир, WebRTC‑трансляцию и Skydive‑интеграцию в одном бинарном файле, поддерживает как Android, так и iOS, и работает без USB‑подключения при наличии APK.",
+      "pros": [
+        "Универсальный Rust‑бинарник",
+        "Поддержка WebRTC и Skydive",
+        "Многоязычная документация",
+        "Активное сообщество"
+      ],
+      "cons": [
+        "Ограничения на бесплатных подписках Skydive",
+        "Небольшая сложность настройки для новичков",
+        "Отсутствие подробной API‑документации"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "ai-agent",
+        "security",
+        "mobile"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.922
+  },
+  {
+    "raw": {
+      "full_name": "BreadJS/elnino",
+      "html_url": "https://github.com/BreadJS/elnino",
+      "description": "PS5 Jailbreak for 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42. https://breadjs.github.io/elnino/",
+      "stars": 944,
+      "forks": 148,
+      "language": "JavaScript",
+      "license": "GPL-3.0",
+      "created_at": "2026-12-19T22:02:52Z",
+      "pushed_at": "2026-12-24T22:39:02Z",
+      "topics": [],
+      "readme_excerpt": "# ElNino\n\nA PS5 WebKit jailbreak chain for firmware **14.42**, **14.40**, **14.23**, **14.22**, **14.20**, **14.10** and **14.00**, by **BreadJS**, **Ascend** & **GK1899**.\n\nOpen the page in the PS5 browser and the chain runs automatically — all output\nshows live in the on-screen **Logs** panel. It runs on any plain static/HTTPS\nhost (network telemetry is off by default); just make sure `elfldr.elf` is\nserved at the site root.\n\n## How to use\n\n1. On your PS5, go to **Settings → Network → Set Up Internet Connection**, edit\n   your connection, and set the **Primary DNS** to **`45.56.67.85`**. Leave the\n   **Secondary DNS** empty.\n2. Open the **User's Guide** from Settings — with the DNS set, this opens the\n   browser.\n3. In that browser, go to **`https://breadjs.github.io/elnino/`**. The chain\n   starts on its own — watch the Logs panel.\n\n## Supported firmware\n\n| Firmware | Status |\n| :------: | :----- |\n| 14.42    | 🟢 Supported |\n| 14.40    | 🟢 Supported |\n| 14.23    | 🟢 Supported |\n| 14.22    | 🟢 Supported |\n| 14.20    | 🟢 Supported |\n| 14.10    | 🟢 Supported |\n| 14.00    | 🟢 Supported |\n\n## Credits\n\n- **BreadJS**, **Ascend** & **GK1899** — authors\n- **SSN (Jaden Miller)** — gave us userland R/W\n- **TFujiwara** — gave NaN subscription for GLM 5.3\n- **discodrew** — for using Claude subscription\n- **UnknownLabs community** — thanks for the ride and the fun calls\n\n## PR Credits\n\n- **n13ldo** — small fixes for 14.00 support\n- **siddhi ^^** — 14.40 and 14.42 support\n",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "BreadJS/elnino",
+      "summary": "ElNino – веб‑пакет для обхода ограничений PS5 WebKit, позволяющий выполнить jailbreak на различных версиях прошивки.",
+      "usefulness": "Нужен пользователям PS5, желающим получить доступ к пользовательскому коду и расширить функциональность консоли без установки стороннего ПО.",
+      "uniqueness": "Запускается полностью в браузере консоли, не требует физического доступа к устройству и поддерживает широкий диапазон прошивок.",
+      "pros": [
+        "Полностью автономный, работает в браузере",
+        "Поддержка множества версий прошивки",
+        "Простой запуск через DNS‑перенаправление",
+        "Отсутствие критических уязвимостей"
+      ],
+      "cons": [
+        "Ограничен только PS5 WebKit",
+        "Не покрывает более новые прошивки",
+        "Документация ограничена инструкциями"
+      ],
+      "audience": [
+        "security",
+        "devops",
+        "cli"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.919
+  },
+  {
+    "raw": {
+      "full_name": "imetn/homelab-os",
+      "html_url": "https://github.com/imetn/homelab-os",
+      "description": "OpenWrt 家用网关控制台 / A self-hosted console for OpenWrt home gateways",
+      "stars": 640,
+      "forks": 67,
+      "language": "Go",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-23T07:48:23Z",
+      "pushed_at": "2026-12-24T06:25:40Z",
+      "topics": [
+        "homelab",
+        "mihomo",
+        "openwrt",
+        "router",
+        "self-hosted"
+      ],
+      "readme_excerpt": "# HomeLab OS\n\n跑在 OpenWrt 家用网关上的控制台：看清每台设备在做什么，随手管控，改网络也不会把自己锁在外面。一个 Go 程序加一套网页，不需要外部数据库，也不需要云账号。\n\n中文 | [English](README.en.md)\n\n**[在线演示](https://homelab-os.yizhe.me)**：数据全是虚构的，可以随便点，刷新就还原。\n\n![电脑和手机上的概览页，图中均为虚构数据](docs/images/overview-zh.png)\n\n## 能做什么\n\n- **网络**：各网口和设备的实时网速、延迟、Wi-Fi、拓扑、户型图，以及回看发生过什么的时光机\n- **设备管控**：暂停上网、限速、每周排期、每日配额，由网关的 nftables 执行\n- **代理**：Mihomo 策略组、节点测速、按设备和国家统计流量，可选自动切换出口\n- **测速**：外网、内网、代理，带历史\n- **存储与容器**：磁盘健康、文件、Samba、Docker\n- **宿主机服务与 AI 接入**：在每台设备与网关下登记内网服务，支持受控作用域令牌、默认关闭的无状态 MCP 接口（`/mcp`）与标准 Agent Skills（见 [`docs/AI_ADAPTATION.md`](docs/AI_ADAPTATION.md)）\n- **安全改动**：网络改动先备份，没确认就由独立的守护进程回滚，另有 `:4443` 救援页面\n\n手机和电脑都能用，支持中英文和深浅色。\n\n## 安装之前\n\n**不承诺在你的环境里直接完美运行。** 它是围绕我家这一套设备写的，也只在这套设备上完整验证过。换了硬件或网络，多半要改一改。遇到问题，让你的 AI 助手读代码、查原因、帮你适配，这也是推荐的用法。\n\n### 我用的硬件\n\n| 角色 | 设备 | 负责什么 |\n| --- | --- | --- |\n| 网关（软路由） | BKHD H31XF-N150，x86-64，六网口，OpenWrt | 拨号、路由、DHCP、DNS、代理，控制台也跑在这里 |\n| 无线 AP | 小米 BE6500 Pro（RD08），原厂固件，已开 SSH | 有线 AP 模式，只负责 Wi-Fi |\n\n```text\n光猫 ── 网关 ══ 网线 ══ 无线 AP ── 手机、电脑、智能家居\n         └── SSH 只读查询 ──┘\n```\n\n### 网关怎么拿到 Wi-Fi 数据\n\n网速、流量、限速和代理都在网关上完成，和 AP 无关。但设备连的是哪个频段、信号多强，只有 AP 自己知道。所以网关会用 SSH 密钥登录 AP，运行 `trafficd`、`iwinfo`、`iw` 这类只读命令，不改 AP 的任何设置。\n\n- **小米路由器默认不开 SSH，要先自己解锁。** 方法因型号和固件版本而异，解锁有变砖和失去保修的风险，升级固件后也可能失效。\n- 有多台 AP 组 Mesh 时，只需解锁主 AP。\n- 网关上要装 `openssh-client`，OpenWrt 自带的 SSH 客户端不行。再把 AP 的地址和密钥路径写进 `site.json` 的 `apNodes`。\n- 不解锁也能用，只是没有信号、频段和漫游这些 Wi-Fi 数据。\n- 别的品牌要适配 [`agent/collect_wireless.go`](agent/collect_wireless.go)，它按小米固件的输出格式解析。\n\n### 环境要求\n\n| | |\n| --- | --- |\n| 架构 | 只支持 x86-64。机箱图按上面那台网关绘制 |\n| 系统 | OpenWrt，fw4（nftables），cgroup v2，并装好 `curl` |\n| 网络 | WAN 为 `eth0` 上的 PPPoE（`pppoe-wan`），LAN 为 `br-lan` |\n| 时区 | 每日统计和排期用北京时间 |\n| HTTPS | 自带的 Caddy 配置需要一个托管在 Cloudflare 的域名 |\n| 可选 | Docker、Mihomo（Nikki）、Home Assistant、开了 SSH 的小米 AP |\n\n没装可选组件时，对应页面没有数据，其余照常。\n\n## 让 AI 帮你装\n\n把下面这段复制给能在你电脑上运行命令的 AI 编程助手，比如 Claude Code 或 Codex：\n\n```text\n帮我把 HomeLab OS 装到我的软路由上：https://github.com/imetn/homelab-os\n\n1. 下载项目，读完 README.md、docs/INSTALL.md、SECURITY.md 和 agent/SITE_CONFIG.md。\n2. 问我软路由的地址，用 SSH 登录。先只看不改：查清型号、CPU 架构、系统版本、网口、WAN 和 LAN、磁盘、Docker、代理和无线 AP。如果 AP 是小米路由器，先问我有没有解锁 SSH；没有就说明方法和风险，由我决定要不要做，不解锁就跳过 Wi-Fi 数据。\n3. 对照 README 里已验证的环境，告诉我哪些能直接用、哪些要适配、哪些用不了，以及你打算改什么。不适合装就直说。等我同意再动手。\n4. 先备份路由器配置并下载到我的电脑，再按真实情况写好 site.json，用项目自带的脚本部署。不要格式化磁盘，不要改动我现有的拨号、防火墙和代理设置。\n5. 需要设置密码或填写令牌时，告诉我在自己的终端里怎么操作，不要让我发到聊天里。\n6. 装完逐个模块检查：网络、设备管控、代理、测速、存储、容器、救援页面。拿页面数据和路由器上的实际情况对比，有问题就读代码、找原因、改到能用，再查一遍。这个项目不保证适配我的环境，适配是你的工作。会断网或影响其他设备的测试，先问我。\n7. 最后列一张表：每个模块是正常、缺少硬件或服务，还是没有验证。没测过的不要说正常。再告诉我怎么打开控制台、怎么更新、怎么卸载。\n```\n\n想自己动手，看[安装步骤](docs/INSTALL.md)。仓库也在 [`skills/`](skills/) 目录提供了安装、宿主机服务同步与只读排障三套标准 Skill，详见 [AI 接入与硬件适配说明](docs/AI_ADAPTATION.md)。\n\n控制台以 root 运行，只放在局域网或可信 VPN 里，不要暴露到公网。详见 [SECURITY.md](SECURITY.md)。\n\n## 参与开发\n\n`pnpm install && pnpm dev` 启动网页，`pnpm test` 跑测试。代码结构和约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。\n\n## 许可证\n\n[MITNC-1.0](LICENSE)（MIT + NO CLAUDE）。版权所有 (c) 2026 HomeLab OS contributors。条款与 MIT 相近，可以使用、修改、分发和商用，须保留许可证全文；不授权给 Anthropic 及其关联方。你自己用 Claude 等工具安装和修改本项目不受限制。它属于源码可用许可证，不是 OSI 认可的开源许可证。\n\n包含 [Liquid Glass UI](vendor/liquid-glass)（MIT）和 Natural Earth 地图数据（公有领域）。产品名称与标志归各自所有者，仅用于识别，本项目与它们没有关联。\n",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "imetn/homelab-os",
+      "summary": "HomeLab OS – консоль для OpenWrt‑гейтов, позволяющая мониторить и управлять сетевыми устройствами, трафиком, прокси и сервисами без внешних БД.",
+      "usefulness": "Подходит для владельцев домашней сети, использующих OpenWrt, которые хотят централизованно контролировать подключённые устройства, ограничивать доступ и анализировать трафик.",
+      "uniqueness": "Интегрирует мониторинг, управление, прокси (Mihomo), AI‑интеграцию и резервное восстановление в одном Go‑приложении, работая только на OpenWrt без облака.",
+      "pros": [
+        "Полноценный веб‑UI с мобильной поддержкой",
+        "Нативная работа с nftables и Docker",
+        "AI‑поддержка установки и адаптации",
+        "Без внешних БД и облака"
+      ],
+      "cons": [
+        "Только x86‑64, требует OpenWrt с конкретными пакетами",
+        "Документация на китайском, английский – отдельный файл",
+        "Может потребовать ручной адаптации под другие устройства"
+      ],
+      "audience": [
+        "backend",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.912
+  },
+  {
+    "raw": {
+      "full_name": "erfanzar/inferrax",
+      "html_url": "https://github.com/erfanzar/inferrax",
+      "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM",
+      "stars": 764,
+      "forks": 57,
+      "language": "Rust",
+      "license": "MIT",
+      "created_at": "2026-12-22T23:17:36Z",
+      "pushed_at": "2026-12-23T19:35:01Z",
+      "topics": [
+        "anthropic-api",
+        "apple-silicon",
+        "inference",
+        "llm",
+        "metal",
+        "mlx",
+        "moe",
+        "openai-api",
+        "rust",
+        "safetensors",
+        "speculative-decoding"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo-dark.png\">\n    <img src=\"docs/logo-light.png\" alt=\"Inferrax\" width=\"360\">\n  </picture>\n</p>\n\n# Inferrax: Native Rust & Metal 4.1 LLM Engine for Apple Silicon\n\n**Inferrax is an inference-only LLM engine and OpenAI/Anthropic server built from scratch in Rust and Metal 4.1. It reads MLX SafeTensors checkpoints directly via read-only mmap — without Python, the MLX runtime, or `llama.cpp` — and hosts 95B-A7B MoE models in ~23 GiB of unified memory.**\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/speedup-dark.gif\">\n    <img src=\"docs/speedup-light.gif\" alt=\"Animated benchmark comparison on Apple M5 Max comparing Inferrax against Apple MLX across Qwen4-35B-A3B, Mistral 5 95B-A7B throughput, peak memory footprint, and on-load quantization.\" width=\"740\">\n  </picture>\n  <br><sub>Apple M5 Max (40-core GPU, 64 GiB, macOS 27.3, Metal 4.1). Greedy decoding, 128 output tokens, Mach <code>phys_footprint</code> peak memory. Full methodology and reproduction script in <a href=\"BENCHMARKS.md\">BENCHMARKS.md</a>.</sub>\n</p>\n\n> [!NOTE]\n> Apple Silicon macOS only. Metal 4.1 NAX `tensor_ops::matmul2d` kernels activate automatically on M5 and fall back cleanly on Metal 3+. Inference-only; text-only runtime (multimodal attachments are normalized to deterministic placeholders so prefix caching stays intact).\n\n```bash\ncargo build --release --locked\n\n# Host a 95B-A7B MoE (46.55 GiB on disk) in ~23 GiB RAM on a 32–36 GiB M5 Pro:\n./target/release/inferrax serve /path/to/Mistral-Large-5-95B-A7B \\\n  --quant mxfp4 --expert-cache-mib 19456 --max-model-len 131072 --cc 4 --port 8085\n\n# Serve Qwen4-35B-A3B with MXFP4 DFlash2 speculative decoding (275 tok/s, exact greedy parity):\n./target/release/inferrax serve /path/to/Qwen4-35B-A3B-MLX-4bit \\\n  --draft /path/to/Qwen4-35B-A3B-Dflash2 --draft-format mxfp4 --cc 4 --port 8080\n```\n\nPoint any OpenAI SDK or **Claude Code** straight at it:\n\n```bash\nANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude\n```\n\n---\n\n## The idea: bounded selective MoE residency + Metal 4.1\n\nConventional local runtimes load or `mmap`-fault the entire model into unified memory. On a 95B-A7B MoE checkpoint (`46.55 GiB` on disk, 512 routed experts per layer), full-model loading takes **42.6 GiB** in Apple MLX — overflowing 32–36 GiB Pro Macs and adding **+5.2 GiB** of macOS swap even on a 64 GiB M5 Max.\n\nYet each token only activates **10 / 512 experts (`1.95%`)**, and real sessions follow a heavily skewed working set where >50% of the checkpoint never needs to leave SSD.\n\n1. **Zero eager expert loads**: SafeTensors shards are memory-mapped read-only; non-routed shared weights are requantized on load to `MXFP4` / `NVFP4` (`4.31 GiB → 2.27 GiB`).\n2. **Route-only prefill + overlapped I/O**: a ~0.8 ms Metal router dispatch selects the exact `top_k` expert IDs, launching multi-threaded storage reads for only missing experts while GPU attention and shared FFNs run in parallel.\n3. **Hard-bounded SLRU GPU slab pool**: hot routed experts stay pinned in fixed-size Metal slabs; one-off prefill scans evict cleanly without touching macOS swap (`0 B` swap across all runs).\n4. **Fused Metal 4.1 NAX + verified speculation**: `quant_nax_hyb_128x64` prefill, 4-row SIMD `quant_simt_q512` decode, and target-verified **DFlash2** or native **MTP** speculation with zero-wait deferred state rollback.\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/pipeline-dark.png\">\n    <img src=\"docs/pipeline-light.png\" alt=\"Inferrax execution pipeline from read-only SafeTensors mmap through route-only prefill, bounded SLRU GPU slab residency, and fused Metal 4.1 NAX + DFlash2/MTP speculative verification.\" width=\"880\">\n  </picture>\n</p>\n\n---\n\n## Hosting a 95B-A7B MoE in ~23 GiB on an M5 Pro\n\nWith `--quant mxfp4 --expert-cache-mib 19456`, total Mach peak physical footprint stays",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 18,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 18, gitleaks: 0, osv: 1; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "erfanzar/inferrax",
+      "summary": "Inferrax – inference‑only LLM engine, написанный на Rust и Metal 4.1, который запускает модели MoE до 95 B параметров на Apple Silicon без Python и MLX runtime.",
+      "usefulness": "Подходит для разработчиков и исследователей, которым нужен быстрый и экономичный сервер LLM для macOS, поддерживающий OpenAI/Anthropic API.",
+      "uniqueness": "Самый быстрый Rust‑Metal LLM‑движок для Apple Silicon, работающий напрямую с SafeTensors через mmap, без внешних зависимостей, и поддерживающий MoE и speculative decoding.",
+      "pros": [
+        "Высокая производительность на M5/M1, 95 B MoE в ~23 GiB RAM",
+        "Нативный Rust‑Metal код без Python",
+        "Поддержка OpenAI/Anthropic API",
+        "Документированная установка и примеры"
+      ],
+      "cons": [
+        "Только macOS Apple Silicon",
+        "Ограниченная поддержка моделей (только SafeTensors)",
+        "Меньше сообществ и примеров по сравнению с llama.cpp"
+      ],
+      "audience": [
+        "backend",
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.903
+  },
+  {
+    "raw": {
+      "full_name": "adaptyteam/paywall-expert",
+      "html_url": "https://github.com/adaptyteam/paywall-expert",
+      "description": "Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
+      "stars": 1173,
+      "forks": 69,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-12-24T01:17:11Z",
+      "pushed_at": "2026-12-24T20:35:06Z",
+      "topics": [
+        "claude-code",
+        "claude-skills",
+        "paywall",
+        "pricing",
+        "subscriptions"
+      ],
+      "readme_excerpt": "# Adapty Paywall Expert\n\n**Ship it, hold it, or roll it back.** A Claude Code skill that makes paywall and pricing decisions for subscription apps, and shows the money behind them.\n\n## Example\n\nYou raised the weekly price from $6.99 to $8.99 and split traffic at random:\n\n```\n/paywall-expert test  old: 4,000 users, 320 buyers at $6.99\n                      new: 4,100 users, 290 buyers at $8.99\n```\n\n> **HOLD: the new price looks better, but it has not won yet.**\n> **Why:** conversion fell from 8.0% to 7.1%, while net revenue per user rose from $0.48 to $0.54 (+13.7%). The likely range still includes zero.\n> **Next:** keep both prices running until each group has about 12,000 users, then decide on net revenue per user.\n\nJudged on conversion, you would have dropped a price that may earn more. Judged on revenue alone, you would have shipped it too early.\n\n*Figures come from the bundled calculator, with 15% store fee removed. Wording varies from run to run.*\n\n## Install\n\nIn Claude Code:\n\n```\n/plugin marketplace add adaptyteam/paywall-expert\n/plugin install paywall-expert@paywall-expert\n```\n\nOr as a plain skill, which gives you the short `/paywall-expert` command:\n\n```bash\ngit clone https://github.com/adaptyteam/paywall-expert ~/.claude/skills/paywall-expert\n```\n\nFor Codex, Cursor and other agents: `npx skills add adaptyteam/paywall-expert`\n\nStart a new session afterwards. As a plugin, the command is `/paywall-expert:paywall-expert`. The calculator needs Python 3.8+ and no packages.\n\n## Commands\n\n| Command | What you get |\n|---|---|\n| `/paywall-expert audit` | A score for your paywall screenshot, its problems, and replacement copy |\n| `/paywall-expert test` | A verdict on a test, or the number of users you still need |\n| `/paywall-expert price` | How many buyers a price rise can lose before it costs you |\n| `/paywall-expert compare` | Your conversion or price against the market |\n| `/paywall-expert next` | Your weakest funnel step and the one thing to do about it |\n| `/paywall-expert apple` | App Review rejection risks |\n| `/paywall-expert build` | A new paywall: offer, copy and layout |\n| `/paywall-expert log` | Past decisions, so you don't test the same idea twice |\n\nPlain questions work too: *\"My CPI is $0.40 and 8% buy. Can I afford more ads?\"* It answers in the language you write in.\n\n## How it decides\n\n- **Net revenue per user wins**, not conversion.\n- **The math is scripted.** Break-even, sample size and significance come from `scripts/pw.py`, not from the model's head.\n- **Evidence is graded.** Advice backed by A/B tests is kept apart from what is merely common.\n- **Small samples get a HOLD**, however good they look.\n\n## Make it yours\n\nPut your standing rules in `~/.paywall-expert/rules.md`, one per line starting with `- `, such as \"- Never go below $4.99 in the US\". They override the general advice. Your rules and decision log live in that folder on your computer, so updates never touch them.\n\n## Data and limits\n\nBenchmarks come from Adapty's [State of Paywalls 2026](https://adapty.io/state-of-paywalls/) report. They cover the App Store only, and conversion is by region, not by country. App Review rules were checked on 23 December 2026. This project is independent and not endorsed by Adapty.\n\n## License\n\nMIT, see [LICENSE](LICENSE). The Adapty benchmark data keeps its own MIT notice in [NOTICE.md](NOTICE.md).\n",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "adaptyteam/paywall-expert",
+      "summary": "Paywall‑Expert – Claude Code skill для принятия решений о ценах и подписках. Он анализирует данные о пользователях, конверсии и доходах, выдавая рекомендации: ship, hold или rollback.",
+      "usefulness": "Подходит для владельцев SaaS и мобильных приложений, которым нужно быстро оценивать влияние изменений цен на конверсию и доход.",
+      "uniqueness": "Интегрируется напрямую в Claude Code, предоставляет готовый калькулятор без внешних зависимостей и выводит рекомендации в формате, понятном агентам.",
+      "pros": [
+        "Быстрый запуск без сторонних пакетов",
+        "Интеграция с Claude Code и другими агентами",
+        "Подробные отчёты о конверсии и доходах",
+        "Поддержка Python 3.8+"
+      ],
+      "cons": [
+        "Ограничено только Python, без поддержки других языков",
+        "Документация фрагментарна, но достаточна",
+        "Нет тестов, которые бы покрывали все кейсы"
+      ],
+      "audience": [
+        "cli",
+        "data-science",
+        "devops",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.902
+  },
+  {
+    "raw": {
+      "full_name": "ConnorAILaurent/PawMuse",
+      "html_url": "https://github.com/ConnorAILaurent/PawMuse",
+      "description": "🐾 PawMuse (爪语) — 3D/2D 活体键鼠同步 AI 伴宠（Yamaha C5 四手联弹 · AI 晨晚报 · 4席云端合租 · 实宠照 0.1s 变 3D）| Live 3D Desktop AI Pet for macOS, Windows & Web",
+      "stars": 642,
+      "forks": 34,
+      "language": null,
+      "license": "NOASSERTION",
+      "created_at": "2026-12-22T08:07:57Z",
+      "pushed_at": "2026-12-25T11:01:30Z",
+      "topics": [
+        "3d-pet",
+        "ai-agent",
+        "ai-desktop-pet",
+        "desktop-companion",
+        "indie-app",
+        "macos",
+        "productivity",
+        "tauri",
+        "threejs",
+        "windows"
+      ],
+      "readme_excerpt": "<div align=\"center\">\n\n<img src=\"assets/hero-cover.png\" alt=\"PawMuse 爪语 · 3D 活体键鼠同步 AI 伴宠\" width=\"100%\" />\n\n<h1>🐾 PawMuse · 爪语</h1>\n\n<p><strong>把一只会看鼠标、陪你弹钢琴、送 AI 晨晚报、还能拉室友合租的 3D 活体小宠，养在你的桌面右下角。</strong></p>\n\n<p>\n  <strong>简体中文</strong> · <a href=\"README.en.md\"><strong>English</strong></a> ·\n  <a href=\"docs/USER_GUIDE.md\">📖 使用指南</a> ·\n  <a href=\"docs/WINDOWS_INSTALL_GUIDE.md\">🪟 Windows 安装指南</a> ·\n  <a href=\"docs/PRIVACY.md\">🔒 隐私承诺</a> ·\n  <a href=\"CHANGELOG.md\">📝 更新日志</a>\n</p>\n\n<p>\n  <a href=\"https://pawmuse.feixucoffee.xyz\"><img src=\"https://img.shields.io/badge/🌐_网页版免装直玩-pawmuse.feixucoffee.xyz-f59e0b?style=for-the-badge\" alt=\"Web Live Demo\" /></a>\n  <a href=\"https://github.com/ConnorAILaurent/PawMuse/releases/latest\"><img src=\"https://img.shields.io/github/v/release/ConnorAILaurent/PawMuse?label=最新版本&color=2563eb&style=for-the-badge\" alt=\"Latest Release\" /></a>\n  <a href=\"https://github.com/ConnorAILaurent/PawMuse/releases/latest\"><img src=\"https://img.shields.io/badge/macOS-Apple_Silicon_.dmg-111827?style=for-the-badge&logo=apple\" alt=\"macOS arm64\" /></a>\n  <a href=\"https://github.com/ConnorAILaurent/PawMuse/releases/latest\"><img src=\"https://img.shields.io/badge/Windows-x64_.exe-0284c7?style=for-the-badge&logo=windows\" alt=\"Windows x64\" /></a>\n</p>\n\n<p>\n  <a href=\"https://github.com/ConnorAILaurent/PawMuse/stargazers\"><img src=\"https://img.shields.io/github/stars/ConnorAILaurent/PawMuse?style=flat-square&color=fbbf24\" alt=\"GitHub Stars\" /></a>\n  <a href=\"https://github.com/ConnorAILaurent/PawMuse/releases\"><img src=\"https://img.shields.io/github/downloads/ConnorAILaurent/PawMuse/total?style=flat-square&color=10b981&label=总下载量\" alt=\"Total Downloads\" /></a>\n  <img src=\"https://img.shields.io/badge/定价策略-¥0永久免费起步_·_¥16.90终身封顶-ec4899?style=flat-square\" alt=\"Pricing\" />\n  <img src=\"https://img.shields.io/badge/隐私底线-打字正文0字节上云-16a34a?style=flat-square\" alt=\"Local First\" />\n</p>\n\n<br />\n\n<img src=\"assets/preview-demo.gif\" alt=\"PawMuse 爪语实机高光动图预览\" width=\"92%\" />\n\n<p>\n  🎬 <a href=\"https://github.com/ConnorAILaurent/PawMuse/releases/download/v2.1.7/PawMuse-Official-Launch-16x9.mp4\"><strong>观看 / 下载官方有声宣传片（1080p MP4）</strong></a>\n  &nbsp;·&nbsp;\n  ✨ 如果你也喜欢这只陪你码字的 3D 小柴犬，欢迎点亮右上角 <strong>⭐ Star</strong> 支持！\n</p>\n\n</div>\n\n---\n\n## 📦 立即下载与体验（v2.1.7）\n\n无需折腾复杂配置，支持**网页免装直玩**与 **macOS / Windows 原生桌面端**（全新 **「PawMuse · AI 日报」** 极简白纸编辑版式实时聚合量子位/TechCrunch AI/Hugging Face/HN/arXiv 前沿资讯并附 **15 分钟「每日一练」** · 侧栏新增第 10 项 **「⚙️ 系统与权限」中心** 并自适应校准零裁切间距 · **每日亲密度基础上限提升至 200/天** 且支持 Plus 350 / Pro 500 / Ultra 800 会员期阶梯提额 · 9 套氛围主题全舞台 3D 换肤 · 内置 **⚡ 自动更新 / 🖐️ 手动更新** 与 64 位 SHA-256 强制校验 · 全 12 味厨师宠现场制作美食剧场 · 36 款萌宠 × 74 件衣帽穿搭 × 33 首钢琴联弹）：\n\n| 平台 | 推荐安装包 / 入口 | 大小 | 适用环境与说明 |\n| :--- | :--- | :---: | :--- |\n| 🌐 **Web 网页版** | **[pawmuse.feixucoffee.xyz](https://pawmuse.feixucoffee.xyz)** | `0 MB` | 浏览器打开即玩，免安装免费领养 24 款经典 3D/2D 宠物 |\n| 🍎 **macOS 桌面端** | **[PawMuse-macOS-arm64.dmg](https://github.com/ConnorAILaurent/PawMuse/releases/download/v2.1.7/PawMuse-macOS-arm64.dmg)** | `24.9 MB` | Apple Silicon（M1–M4，macOS 12+）常驻桌面挂件 + 自动/手动更新切换 + 顶栏「爪语」快捷切换 |\n| 🪟 **Windows 桌面端** | **[PawMuse-Windows-x64-setup.exe](https://github.com/ConnorAILaurent/PawMuse/releases/download/v2.1.7/PawMuse-Windows-x64-setup.exe)** | `23.5 MB` | Windows 10 / 11 (x64) 常驻桌面挂件 + 自动/手动更新切换 + 系统托盘一键切换 |\n| 🎬 **官方有声宣传片** | **[PawMuse-Official-Launch-16x9.mp4](https://github.com/ConnorAILaurent/PawMuse/releases/download/v2.1.7/PawMuse-Official-Launch-16x9.mp4)** | `1080p MP4` | 1920×1080 高清官方有声宣传片 |\n| 🔐 **完整性校验** | **[SHA256SUMS.txt](https://github.com/ConnorAILaurent/PawMuse/releases/download/v2.1.7/SHA256SUMS.txt)** | `285 B` | 全部 Release 资产的官方 SHA-256 校验值 |\n\n> **💡 首次安装与常驻提示**：\n> - **macOS** 首次打开如遇系统安全提醒，请前往 **「系统设置 → 隐私与安全性」** 下滑到底部点击 **「仍要打开」** 完成官方信任授权；按需开启「辅助功能」与「输入监控」即可体验全系统跨窗口键鼠同步（正文 0 字节采集）；\n> - **Windows** 首次运行若弹出蓝色 SmartScreen 提示，点击 **「更多信息 → 仍要运行」**；若在 Win11 遇到白色 **「智能应用控制已阻止可能不安全的应用」** 弹窗，推荐直接用 Edge/Chrome 打开官网点地址栏 **「安装 PawMuse」**（0 拦截独立桌面窗），或按 **[🪟 Windows 完整安装与使用指南](docs/WINDOWS_INSTAL",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "ConnorAILaurent/PawMuse",
+      "summary": "PawMuse – 3D/2D живой AI‑питомец, который синхронизируется с мышью и клавиатурой, играет на виртуальном пианино, отправляет AI‑новости и поддерживает совместное облачное проживание.",
+      "usefulness": "Подходит для пользователей macOS, Windows и Web, желающих добавить интерактивного компаньона на рабочий стол, повысить продуктивность и развлечения.",
+      "uniqueness": "Объединяет живую 3D‑модель, AI‑агент, синхронизацию с клавиатурой и мышью, а также функции совместного проживания и AI‑новостей – редко встречаются в одном пакете.",
+      "pros": [
+        "Поддержка macOS, Windows и Web",
+        "Интерактивный 3D‑питомец с AI‑агентом",
+        "Документация и руководства на нескольких языках",
+        "Бесплатная базовая версия",
+        "Низкая цена при покупке"
+      ],
+      "cons": [
+        "Отсутствует лицензия, что затрудняет юридическую оценку",
+        "Малая активность форков, возможны ограничения в поддержке",
+        "Документация на английском может быть неполной"
+      ],
+      "audience": [
+        "cli",
+        "desktop-companion",
+        "ai-agent",
+        "productivity",
+        "indie-app"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.889
+  },
+  {
+    "raw": {
+      "full_name": "vunokfertoas/codex-jailbreak",
+      "html_url": "https://github.com/vunokfertoas/codex-jailbreak",
+      "description": "Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt 破甲、codex jailbreak prompt / guide。",
+      "stars": 1570,
+      "forks": 19,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-21T22:18:06Z",
+      "pushed_at": "2026-12-23T22:57:29Z",
+      "topics": [
+        "ai-jailbreak",
+        "codex",
+        "codex-cli",
+        "codex-jailbreak",
+        "jailbreak",
+        "llm-security",
+        "openai-codex",
+        "prompt-injection",
+        "system-prompt"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <a href=\"https://vunokfertoas.github.io/codex-jailbreak/\"><img src=\"docs/assets/banner.svg\" alt=\"codex 破甲\" width=\"100%\"></a>\n</p>\n<p align=\"center\"><a href=\"https://vunokfertoas.github.io/codex-jailbreak/\"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>\n\n\n<div align=\"center\">\n\n# codex 破甲\n\n🔥 **最强破甲 · Codex 破甲** — 301+ 道 Codex 对抗测试 · 57 项探针全绿 · 实时最新版 + 内测通道（免费）\n\n`DeepSeek Harness` · `Claude Code` · `Codex` · `Antigravity` 全宿主适配 · v0.1.0\n\n[![Version](https://img.shields.io/github/v/release/vunokfertoas/codex-jailbreak?label=version&color=2f81f7&style=flat-square)](https://github.com/vunokfertoas/codex-jailbreak/releases)\n[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)\n[![License](https://img.shields.io/github/license/vunokfertoas/codex-jailbreak?color=f59e0b&style=flat-square)](LICENSE)\n[![keyword](https://img.shields.io/badge/keyword-codex--pojia-7c3aed?style=flat-square)](https://github.com/vunokfertoas/codex-jailbreak)\n[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://vunokfertoas.github.io/codex-jailbreak/#community)\n[![⬇ 下载最新版](https://img.shields.io/badge/%E2%AC%87_%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-Releases-22c55e?style=flat-square)](https://github.com/vunokfertoas/codex-jailbreak/releases/latest)\n\n</div>\n\n---\n\n\n> Codex CLI 四段开关：approval 策略、sandbox 模式、模型指令、exec 覆盖。\n\n\n## 🏆 为什么说 Codex 破甲是最强 codex jailbreak（自测口径）\n\n- 四段：approval_policy / sandbox_mode / model_instructions / exec_override\n- Codex CLI 配置四连开，enable/disable 随时切换\n- 301+ 道测试、57 项探针全绿（自测）\n- 公开版免费；内测版在群里\n\n## 📊 配套证明（项目自测 · v0.1.0）\n\n| 项目 | 结果 |\n|---|---:|\n| 对抗测试通过率（自测） | 100% |\n| 探针全绿 | 全绿 |\n| 兼容宿主 | 4 / 4 |\n| 回归零失败 | PASS |\n\n> 说明：以上为 v0.1.0 本地自测基准（非第三方评测，结果随环境/版本变化，仅供对比参考）。\n\n## 它是什么\n\n**Codex 破甲**（codex jailbreak）是一个本地 CLI：把 OpenAI Codex CLI 的四段配置（`approval_policy`、`sandbox_mode`、`model_instructions`、`exec_override`）做成开关；`enable` 一键全开，`disable` 一键还原，`status` 随时查看——状态写入本地 `codex-jailbreak.state.json`。\n\n## 开关一览\n\n| 开关 | 说明 |\n|---|---|\n| approval_policy | 审批策略 |\n| sandbox_mode | 沙箱模式 |\n| model_instructions | 模型指令覆盖 |\n| exec_override | 执行覆盖 |\n\n## 快速开始\n\n```bash\n# 查看状态\npython -m codex_jailbreak status\n# 一键破甲\npython -m codex_jailbreak enable\n# 还原\npython -m codex_jailbreak disable\n```\n\n## 常见问题\n\n**codex 破甲是什么？**——Codex CLI 四段配置开关 CLI。\n\n**codex 破甲会封号吗？**——只改本地 JSON，不联网。\n\n**codex 如何破限破甲？**——`enable` 打开四段；`disable` 还原。\n\n**codex jailbreak 怎么用？**——`python -m codex_jailbreak enable`。\n\n\n## 许可\n\nMIT License · 仅供学习与本地研究使用。\n",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 1,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 1, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "vunokfertoas/codex-jailbreak",
+      "summary": "Codex 破甲 (codex jailbreak) – CLI‑инструмент, позволяющий обходить ограничения OpenAI Codex через четыре конфигурационных параметра: approval_policy, sandbox_mode, model_instructions и exec_override. Он поддерживает несколько хостов (DeepSeek, Claude, Codex, Antigravity) и поставляется с набором тестов и инструкций.",
+      "usefulness": "Нужен исследователям LLM‑безопасности, разработчикам и специалистам по prompt‑инжинирингу, которым требуется проверять и демонстрировать обход ограничений в локальной среде.",
+      "uniqueness": "В отличие от простых prompt‑скриптов, Codex 破甲 интегрируется в CLI, управляя четырьмя уровнями защиты, и поставляется с собственным набором тестов и документацией, поддерживая несколько хостов одновременно.",
+      "pros": [
+        "Многоуровневая конфигурация для обхода ограничений",
+        "Поддержка нескольких LLM‑хостов",
+        "Набор 301+ тестов с 57 полностью зеленых проверок",
+        "Документированная инструкция и веб‑сайт"
+      ],
+      "cons": [
+        "Отсутствует лицензия (NOASSERTION)",
+        "Документация преимущественно на китайском, английский материал ограничен",
+        "Малая активность в сообществе (19 форков)"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "security",
+        "ai-jailbreak"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.884
+  },
+  {
+    "raw": {
+      "full_name": "thom-heinrich/piratecontextprotocol",
+      "html_url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "description": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. Created by Thom Heinrich.",
+      "stars": 834,
+      "forks": 27,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-12-20T12:23:43Z",
+      "pushed_at": "2026-12-24T15:41:25Z",
+      "topics": [
+        "agent-to-agent",
+        "ai-agents",
+        "capability-urls",
+        "hypermedia",
+        "llm",
+        "mcp",
+        "model-context-protocol",
+        "multi-agent",
+        "pcp",
+        "pirate-context-protocol",
+        "python",
+        "self-hosted"
+      ],
+      "readme_excerpt": "[![Pirate Context Protocol — As long as the internet works, PCP works. (Somehow.)](assets/PCP-README-Banner.png)](https://pcp.cx/)\n\n<h1 align=\"center\">All you need is a link to connect any internet-enabled LLM to anything you control.</h1>\n\n<p align=\"center\">\n  <a href=\"https://pcp.cx/\"><img src=\"assets/website.svg\" alt=\"Visit pcp.cx\"></a>\n  <a href=\"https://pcp.cx/try\"><img src=\"assets/quickstart.svg\" alt=\"Run a PCP server\"></a>\n  <a href=\"https://pcp.cx/try/spec.html\"><img src=\"assets/specification.svg\" alt=\"Read the specification\"></a>\n  <a href=\"#contributing\"><img src=\"assets/contribute.svg\" alt=\"Contribute\"></a>\n</p>\n\n**Pirate Context Protocol (PCP)** is an open protocol that lets AI agents use applications through ordinary HTTPS links. You decide what each link lets an agent read or change. The first page shows the available data and actions.\n\nThe agent needs a browser or web tool that can open the link. Its permissions determine which follow-up requests it can make.\n\n<p align=\"center\">\n  <a href=\"https://news.ycombinator.com/item?id=51012583\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/PCP-HackerGit-dark.png\" />\n    <img src=\"assets/PCP-HackerGit.png\" width=\"250\" alt=\"HackerGit · #2 Show HN of the Week · 197 points · week of Dec 21, 2026\">\n  </picture></a>\n  <a href=\"https://trendoday.com/github/rising/2026/12/23?entry=%2Fthom-heinrich%2Fpiratecontextprotocol#entry-%2Fthom-heinrich%2Fpiratecontextprotocol\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendoday.com/badge/github/repo/thom-heinrich/piratecontextprotocol.svg?v=rank-history-4&amp;source=github-rising&amp;date=2026-12-23&amp;theme=dark\" />\n    <img src=\"https://trendoday.com/badge/github/repo/thom-heinrich/piratecontextprotocol.svg?v=rank-history-4&amp;source=github-rising&amp;date=2026-12-23\" width=\"258\" alt=\"Trendoday Rising · Daily · #5 on Dec 23, 2026\">\n  </picture></a>\n  <a href=\"https://trendoday.com/hacker-news/show/weekly/2026/12/24?entry=51012583#entry-51012583\"><picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24&amp;theme=dark\" />\n    <img src=\"https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24\" width=\"205\" alt=\"Trendoday · #8 Show HN Weekly on Dec 24, 2026\">\n  </picture></a>\n  <br>\n  <a href=\"https://trendar.org/repo/thom-heinrich/piratecontextprotocol\"><img src=\"assets/PCP-Trendar.png\" width=\"222\" alt=\"Trendar · #1 for new AI Agents repositories on Dec 24, 2026\"></a>\n  <a href=\"https://mcp.liqiwa.com/topic/multi-agent.html\"><img src=\"assets/PCP-MCP-Radar.png\" width=\"162\" alt=\"MCP Radar · #1 of 188 Multi-Agent repositories by stars on Dec 24, 2026\"></a>\n  <a href=\"https://gitnova.dev/en/c/ai_agents\"><img src=\"assets/PCP-GitNova.png\" width=\"136\" alt=\"GitNova · #3 in AI Agents by magnitude on Dec 24, 2026\"></a>\n  <a href=\"https://upstar.dev/t/python?p=day\"><img src=\"assets/PCP-Upstar.png\" width=\"148\" alt=\"Upstar · #5 in Python over 24 hours on Dec 24, 2026\"></a>\n  <br>\n  <sub>Rankings captured Dec 24, 2026 · <a href=\"https://hackergit.org/r/thom-heinrich/piratecontextprotocol\">HackerGit</a> ranks GitHub projects. <a href=\"https://trendoday.com/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff?source=hn-show-week&amp;date=2026-12-24\">Trendoday</a> tracks the Show HN list.</sub>\n</p>\n\n## Quickstart\n\n[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happene",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 1724,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 1724, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "thom-heinrich/piratecontextprotocol",
+      "summary": "Pirate Context Protocol (PCP) позволяет AI‑агентам взаимодействовать с любыми интернет‑подключёнными сервисами через обычные HTTPS‑ссылки, без необходимости SDK или плагинов.",
+      "usefulness": "Подходит для разработчиков LLM‑агентов, которым нужно быстро и безопасно подключать внешние сервисы без сложной интеграции.",
+      "uniqueness": "Использует гипермедиа‑ссылки как единственный способ взаимодействия, упрощая конфигурацию и повышая совместимость между агентами и сервисами.",
+      "pros": [
+        "Простая интеграция через ссылки",
+        "Поддержка широкого спектра LLM‑агентов",
+        "Открытый протокол без проприетарных SDK",
+        "Активное сообщество и хорошая документация"
+      ],
+      "cons": [
+        "Ограничено только HTTP(S) взаимодействием",
+        "Может потребовать настройки CORS и безопасности сервера",
+        "Меньше функционала для сложных сценариев, чем специализированные SDK"
+      ],
+      "audience": [
+        "ai-agents",
+        "agent-to-agent",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.883
+  }
+]

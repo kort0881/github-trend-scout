@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T14:33:24+00:00",
-  "count": 179,
+  "updated_at": "2026-12-25T13:19:25+00:00",
+  "count": 189,
   "repos": {
     "11charts/11charts-app": {
       "releases": [
@@ -74,6 +74,15 @@
       "score": 3.903,
       "html_url": "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop"
     },
+    "BreadJS/elnino": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.919,
+      "html_url": "https://github.com/BreadJS/elnino"
+    },
     "BryceYuuu/RUN": {
       "releases": [
         "2026-11-01"
@@ -91,6 +100,15 @@
       "last": "2026-11-29",
       "score": 4.112,
       "html_url": "https://github.com/Codelab781/windows-clipboard-sync-manager"
+    },
+    "ConnorAILaurent/PawMuse": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.889,
+      "html_url": "https://github.com/ConnorAILaurent/PawMuse"
     },
     "D3voz/openjutsu": {
       "releases": [
@@ -353,6 +371,15 @@
       "score": 3.808,
       "html_url": "https://github.com/Nwflower/Reims-Go"
     },
+    "PycKamil/skyfall": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.922,
+      "html_url": "https://github.com/PycKamil/skyfall"
+    },
     "Quill400/windows-image-viewer": {
       "releases": [
         "2026-11-29"
@@ -577,6 +604,15 @@
       "last": "2026-11-13",
       "score": 3.904,
       "html_url": "https://github.com/abdulmannanmalik13-wq/adobe-substance-3d-studio"
+    },
+    "adaptyteam/paywall-expert": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.902,
+      "html_url": "https://github.com/adaptyteam/paywall-expert"
     },
     "aicodeking/leanrea": {
       "releases": [
@@ -830,6 +866,15 @@
       "score": 3.809,
       "html_url": "https://github.com/enesozturk/dimensional-drawing"
     },
+    "erfanzar/inferrax": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.903,
+      "html_url": "https://github.com/erfanzar/inferrax"
+    },
     "erkamyaman/rea-games": {
       "releases": [
         "2026-12-02"
@@ -973,6 +1018,15 @@
       "last": "2026-10-24",
       "score": 3.212,
       "html_url": "https://github.com/ikow/php2shell-poc"
+    },
+    "imetn/homelab-os": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.912,
+      "html_url": "https://github.com/imetn/homelab-os"
     },
     "jamesondh/chimera-vocal-synth": {
       "releases": [
@@ -1289,6 +1343,15 @@
       "score": 3.899,
       "html_url": "https://github.com/qianyiai/kurocat"
     },
+    "qybaihe/skyphone": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.922,
+      "html_url": "https://github.com/qybaihe/skyphone"
+    },
     "readmet3xt-lab/foxhound": {
       "releases": [
         "2026-12-02"
@@ -1469,6 +1532,15 @@
       "score": 3.933,
       "html_url": "https://github.com/the-shop/mitnc"
     },
+    "thom-heinrich/piratecontextprotocol": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.883,
+      "html_url": "https://github.com/thom-heinrich/piratecontextprotocol"
+    },
     "tiann/iDroid": {
       "releases": [
         "2026-12-13"
@@ -1505,6 +1577,15 @@
       "score": 3.705,
       "html_url": "https://github.com/voyager-so/vork"
     },
+    "vunokfertoas/codex-jailbreak": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 3.884,
+      "html_url": "https://github.com/vunokfertoas/codex-jailbreak"
+    },
     "walidboulanouar/freefall": {
       "releases": [
         "2026-12-17"
@@ -1531,6 +1612,15 @@
       "last": "2026-10-24",
       "score": 3.006,
       "html_url": "https://github.com/wesbos/3d-model-anything"
+    },
+    "whstudio123/ChipCell": {
+      "releases": [
+        "2026-12-25"
+      ],
+      "times": 1,
+      "last": "2026-12-25",
+      "score": 4.023,
+      "html_url": "https://github.com/whstudio123/ChipCell"
     },
     "wrong-nebula/forma": {
       "releases": [
