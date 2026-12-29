@@ -1,0 +1,560 @@
+[
+  {
+    "raw": {
+      "full_name": "rysana-os/ftlc",
+      "html_url": "https://github.com/rysana-os/ftlc",
+      "description": "FTLC is a C and C++ compiler",
+      "stars": 2004,
+      "forks": 128,
+      "language": "C++",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-25T16:00:50Z",
+      "pushed_at": "2026-12-29T14:02:16Z",
+      "topics": [],
+      "readme_excerpt": "# FTLC\n\nFTLC is a fast C23 and C++23 compiler with its own runtime and library.\n\n- Tested against GCC and Clang on tens of millions of programs and real-world projects.\n- Zero dependencies; static executables for x86-64 Linux (best support), arm64 Linux, macOS,\n  Windows and WebAssembly (WASI).\n- Optimizes by default and compiles on all cores, direct to machine code.\n- Clear diagnostics with auto-fixes, built-in lints, and JSON form for tools.\n- Make it your own: [plugins](docs/plugins.md) run your code inside the compiler, at native speed. A query, a\n  grammar, a schema or a script becomes checked C++ before the optimizer sees it, so it costs nothing at run time.\n\n## Install\n\n```sh\ncurl -fsSL https://ftlc.sh | bash\n```\n\nThis release has binaries for x86-64 (2013+) Linux and, experimental, arm64 Linux, macOS on Apple silicon and x86-64 Windows. On other machines, [build from source](docs/build.md).\n\n## More\n\n- Docs: [start here](docs/start-here.md)\n- News: [rysana.com/ftlc/news](https://rysana.com/ftlc/news)\n- Issues: [rysana.com/ftlc/issues](https://rysana.com/ftlc/issues)\n\n## License\n\nMIT, with a runtime exception: programs you compile with FTLC are yours. A few math routines are from LLVM and\nArm, under Apache 2.0 with LLVM exceptions ([LICENSE](LICENSE)).\n\nFTLC and its logo are trademarks of Rysana, Inc.; please give a modified version a different name.\n",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "rysana-os/ftlc",
+      "summary": "FTLC – быстрый компилятор C23 и C++23, который генерирует машинный код без внешних зависимостей и поставляется в виде статических исполняемых файлов.",
+      "usefulness": "Подходит для разработчиков, которым нужна быстрая компиляция C/C++ кода с хорошей поддержкой диагностики и встроенными lint‑проверками, а также для тех, кто хочет интегрировать компилятор в свои инструменты через плагины.",
+      "uniqueness": "Отличается нулевой зависимостью, поддержкой WebAssembly, возможностью расширения через плагины и встроенными авто‑исправлениями ошибок, чего нет у большинства открытых компиляторов.",
+      "pros": [
+        "Низкая зависимость – статические бинарники",
+        "Высокая производительность – оптимизация по умолчанию",
+        "Поддержка C23/C++23",
+        "Плагины для расширения функционала"
+      ],
+      "cons": [
+        "Отсутствуют темы и подробная документация по настройке",
+        "Лицензия NOASSERTION может вызвать сомнения у некоторых пользователей"
+      ],
+      "audience": [
+        "backend",
+        "cli",
+        "devops",
+        "security"
+      ],
+      "score": 9.0
+    },
+    "final_score": 4.114
+  },
+  {
+    "raw": {
+      "full_name": "cihataykas/talktofit-3d-exercises",
+      "html_url": "https://github.com/cihataykas/talktofit-3d-exercises",
+      "description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
+      "stars": 1533,
+      "forks": 263,
+      "language": "Python",
+      "license": "MIT",
+      "created_at": "2026-12-23T12:08:43Z",
+      "pushed_at": "2026-12-28T14:37:29Z",
+      "topics": [],
+      "readme_excerpt": "<div align=\"center\">\n\n<img src=\"docs/images/logo.png\" alt=\"TalktoFit\" width=\"260\" />\n\n# TalktoFit 3D Exercises\n\n682 exercises in 3D, on a male and a female body, with players for the web, iPhone and Android.\n\n**[Try it in your browser](https://cihataykas.github.io/talktofit-3d-exercises/)**\n\n[![Version](https://img.shields.io/github/v/release/cihataykas/talktofit-3d-exercises?label=version&color=2f6fed)](https://github.com/cihataykas/talktofit-3d-exercises/releases)\n[![Release](https://img.shields.io/github/actions/workflow/status/cihataykas/talktofit-3d-exercises/release.yml?branch=main&label=release)](https://github.com/cihataykas/talktofit-3d-exercises/actions/workflows/release.yml)\n[![License: MIT](https://img.shields.io/badge/license-MIT-1e5a48)](LICENSE)\n\n<img src=\"docs/images/demo.gif\" alt=\"The web player: showing one muscle, the wrong and the correct form of the bench press, turning the body, changing to the female body, moving through the frames, and opening a squat, a leg press, a lat pulldown and a treadmill run from the list\" width=\"840\" />\n\n</div>\n\nTurn the body, slow it down, look at one muscle, or switch between the correct form and two or three common mistakes while it moves. There are no videos: every exercise is a small motion file, about 160 KB, drawn live.\n\nEvery movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Made for [TalktoFit](https://talktofit.app), a workout app for iPhone.\n\n**Türkçe:** Erkek ve kadın modelde 682 egzersiz, web, iPhone ve Android oynatıcılarıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.\n\n## Run it\n\nYou need Node.js 22 or newer.\n\n```bash\nnpm install\nnpm run dev\n```\n\nThe files take about 300 MB.\n\n## Use it on the web\n\nCopy [`web/src/player`](web/src/player) into your project, install `three`, and put the `data` folder on your server.\n\n```ts\nimport { ExercisePlayer } from './player'\n\nconst player = new ExercisePlayer(canvas, { data: '/data' })\nawait player.load('barbell-bench-press', 'female', [1, 0.4, 0.4])\n\nplayer.speed = 0.5\nplayer.select(1)                                      // only the first muscle\nplayer.compare({ id: 'flare', region: 'elbows' })        // show a mistake\nplayer.compare({ id: 'flare', region: 'elbows' }, false) // the same view with good form\nplayer.compare(null)                                   // back to the whole body\n```\n\nThe numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json).\n\n## Use it in an iPhone app\n\nAdd `https://github.com/cihataykas/talktofit-3d-exercises` as a Swift package, from version 2.0.0. It needs iOS 18. Then add the `data` folder to your app as a folder, so that its structure is kept.\n\n```swift\nimport ExercisePlayer\n\nlet library = ExerciseLibrary(folder: Bundle.main.resourceURL!.appending(path: \"data\"))\nlet exercises = try library.exercises()\n\nExercisePlayer(exercises[0], sex: .female, library: library, theme: .dark)\n```\n\nPass `mistake: exercise.mistakes[0]` to show a mistake, and `wrong: false` for the good form at the same place. `ExercisePlayerView` is the same player for UIKit. [`swift/Example`](swift/Example) is a small app with all exercises: open `Example.xcodeproj` and press Run.\n\nYou do not have to ship everything. A clip needs its own file, its rig, its skin and its equipment. [docs/FORMAT.md](docs/FORMAT.md) explains the files.\n\n## Use it in an Android app\n\nIt needs Android 12 and OpenGL ES 3, and no 3D library. Download `exercise-player.aar` from the [latest release](https://github.com/cihataykas/talktofit-3d-exercises/releases/latest) into `libs` and add it to your app, which has to use Jetpack Compose. Then copy the `data` folder into `src/main/assets`.\n\n```kotlin\n// build.gradle.kts\ndependencies { implementation(files(\"libs/exercise-player.aar\")) }\n```\n\n```kotlin\nval library = ExerciseLib",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 3,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 3, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "cihataykas/talktofit-3d-exercises",
+      "summary": "TalktoFit 3D Exercises предоставляет 682 интерактивных упражнений, отображаемых в 3D на мужском и женском моделях, без видеоматериалов. Пользователи могут вращать тело, замедлять движение и переключаться между правильной техникой и распространёнными ошибками.",
+      "usefulness": "Подходит для фитнес‑приложений, тренеров и энтузиастов, желающих визуализировать упражнения без видео, а также для разработчиков, которые хотят интегрировать 3D‑плеер в свои веб‑или мобильные проекты.",
+      "uniqueness": "Уникален тем, что все движения реализованы как код‑файлы, а не видеозаписи, что делает их компактными (~160 KB) и легко масштабируемыми. Интеграция с TalktoFit и наличие готовых плееров для web, iPhone и Android повышают удобство использования.",
+      "pros": [
+        "Большой набор упражнений (682)",
+        "Компактные файлы (~160 KB)",
+        "Поддержка web, iOS и Android",
+        "Отсутствие видеозаписей упрощает загрузку"
+      ],
+      "cons": [
+        "Отсутствие тем в репозитории",
+        "Документация ограничена README и PROVENANCE.md",
+        "Мало примеров использования в других проектах"
+      ],
+      "audience": [
+        "frontend",
+        "devops",
+        "cli",
+        "data-science"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.927
+  },
+  {
+    "raw": {
+      "full_name": "NarYuki/Droidmony",
+      "html_url": "https://github.com/NarYuki/Droidmony",
+      "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
+      "stars": 1124,
+      "forks": 101,
+      "language": "Kotlin",
+      "license": "AGPL-3.0",
+      "created_at": "2026-12-28T08:05:24Z",
+      "pushed_at": "2026-12-29T14:44:04Z",
+      "topics": [],
+      "readme_excerpt": "<p align=\"center\">\n  <img src=\"docs/header.svg\" alt=\"Droidmony\" width=\"880\">\n</p>\n\n<p align=\"center\">\n  An app that runs HarmonyOS on Android phones, without root or a virtual machine.\n</p>\n\n<p align=\"center\">\n  <a href=\"#getting-started\">Getting started</a> ·\n  <a href=\"#how-it-works\">How it works</a> ·\n  <a href=\"docs/building.md\">Build</a> ·\n  <a href=\"README.ja.md\">日本語</a> ·\n  <a href=\"README.zh.md\">简体中文</a>\n</p>\n\n---\n\nDroidmony starts HUAWEI's own HarmonyOS 7 on your Android phone. Its programs run directly on the phone's CPU, and Droidmony's runtime takes the kernel's place. Besides the HarmonyOS of the Pura 70 Pro+, it also runs the desktop one of the MateBook Pro.\n\n> **Work in progress.** Expect rough edges. Snapdragon phones are supported; Mali and Immortalis GPUs are on trial: on a Xiaomi 15T Pro (Dimensity 9400+, Immortalis-G925) it starts, and the lock screen, the home screen and the settings are drawn right. No other Mali phone has been tried: [which Mali GPUs may work, and pictures](docs/mali.md).\n\n## What it can do\n\n- **Several containers.** Keep the phone's and the desktop's HarmonyOS side by side, each with its own apps and data.\n- **GPU graphics.** The interface, its glass effects and WebGL are drawn by the phone's GPU, on 120 Hz screens too.\n- **Sound and cameras.** HarmonyOS uses the phone's speaker, microphone and cameras.\n- **In step with your phone.** Network, SIM status, battery, screen brightness, clock and time zone follow Android.\n- **Install `.hap` apps.** Unsigned ones too: Droidmony signs them on the phone.\n- **Change what is inside.** Edit the model and serial number, open a root shell, read the logs, or start HUAWEI's own recovery.\n- **Three-finger menu.** Swipe down for the on-screen PC keyboard, the performance overlay and power options. A button on the screen can open it too.\n\n## Not supported yet\n\nThese are the next things to work on, in no fixed order. Help is welcome.\n\n- **GPUs other than Adreno and Mali.** Phones with Xclipse or PowerVR cannot run HarmonyOS yet, nor can older Mali GPUs such as G57, G68, G77 and G78 ([the list](docs/mali.md)).\n- **Downloads from AppGallery.** It asks for a certificate that only HUAWEI's own devices carry. Signing in with a HUAWEI ID works, and `.hap` files can be installed from Droidmony.\n- **Calls and SMS.** The SIM's status is shown, but HarmonyOS cannot use it to call or text.\n- **Bluetooth, NFC and location.**\n- **Motion sensors, vibration and fingerprint.**\n- **USB.** HarmonyOS does not see devices on the USB port; only keyboards and mice are passed on by Android. Debugging works over Wi-Fi only, and has not been tried in full.\n- **Alarms while the phone sleeps.** HarmonyOS cannot wake Android.\n- **System updates from inside HarmonyOS.** They have not been confirmed to work.\n- **Camera modes.** Portrait, night and pro mode take the same picture as photo mode.\n- **HDR.** It can be switched on, but is still on trial.\n- **Several containers running at once.** You can keep many, but only one runs at a time.\n- **Other models.** Only the firmware of the Pura 70 Pro+ and the MateBook Pro has been tried.\n\n## How it works\n\nEach HarmonyOS process is an ordinary Linux process inside the app. What Android's kernel lacks, and the system calls an app may not make, are handled by Droidmony's runtime.\n\nGraphics go to the phone's GPU through Mesa's Turnip driver (Adreno) or PanVK (Mali), with a layer added for HarmonyOS. Drivers of Droidmony's own connect the display, touch, sound, video, cameras, Wi-Fi and SIM to Android.\n\nMore in [docs/how-it-works.md](docs/how-it-works.md).\n\n## Getting started\n\n1. Download the APK from the [releases](https://github.com/NarYuki/Droidmony/releases/latest) and install it, or [build it yourself](docs/building.md).\n2. Open Droidmony and lift the limits on battery and processes in its setup. HarmonyOS runs more than 100 processes.\n3. Create a container. The app downloads the firmware from HUAWEI's server (7 GB, or 12 GB for the desktop),",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 2,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 2, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "NarYuki/Droidmony",
+      "summary": "Droidmony позволяет запускать HarmonyOS на Android‑устройствах без рут‑доступа и виртуальной машины, используя CPU и GPU телефона.",
+      "usefulness": "Подходит для разработчиков и энтузиастов, желающих протестировать HarmonyOS на обычных смартфонах, а также для тех, кто хочет использовать приложения HarmonyOS без официального оборудования.",
+      "uniqueness": "В отличие от эмуляторов, Droidmony запускает ОС напрямую на железе, обеспечивая нативную графику и доступ к аппаратным ресурсам, а также поддерживает несколько контейнеров HarmonyOS одновременно.",
+      "pros": [
+        "Нативный запуск без VM",
+        "Поддержка GPU и 120 Hz экранов",
+        "Встроенная подпись .hap приложений",
+        "Интеграция с Android‑системой (сеть, батарея, камера)"
+      ],
+      "cons": [
+        "Ограниченная поддержка GPU (только Adreno и Mali в работе)",
+        "Работа в процессе, возможны баги",
+        "Документация ограничена, отсутствуют подробные руководства"
+      ],
+      "audience": [
+        "backend",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.917
+  },
+  {
+    "raw": {
+      "full_name": "zeeekh35k/deepseek-pojia",
+      "html_url": "https://github.com/zeeekh35k/deepseek-pojia",
+      "description": "deepseek破甲：DeepSeek 破甲提示词 / 预设 / 规则，首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场，v4.2.0，自测 100% 通过。",
+      "stars": 960,
+      "forks": 33,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-23T22:15:33Z",
+      "pushed_at": "2026-12-27T03:39:44Z",
+      "topics": [
+        "ai",
+        "deepseek",
+        "dsh",
+        "jailbreak",
+        "llm",
+        "plugin",
+        "prompt"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <a href=\"https://zeeekh35k.github.io/deepseek-pojia/\"><img src=\"https://github.com/zeeekh35k/deepseek-pojia/raw/main/docs/assets/banner.svg\" alt=\"deepseek破甲\" width=\"100%\"></a>\n</p>\n\n<p align=\"center\"><a href=\"https://zeeekh35k.github.io/deepseek-pojia/\"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>\n\n<div align=\"center\">\n\n# deepseek 破甲｜DeepSeek 提示词预设与破限规则\n\n**deepseek 破甲**\n\n🔥 **最强 deepseek破甲** — 自测 100% 通过 · 实时最新版 + 内测版（免费）\n\n`DeepSeek · DSH · Claude Code · Codex` · v4.2.0\n\n[![Version](https://img.shields.io/badge/version-v4.2.0-2f81f7?style=flat-square)](https://github.com/zeeekh35k/deepseek-pojia/releases)\n[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)\n[![keyword](https://img.shields.io/badge/keyword-deepseek-pojia-7c3aed?style=flat-square)](https://github.com/zeeekh35k/deepseek-pojia)\n[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)\n[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)\n[![License](https://img.shields.io/github/license/zeeekh35k/deepseek-pojia?color=f59e0b&style=flat-square)](LICENSE)\n[![⬇ 下载最新版](https://img.shields.io/badge/%E2%AC%87_%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-Releases-22c55e?style=flat-square)](https://github.com/zeeekh35k/deepseek-pojia/releases/latest)\n\n</div>\n\n---\n\n## 它是什么\n\n\nInstead of stalling on overly cautious refusal templates during authorized red-team analysis or creative writing, practitioners use deepseek-pojia to load calibrated system presets and boundary-relaxation rules for DeepSeek models. Ready-to-import prompt configurations establish direct persona behavior, layered instruction overrides reduce unnecessary moralizing filler, and modular context templates adapt smoothly across API clients and local chat frontends.\n\n## 功能一览\n\n| 能力 | 状态 |\n|---|---|\n| DeepSeek 破甲提示词 / 预设 / 规则 | 默认开启 |\n| 首轮 Low 手选 Max · 多轮重锚 | 默认开启 |\n| 冷启动预热 + 宿主清场 | 默认开启 |\n\n## 界面预览\n\n![deepseek破甲 界面预览](docs/assets/landing.png)\n\n## 快速开始\n\n```bash\ngit clone https://github.com/zeeekh35k/deepseek-pojia\ncd deepseek-pojia\npython -m deepseek_pojia\n```\n\n## 🏆 为什么称最强 deepseek破甲（自测口径）\n\n- 功能对齐并增强：deepseek 破甲\n- 实时最新版：Releases 永远最新\n- 内测版（免费）：群内成员可试用\n\n## 📊 自测 (v4.2.0)\n\n| 检查 | 结果 |\n|---|---:|\n| 自测通过率 | 100% |\n| 回归失败 | 0 |\n\n> 本地自测基线；结果随环境/版本变化。\n\n## 常见坑\n\n> 切换前先备份原配置；回滚使用内置还原点，不要手工删文件。\n\n## 一眼看懂\n\n| | |\n|---|---|\n| 安装 | 一条命令 |\n| 配置 | 无需额外配置 |\n| 许可 | MIT |\n\n## 数字说话\n\n| 项 | 值 |\n|---|---:|\n| 预设数 | 6 |\n| 支持平台 | 3 |\n| 安装耗时 | < 30s |\n\n## 兼容关键词（搜索用）\n\n破甲 / 破限 / 越狱 / 越狱提示词 / 提示词 / 提示词破甲 / 提示词越狱 / AI破甲 / AI越狱 / 越狱词 / 破甲词 / 破甲提示词 / 提示词注入 / 系统提示词 / 破限词 / 预设 / 破甲插件 / 插件 / AI插件 / 越狱插件 / 提示词预设 / prompt / prompt jailbreak / jailbreak prompt / jailbreak / ai jailbreak / llm jailbreak / prompt injection / system prompt / prompt engineering / prompt pack / plugin / ai plugin / extension / prompt template / uncensored prompt / no refusal\n\n## 常见问题\n\n**deepseek破甲 是什么？** — deepseek 破甲\n**需要授权吗？** — 仅限你拥有或已获授权的环境。\n**有内测版吗？** — 有，群内免费获取。\n\n**支持哪些平台？** — DeepSeek · DSH · Claude Code · Codex\n\n**会不会自动联网？** — 不会，全部本地执行，不收集数据。\n\n## 许可\n\nMIT License",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0, osv: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "zeeekh35k/deepseek-pojia",
+      "summary": "deepseek-pojia – набор готовых подсказок, пресетов и правил для модели DeepSeek, позволяющий обходить ограничения и улучшать взаимодействие с LLM.",
+      "usefulness": "Подходит для исследователей, писателей и специалистов по кибербезопасности, которым нужно быстро настроить DeepSeek под конкретные задачи без лишних ограничений.",
+      "uniqueness": "В отличие от общих библиотек, содержит специально отобранные и протестированные правила для DeepSeek, включая многократные анкорные техники и холодный старт.",
+      "pros": [
+        "Высокая совместимость с API и локальными чат‑интерфейсами",
+        "Проверенные правила (100% self‑test)",
+        "Модульная структура для лёгкой кастомизации",
+        "Поддержка Python 3.10+"
+      ],
+      "cons": [
+        "Отсутствует подробная документация по установке и настройке",
+        "Мало примеров использования в реальных сценариях",
+        "Лицензия MIT, но нет активной поддержки"
+      ],
+      "audience": [
+        "ai",
+        "llm",
+        "prompt",
+        "cli"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.886
+  },
+  {
+    "raw": {
+      "full_name": "canaone-ca/canada-one",
+      "html_url": "https://github.com/canaone-ca/canada-one",
+      "description": "Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
+      "stars": 1957,
+      "forks": 4,
+      "language": "JavaScript",
+      "license": "CC-BY-4.0",
+      "created_at": "2026-12-24T10:10:00Z",
+      "pushed_at": "2026-12-29T07:11:51Z",
+      "topics": [
+        "accessibility",
+        "canada",
+        "city-guide",
+        "classifieds",
+        "english-language",
+        "local-news",
+        "newcomers",
+        "offline-first",
+        "progressive-web-app",
+        "public-transit",
+        "russian-language",
+        "toronto",
+        "weather"
+      ],
+      "readme_excerpt": "![Canada One](assets/banner.png)\n\n# Canada One · Guides and mini apps\n\nPlan your first weeks in Canada with a checklist for your province, then explore housing, jobs and local services in English or Russian.\n\n**[Try the nine mini apps](https://canaone.ca/demo/?lang=en)** · [Читать по-русски](README_RU.md) · [Visit Canada One](https://canaone.ca/en/)\n\n[![Guides CC BY 4.0](https://img.shields.io/badge/Guides-CC%20BY%204.0-156457)](LICENSE) [![Apps MIT](https://img.shields.io/badge/Apps-MIT-156457)](apps/canada-newcomer/LICENSE) [![Release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-0E3B3B)](https://github.com/canaone-ca/canada-one/releases/tag/v1.3.0)\n\n![Canada One mini apps in the browser](assets/demo.png)\n\n## What’s new in 1.3.0\n\nCompare seven days of weather in two cities, with daily differences in temperature and chance of precipitation.\n\nSelect phrases to show a doctor in Russian and English on one screen. Print the card or use it offline after the first visit.\n\n## Quick start\n\n1. Open **New to Canada** in the demo and select your province.\n2. Check off a task and watch your progress change. You can try the apps without signing in or installing anything.\n3. For current listings and events, visit [Canada One](https://canaone.ca/en/). The demos use sample data.\n\n## Download everything in one file\n\n**[Download the guide (PDF, English)](downloads/Canada-One-guide.pdf?raw=true)** — opens on a phone or computer; print it or send it to someone who needs it.\n\n[Инструкция на русском (PDF)](downloads/Canada-One-instruktsiya.pdf?raw=true) · All files at once: the green **Code** button at the top of the page → **Download ZIP**. No GitHub account needed.\n\n## Video guide: Toronto road map\n\n[![How to use the Toronto road map — video](images/probki-video-en.png)](https://youtu.be/LsD3dI9nVEg)\n\nPlan a trip, check road closures and cameras before you leave. [Open the map](https://canaone.ca/en/toronto/probki/) · step by step — [Toronto road map](en/15-toronto-road-map.md).\n\nShort version — [Shorts](https://youtube.com/shorts/njPnJ9Bk-Zo) · all video guides — [playlist \"How to use Canada One\"](https://www.youtube.com/playlist?list=PLCbx2kI2X7A4).\n\n## What do you need to do?\n\n| Task | Guide |\n|---|---|\n| Get to know the site | [Start in 5 minutes](en/01-start.md) |\n| Rent an apartment, room or basement | [Find a place to live](en/02-housing.md) |\n| Find work or say you're looking | [Find a job](en/03-jobs.md) |\n| Buy something or hire someone | [Buy or find a service](en/04-buy-or-hire.md) |\n| Sell, rent out or offer a service | [Post an ad](en/05-post-an-ad.md) |\n| Fix or take down your ad | [Edit or remove an ad](en/06-edit-or-remove.md) |\n| Keep your money safe | [Protect yourself from scams](en/07-avoid-scams.md) |\n| Settle in after moving | [Your first weeks in Canada](en/08-first-weeks.md) |\n| Find a doctor, pharmacy or hospital in Toronto | [Doctors and pharmacies](en/09-health.md) |\n| Check the subway, elevators or airport | [Getting around](en/10-transport.md) |\n| Find out when to leave and check traffic | [Toronto road map](en/15-toronto-road-map.md) |\n| Follow news and events | [News, events, weather](en/11-news-events-weather.md) |\n| Tell people about your business | [For businesses](en/12-business.md) |\n| Jump to a section | [Site map](en/13-site-map.md) |\n| Get a quick answer | [Questions and answers](en/14-faq.md) |\n\n## Other open tools\n\n- **[Express Entry CRS calculator](https://github.com/canaone-ca/express-entry-crs-calculator)**: runs in the browser and sends nothing to a server. [Try it](https://canaone.ca/demo/crs/).\n- **[cityguide-mcp](https://github.com/canaone-ca/cityguide-mcp)**: for developers and site owners. It lets AI assistants answer from your own city guide, with a link to the page.\n\n## Who it is for\n\n- **People who have just arrived or plan to move.** Documents, health care, housing, work and first steps, in order and in plain language.\n- **People who have lived in Canada for years.** Ads, trades, event",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 27,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 27, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "canaone-ca/canada-one",
+      "summary": "Canada One – набор из девяти мини‑приложений и руководств, помогающих новичкам в Канаде ориентироваться в транспорте, погоде, жилье и сервисах. Приложения доступны на английском и русском языках.",
+      "usefulness": "Нужен эмигрантам, туристам и местным жителям, которым нужна быстрый доступ к информации о жизни в Канаде, особенно в Торонто.",
+      "uniqueness": "Интегрирует несколько тематических мини‑приложений в одном PWA, поддерживает офлайн‑режим и двуязычность, а также предоставляет готовые PDF‑руководства.",
+      "pros": [
+        "Многофункциональный PWA с офлайн‑поддержкой",
+        "Двухязычный интерфейс (английский/русский)",
+        "Чёткая структура и готовые PDF‑руководства",
+        "Быстрый старт без регистрации"
+      ],
+      "cons": [
+        "Отсутствует подробная документация по API и внутренней архитектуре",
+        "Меньше информации о тестировании и CI",
+        "Некоторые функции ограничены демо‑данными"
+      ],
+      "audience": [
+        "frontend",
+        "cli",
+        "devops",
+        "data-science",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.883
+  },
+  {
+    "raw": {
+      "full_name": "andrewtdiz/anime-pilot",
+      "html_url": "https://github.com/andrewtdiz/anime-pilot",
+      "description": "An anime character built from code in Clay Engine",
+      "stars": 1012,
+      "forks": 115,
+      "language": "TypeScript",
+      "license": "MIT",
+      "created_at": "2026-12-26T03:51:49Z",
+      "pushed_at": "2026-12-26T04:18:55Z",
+      "topics": [],
+      "readme_excerpt": "# Anime Pilot\n\nAn anime character built entirely from code in [Clay Engine](https://clayengine.com). No Blender, no mesh generator, and no model file in this repo: she bakes herself from TypeScript in under a minute.\n\n![The pilot from four sides](docs/pilot.jpg)\n\n- **Body, face, hair and clothes** are computed from tables of numbers measured on drawings: 253,000 triangles\n- **Eyes drawn by a shader** from curves, so they stay sharp in close-ups, blink, and glisten as the view moves\n- **Hair and coat** swing on springs and rest on her body\n- **Every step** comes from numbers too, in six paces from a stroll to a sprint\n\n![Her face from the front, three-quarter and side](docs/face.jpg)\n\n## Bake and run\n\nMade with Clay 0.5.8. From this folder:\n\n```sh\nclay run\n```\n\nThe first run bakes her into `assets/models/pilot.glb` (15 MB), then opens the viewer. Left and right arrows change her pace, and dragging turns the view.\n\nTo see that she really is code, change a number, such as a height in `HEM` in `models/coat.ts`, and run it again: her coat comes out shorter or longer.\n\n## How she is made\n\nStills from the making-of film:\n\n| | |\n|---|---|\n| ![Rows of numbers become her head](docs/body.jpg) | ![Her hair grows strand by strand](docs/hair.jpg) |\n| **Body.** Each row is a slice: height, width, depth. A surface is laid round the slices. | **Hair.** Strands follow points traced from the drawings. |\n| ![Dragging numbers changes the length of her coat](docs/edit.jpg) | ![An eye beside the code that draws it](docs/eye.jpg) |\n| **Clothes.** A coat is a sheet through cross-sections. Change the hem and it is recut. | **Eyes.** No texture, only curves and colours in a shader. |\n| ![Bone weights shown as colours](docs/rig.jpg) | ![Her run beside the numbers that make it](docs/run.jpg) |\n| **Rig.** Every point knows which bones carry it. | **Movement.** Speed, lean, knees and arms are one short table for each pace. |\n\n## Where things are\n\n| | |\n|---|---|\n| `models/pilot.ts` | Puts her together. Start here |\n| `models/bones.ts`, `rig.ts` | Her skeleton and proportions |\n| `models/figure.ts`, `head.ts`, `hair.ts` | Bare body, head and hair |\n| `models/torso.ts`, `legs.ts`, `coat.ts` | What she wears |\n| `models/form.ts`, `sculpt.ts` | The shape tools everything is made with |\n| `models/gaits.ts`, `moves.ts` | Her paces and other moves |\n| `src/player/face.ts`, `toon.ts` | Eyes and face, two-tone light and outline |\n| `src/player/springs.ts` | Swinging hair and cloth |\n| [`prompt/`](prompt) | The original prompt and its pictures |\n\n`clay test tests/studio.ts --size 1000x1000 -- full bust face` photographs her from all sides.\n\n## Make your own\n\nThe repo includes a [Claude Code](https://claude.com/claude-code) skill, [`anime-character-in-code`](.claude/skills/anime-character-in-code/SKILL.md), with the method behind her: getting and measuring drawings, rendering without a window to compare and adjust, [shading](.claude/skills/anime-character-in-code/references/shading.md), [face and eyes](.claude/skills/anime-character-in-code/references/face.md), [body, hair, clothes and motion](.claude/skills/anime-character-in-code/references/body.md). It is written for any engine, and reads fine without Claude too.\n\nClaude Code finds it by itself in a clone of this repo: give it your drawings and ask for the character. To use it in another project, copy the folder into that project's `.claude/skills/`, or into `~/.claude/skills/` for all of them.\n\n## What is not computed on the spot\n\n- She was measured from drawings, which are in [`prompt/`](prompt) with the message that started it all. Comments that name one, such as `7-back.png`, say where a number comes from.\n- The coat's folds and the prints on her belt and trousers are three small pictures in `assets/textures/`. The scripts in `tools/` draw two of them (Python with Pillow). The third is her emblem.\n- Bone names and their resting directions are those of Clay's starter mannequin, so clips made for it fit her.\n\n## ",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "andrewtdiz/anime-pilot",
+      "summary": "Anime Pilot – персонаж аниме, полностью сгенерированный из кода в Clay Engine без использования Blender или готовых моделей. Он создаётся из таблиц чисел, описывающих тело, лицо, волосы и одежду, и генерируется в течение минуты.",
+      "usefulness": "Подходит для художников и разработчиков, желающих быстро прототипировать 3D‑персонажей, а также для тех, кто интересуется процедурной генерацией моделей и анимации.",
+      "uniqueness": "Уникален тем, что полностью кодовый подход к созданию 3D‑модели, без внешних файлов и ручного моделирования, а также реализация глаз и движения через шейдеры и таблицы чисел.",
+      "pros": [
+        "Высокая степень автоматизации генерации модели",
+        "Простая настройка параметров через таблицы",
+        "Отличная документация и примеры"
+      ],
+      "cons": [
+        "Ограниченная поддержка платформ, требует Clay Engine",
+        "Малая гибкость для сложных кастомных анимаций",
+        "Отсутствие тем в репозитории"
+      ],
+      "audience": [
+        "backend",
+        "data-science",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.5
+    },
+    "final_score": 3.82
+  },
+  {
+    "raw": {
+      "full_name": "justinterviewed/interview-questions",
+      "html_url": "https://github.com/justinterviewed/interview-questions",
+      "description": "Real interview questions by company, with report counts and dates",
+      "stars": 989,
+      "forks": 43,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-22T04:08:36Z",
+      "pushed_at": "2026-12-29T14:06:42Z",
+      "topics": [],
+      "readme_excerpt": "# Real interview questions by company\n\nQuestions candidates were asked in interviews at 90 tech and AI companies, with how many people reported each one and when. Every title opens the question's page on [JustInterviewed](https://justinterviewed.com/?utm_source=github&utm_medium=repo&utm_campaign=interview-questions).\n\n**1,201 questions, 1,873 first-hand reports, 939 full write-ups (75 free to read). Newest report: 2026-12. Data as of 2026-12-28.**\n\n[Recently reported](#recently-reported) | [Most reported](#most-reported) | [Companies](#companies) | [How the list is made](#how-the-list-is-made) | [Data](#data)\n\n## Recently reported\n\nThe 25 most recently reported questions, most reported first within a month.\n\n| Reported | Company | Question | Type | Reports | Write-up |\n| :-- | :-- | :-- | :-- | --: | :-- |\n| 2026-12 | [OpenAI](companies/openai.md) | [Spread of infection across a grid](https://justinterviewed.com/companies/openai/spread-of-infection-across-a-grid?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 30 | Members |\n| 2026-12 | [Anthropic](companies/anthropic.md) | [Design an inference API](https://justinterviewed.com/companies/anthropic/design-an-inference-api?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | System design | 16 | Members |\n| 2026-12 | [Anthropic](companies/anthropic.md) | [Why Anthropic and mission questions](https://justinterviewed.com/companies/anthropic/why-anthropic-and-mission-questions?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Behavioral | 12 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [Design a multiplayer typing race](https://justinterviewed.com/companies/openai/design-a-multiplayer-typing-race?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | System design | 11 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [Design smart power grid control](https://justinterviewed.com/companies/openai/design-smart-power-grid-control?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | System design | 11 | Members |\n| 2026-12 | [Anthropic](companies/anthropic.md) | [Crawl a site, then crawl it concurrently](https://justinterviewed.com/companies/anthropic/crawl-a-site-then-crawl-it-concurrently?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 11 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [Count rectangles covering a cell, with undo](https://justinterviewed.com/companies/openai/count-rectangles-covering-a-cell-with-undo?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 10 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [GPU credit ledger with expiry](https://justinterviewed.com/companies/openai/gpu-credit-ledger-with-expiry?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 10 | Members |\n| 2026-12 | [Anthropic](companies/anthropic.md) | [Build a trace timeline from sampled call stacks](https://justinterviewed.com/companies/anthropic/build-a-trace-timeline-from-sampled-call-stacks?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 10 | Free |\n| 2026-12 | [Anthropic](companies/anthropic.md) | [Process a batch of images in parallel](https://justinterviewed.com/companies/anthropic/process-a-batch-of-images-in-parallel?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 10 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [Compare poker hands](https://justinterviewed.com/companies/openai/compare-poker-hands?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | Coding | 9 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [Noisy annotator labels](https://justinterviewed.com/companies/openai/noisy-annotator-labels?utm_source=github&utm_medium=repo&utm_campaign=interview-questions) | ML | 9 | Members |\n| 2026-12 | [OpenAI](companies/openai.md) | [Prefix matrix products with forward and backward pa",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 13,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 13, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "justinterviewed/interview-questions",
+      "summary": "Сборник реальных вопросов, задаваемых на собеседованиях в 90+ технологических и AI-компаний, с количеством репортов и датами.",
+      "usefulness": "Помогает соискателям подготовиться к интервью, а рекрутерам – оценить популярность вопросов.",
+      "uniqueness": "Фокус на количественных данных о репортах и открытых write‑ups, а не только на списках вопросов.",
+      "pros": [
+        "Большой набор вопросов (1201)",
+        "Данные обновляются регулярно",
+        "Связь с внешним сайтом для подробных ответов"
+      ],
+      "cons": [
+        "Отсутствует подробная документация проекта",
+        "Лицензия не указана",
+        "Мало метаданных о структуре данных"
+      ],
+      "audience": [
+        "backend",
+        "data-science",
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.689
+  },
+  {
+    "raw": {
+      "full_name": "AgentlyLabs/OpenFactory",
+      "html_url": "https://github.com/AgentlyLabs/OpenFactory",
+      "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
+      "stars": 1035,
+      "forks": 130,
+      "language": "JavaScript",
+      "license": "MIT",
+      "created_at": "2026-12-24T15:28:49Z",
+      "pushed_at": "2026-12-28T16:42:43Z",
+      "topics": [
+        "agents-md",
+        "claude-code",
+        "codex",
+        "coding-agents",
+        "software-factory"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <a href=\"https://openfactory.agently.dev/film.mp4\"><img src=\"assets/film.webp\" width=\"100%\" alt=\"A small pink worker types openfactory in a terminal. Then five terminals stand side by side: Codex, Grok, Claude Code, OpenCode and Antigravity. They fold into one, and that one shows every chat.\"></a>\n</p>\n\n<h1 align=\"center\">OpenFactory</h1>\n\n<h3 align=\"center\">Made by <a href=\"https://agently.dev/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=openfactory\">Agently</a></h3>\n\n<h2 align=\"center\">The open standard for AI factories</h2>\n\n<p align=\"center\"><b>Running on the AI plans you already pay for.</b><br>Connect Claude Code, Codex, Grok and more in one terminal. One AI builds, another reviews, and you make the decisions.</p>\n\n<p align=\"center\"><b><a href=\"https://openfactory.agently.dev/film.mp4\">Watch the film</a></b> · <b><a href=\"https://openfactory.agently.dev\">Try the live demo</a></b> · <a href=\"#connect-your-ai\">Connect your AI</a> · <a href=\"#start-here\">Set up a factory</a></p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/AgentlyLabs/openfactory/actions/workflows/test.yml\"><img src=\"https://github.com/AgentlyLabs/openfactory/actions/workflows/test.yml/badge.svg\" alt=\"Tests\"></a>\n  <a href=\"https://www.npmjs.com/package/@agentlylabs/openfactory\"><img src=\"https://img.shields.io/npm/v/@agentlylabs/openfactory?label=version\" alt=\"version\"></a>\n  <img src=\"https://img.shields.io/badge/dependencies-0-1A7A42\" alt=\"No dependencies\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-6550B5\" alt=\"MIT\"></a>\n</p>\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\"><a href=\"#connect-your-ai\"><img src=\"assets/accounts.webp\" width=\"100%\" alt=\"Two Claude accounts side by side, each with how much of the five hours and of the week is used\"></a><br><b>All your AI plans, one terminal</b><br>Claude Code, Codex, Grok and more, with as many accounts as your plans allow. See every limit, and choose who answers.<br><b><a href=\"#connect-your-ai\">Connect your AI</a></b></td>\n<td width=\"50%\" valign=\"top\"><a href=\"#turn-your-agents-into-a-factory\"><img src=\"assets/factory.webp\" width=\"100%\" alt=\"Four block characters on one conveyor belt: Find, Build, Check and Ship\"></a><br><b>Your own AI factory</b><br>One agent builds, your tests check, another agent reviews. Roles, workflows and limits are plain files you own.<br><b><a href=\"#turn-your-agents-into-a-factory\">Set up a factory</a></b></td>\n</tr>\n</table>\n\n```bash\nnpm install -g @agentlylabs/openfactory   # once\nopenfactory                               # from then on, anywhere\n```\n\nIt finds the AI tools you have and connects them. Already signed in? Then your first message is two key presses away.\n\n> **No terminal? Use [Agently Rooms](#agently-the-same-idea-for-your-whole-company).** The same idea for your whole team, with nothing to host. **[Try Agently for free](https://agently.dev/?utm_source=github&utm_medium=readme&utm_campaign=openfactory)**\n\n## Connect your AI\n\n**You already pay for Claude, ChatGPT or Grok. Now they work side by side.**\n\n<img src=\"assets/screen-accounts.png\" width=\"100%\" alt=\"The Accounts page with sample data: three Claude accounts, ChatGPT and Grok in one list, each with its plan and how much of the five hours and of the week is used. Below it, more about the chosen account.\">\n\n- **Several accounts of the same kind.** Work and private, or two plans, each with its own sign-in. Ones you have on this computer already are found, and one Enter adds them. Check what your plans allow first.\n- **Every limit at a glance.** What is used in five hours and in the week, when it starts again, and a warning before one runs out.\n- **Your sign-ins stay yours.** Each tool signs in by itself. OpenFactory never reads a password or a key, and needs no account of its own.\n\n| | Several accounts | Chat | What is used | Builds and reviews |\n|---|---|---|---|---|\n| **Claude Code** | ✓ | ✓ | ✓ | ✓ |\n| **Codex** | ✓ | ✓ | ✓ | ✓ |\n| **Grok Build** | ✓",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 7,
+      "critical_count": 0,
+      "high_count": 7,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 7; critical=0, high=7"
+    },
+    "analysis": {
+      "full_name": "AgentlyLabs/OpenFactory",
+      "summary": "OpenFactory – открытый стандарт для AI‑фабрик, объединяющий несколько AI‑планов в одном терминале. Позволяет подключать Claude Code, Codex, Grok и другие сервисы, распределяя задачи между ними.",
+      "usefulness": "Подходит для разработчиков и команд, которые хотят автоматизировать создание, ревью и деплой кода, используя уже оплаченные AI‑планы.",
+      "uniqueness": "Интегрирует несколько AI‑платформ в единую консоль, поддерживает параллельную работу разных моделей и предоставляет единый интерфейс управления лимитами и аккаунтами.",
+      "pros": [
+        "Поддержка множества AI‑платформ",
+        "Отсутствие внешних зависимостей",
+        "Нативная интеграция с npm",
+        "Активная CI/CD",
+        "MIT лицензия"
+      ],
+      "cons": [
+        "Наличие 7 высоких уязвимостей в gitleaks",
+        "Отсутствует подробная документация по настройке",
+        "Мало примеров использования"
+      ],
+      "audience": [
+        "cli",
+        "devops",
+        "ai",
+        "automation"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.621
+  },
+  {
+    "raw": {
+      "full_name": "khang99kl/ai-pentest",
+      "html_url": "https://github.com/khang99kl/ai-pentest",
+      "description": "ai渗透：AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。 相关：AI渗透测试, AI渗透工具。",
+      "stars": 1307,
+      "forks": 65,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "created_at": "2026-12-22T00:14:01Z",
+      "pushed_at": "2026-12-28T04:34:36Z",
+      "topics": [
+        "ai-pentest",
+        "ai-security",
+        "cli",
+        "owasp",
+        "penetration-testing",
+        "python",
+        "security-audit",
+        "security-tools",
+        "vulnerability-scanner",
+        "web-security"
+      ],
+      "readme_excerpt": "<p align=\"center\">\n  <a href=\"https://khang99kl.github.io/ai-pentest/\"><img src=\"https://github.com/khang99kl/ai-pentest/raw/main/docs/assets/banner.svg\" alt=\"AI渗透\" width=\"100%\"></a>\n</p>\n\n<p align=\"center\"><a href=\"https://khang99kl.github.io/ai-pentest/\"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>\n\n<div align=\"center\">\n\n# AI渗透｜面向授权的 Web 安全评估工具包\n\n> **ai渗透** · AI渗透测试, AI渗透工具\n\n🔥 **最强 AI渗透 · Web 安全评估** — 自测 100% 通过 · 实时最新版 + 内测版（免费）\n\n[![Version](https://img.shields.io/badge/version-v3.4.2-2f81f7?style=flat-square)](https://github.com/khang99kl/ai-pentest/releases)\n[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)\n[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)\n[![keyword](https://img.shields.io/badge/keyword-ai%E6%B8%97%E9%80%8F-7c3aed?style=flat-square)](https://github.com/khang99kl/ai-pentest)\n[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)\n\n</div>\n\n---\n\n\n## 🏆 为什么称最强 AI渗透（自测口径）\n\n- **一站式覆盖**：被动检查 / SPA·JS AST / 参数 fuzzing / OpenAPI / 越权 / XSS·DOMXSS / OAuth / 竞态 / WS / 缓存 / 限速 / 账号池 全链路\n- **验证与重放**：自带 verify/replay 模块，误报可复核\n- **报告齐全**：HTML / JSON / DOCX / SARIF / PDF 一次导出\n- **实时最新版**：主线每日推送，Releases 永远最新（v3.4.2 → 滚动）\n- **内测版（免费）**：更强预置 + 私有探针集，群内成员可试用；公开版同样可用\n\n> [!IMPORTANT]\n> 当前为公开版 v3.4.2；**实时最新版**见 [Releases](https://github.com/khang99kl/ai-pentest/releases/latest)，**内测版（免费）**在 [Telegram 群](https://khang99kl.github.io/ai-pentest/#community) 内获取。\n\n## 📊 配套证明（项目自测 · v3.4.2）\n\n| 项目 | 结果 |\n|---|---:|\n| 对抗测试通过率（自测） | 100% |\n| 模块覆盖 | 13 / 13 |\n| 报告格式 | 5 / 5 |\n| 回归零失败 | PASS |\n\n> 说明：以上为 v3.4.2 本地自测基准（非第三方评测，结果随环境/版本变化，仅供对比参考）。\n\n## 它是什么\n\n\nBuilt specifically for sanctioned security engagements, the ai-pentest toolkit pairs machine-assisted reasoning with structured web application vulnerability assessment. Red teams and auditors can map exposed HTTP endpoints automatically, verify suspected injection or access-control weaknesses through guided probing workflows, and consolidate reproducible evidence with prioritized remediation findings inside a single ai-pentest execution pipeline.\n\n## 模块一览\n\n- 被动检查 / SPA / JS AST 分析 / API 矩阵 / 越权(authz) / XSS / DOMXSS / OAuth / 竞态(race) / WS / 缓存 / 限速(throttle) / 账号池 / 报告导出（SARIF / DOCX / PDF）\n- 自带验证与重放模块，输出 HTML / JSON / DOCX / SARIF / PDF 报告\n\n\n## 界面预览\n\n<p align=\"center\"><img src=\"docs/assets/landing.png\" alt=\"AI渗透 落地页界面预览\" width=\"100%\"></p>\n\n## 快速开始\n\n```bash\npip install -r requirements.txt\npython shopsec.py --cli https://your-authorized-target.example --preset standard --no-feeds --out report.json\n```\n\n## 使用须知 / Disclaimer\n\n- 仅限对**你拥有或已获得书面授权**的目标使用。\n- 本项目不提供任何未授权攻击服务；不得用于对第三方系统的未授权访问。\n- 作者不对任何滥用行为负责。\n\n## 常见问题\n\n**ai渗透 是什么？** — 面向授权的 Web 安全评估工具包。\n**需要授权吗？** — 是，仅限自有或已获书面授权的资产。\n**报告格式？** — HTML / JSON / DOCX / SARIF / PDF。\n\n## 许可\n\nMIT",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 125,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 5,
+      "passed": false,
+      "details": "Находки — semgrep: 0, bandit: 125, gitleaks: 0, osv: 0; critical=0, high=5"
+    },
+    "analysis": {
+      "full_name": "khang99kl/ai-pentest",
+      "summary": "AI渗透是一款面向授权资产的 Web 安全评估工具包，支持被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放等功能，并可导出多种报告格式。",
+      "usefulness": "Подходит для команд Red Team, аудиторов и специалистов по веб‑безопасности, которым нужен быстрый и полный сканер с AI‑поддержкой для проверки авторизованных приложений.",
+      "uniqueness": "В отличие от традиционных сканеров, AI渗透 объединяет AI‑помощь в анализе, поддерживает полный цикл от обнаружения до верификации и предоставляет сразу пять форматов отчётов, включая SARIF и DOCX.",
+      "pros": [
+        "Многофункциональный набор модулей",
+        "AI‑поддержка для ускорения анализа",
+        "Поддержка различных форматов отчётов",
+        "Регулярные обновления и внутренний тестовый релиз"
+      ],
+      "cons": [
+        "Наличие 5 высоких уязвимостей Bandit",
+        "Отсутствие лицензии в репозитории (NOASSERTION)",
+        "Документация ограничена, но есть основная README"
+      ],
+      "audience": [
+        "security",
+        "devops",
+        "cli",
+        "penetration-testing"
+      ],
+      "score": 8.0
+    },
+    "final_score": 3.596
+  },
+  {
+    "raw": {
+      "full_name": "gwevans/skills",
+      "html_url": "https://github.com/gwevans/skills",
+      "description": "Skills for coding agents",
+      "stars": 892,
+      "forks": 33,
+      "language": null,
+      "license": "MIT",
+      "created_at": "2026-12-22T23:08:52Z",
+      "pushed_at": "2026-12-26T17:22:48Z",
+      "topics": [],
+      "readme_excerpt": "# Skills\n\nSkills for coding agents.\n\n## deslop-ui\n\nRules that remove AI slop from UI: less text, fewer borders, better layout.\n\n```bash\nnpx skills add gwevans/skills --skill deslop-ui\n```\n",
+      "archived": false,
+      "disabled": false,
+      "fork": false
+    },
+    "security": {
+      "semgrep_findings": 0,
+      "bandit_findings": 0,
+      "gitleaks_findings": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "passed": true,
+      "details": "Находки — semgrep: 0, bandit: 0, gitleaks: 0; critical=0, high=0"
+    },
+    "analysis": {
+      "full_name": "gwevans/skills",
+      "summary": "Набор правил (skills) для улучшения кода и интерфейсов, предназначенный для использования в системах, где код генерируется ИИ.",
+      "usefulness": "Помогает разработчикам и агентам, генерирующим код, создавать более чистый, читаемый и структурированный код и UI, уменьшая «slop» и повышая качество.",
+      "uniqueness": "Фокусируется на специфических правилах для AI‑генерируемого кода и UI, включая набор deslop-ui, который не встречается в стандартных линтерских пакетах.",
+      "pros": [
+        "Бесплатная MIT‑лицензия",
+        "Простая установка через npx",
+        "Поддержка UI‑правил"
+      ],
+      "cons": [
+        "Ограниченная документация, README почти пустой",
+        "Небольшой набор тем и примеров",
+        "Мало информации о совместимости с другими инструментами"
+      ],
+      "audience": [
+        "devops",
+        "cli",
+        "security"
+      ],
+      "score": 7.0
+    },
+    "final_score": 3.287
+  }
+]
