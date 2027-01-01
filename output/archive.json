@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T14:45:36+00:00",
-  "count": 199,
+  "updated_at": "2027-01-01T14:43:06+00:00",
+  "count": 209,
   "repos": {
     "11charts/11charts-app": {
       "releases": [
@@ -37,6 +37,15 @@
       "last": "2026-12-17",
       "score": 3.628,
       "html_url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+    },
+    "AffPapa/Kaban": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.577,
+      "html_url": "https://github.com/AffPapa/Kaban"
     },
     "AgentlyLabs/OpenFactory": {
       "releases": [
@@ -172,6 +181,15 @@
       "last": "2026-10-24",
       "score": 2.999,
       "html_url": "https://github.com/ELY-Open-Source/ElyOffice"
+    },
+    "EddizEge/nobody": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.824,
+      "html_url": "https://github.com/EddizEge/nobody"
     },
     "Elegantic/designcenter-nx-desktop": {
       "releases": [
@@ -578,6 +596,15 @@
       "score": 3.803,
       "html_url": "https://github.com/Wangdev0/ebti"
     },
+    "WindySha/WinDroid": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.607,
+      "html_url": "https://github.com/WindySha/WinDroid"
+    },
     "WoYun520/gif-factory": {
       "releases": [
         "2026-11-09"
@@ -676,6 +703,15 @@
       "last": "2026-12-13",
       "score": 3.909,
       "html_url": "https://github.com/anomalyco/blood"
+    },
+    "anomalyco/switchblade": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.216,
+      "html_url": "https://github.com/anomalyco/switchblade"
     },
     "anonnerdfrenzy/survival-llm": {
       "releases": [
@@ -784,6 +820,24 @@
       "last": "2026-12-29",
       "score": 3.927,
       "html_url": "https://github.com/cihataykas/talktofit-3d-exercises"
+    },
+    "colombo-77/Trapman": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.631,
+      "html_url": "https://github.com/colombo-77/Trapman"
+    },
+    "context-dot-dev/blood-browser": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.243,
+      "html_url": "https://github.com/context-dot-dev/blood-browser"
     },
     "daveebbelaar/bama": {
       "releases": [
@@ -937,6 +991,15 @@
       "last": "2026-12-13",
       "score": 3.904,
       "html_url": "https://github.com/erkamyaman/sleepytoken"
+    },
+    "farrashaykar/not-just-x": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.223,
+      "html_url": "https://github.com/farrashaykar/not-just-x"
     },
     "flint63-code/gitdesk-windows": {
       "releases": [
@@ -1163,6 +1226,15 @@
       "score": 3.596,
       "html_url": "https://github.com/khang99kl/ai-pentest"
     },
+    "kklemon/gpucc": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.211,
+      "html_url": "https://github.com/kklemon/gpucc"
+    },
     "krisgfx9/Wireless-Device-Battery-Monitor": {
       "releases": [
         "2026-11-17"
@@ -1270,6 +1342,15 @@
       "last": "2026-10-24",
       "score": 2.882,
       "html_url": "https://github.com/mihirgupta0900/tv-home"
+    },
+    "mino-minomushi/NatuPy": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.931,
+      "html_url": "https://github.com/mino-minomushi/NatuPy"
     },
     "mist-8659/windows-mouse-keyboard-sharing-kvm": {
       "releases": [
@@ -1756,6 +1837,15 @@
       "last": "2026-12-09",
       "score": 4.017,
       "html_url": "https://github.com/xikhar/pixelcore"
+    },
+    "xraymemory/shrooms.md": {
+      "releases": [
+        "2027-01-01"
+      ],
+      "times": 1,
+      "last": "2027-01-01",
+      "score": 3.89,
+      "html_url": "https://github.com/xraymemory/shrooms.md"
     },
     "xzx34/PaperDraw": {
       "releases": [
